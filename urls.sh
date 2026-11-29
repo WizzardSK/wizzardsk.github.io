@@ -1038,6 +1038,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/vsmile/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vsmile_cart.zip/vsmile_cart/";;
   *"/vsmile/Cart MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vsmilem_cart.zip/vsmilem_cart/";;
   *"/vsmileb/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vsmileb_cart.zip/vsmileb_cart/";;
+  *"/vflash/Redump/"*) src="https://archive.org/download/v-flash-v-smile-pro-redump/";;
   *"/hyperscan/MAME/"*) src="https://archive.org/download/mame-software-list-chds-2/hyperscan/";;
   *"/mame/Merged/"*) src="https://archive.org/download/mame-roms-merged_/MAME%20ROMs%20%28merged%29/";;
   *"/mame/Non-Merged/"*) src="https://archive.org/download/mame-0.264-roms-non-merged/MAME%200.264%20ROMs%20%28non-merged%29/";;

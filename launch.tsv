@@ -1045,6 +1045,7 @@ Voxatron/	vox
 /vsmile/MAME/	mame_libretro vsmile -cart		https://archive.org/download/mame-sl/mame-sl/vsmile_cart.zip/vsmile_cart/
 /vsmile/Cart MAME/	mame_libretro vsmilem -cart		https://archive.org/download/mame-sl/mame-sl/vsmilem_cart.zip/vsmilem_cart/
 /vsmileb/MAME/	mame_libretro vsmileb -cart		https://archive.org/download/mame-sl/mame-sl/vsmileb_cart.zip/vsmileb_cart/
+/vflash/Redump/	flashem_libretro	cue	https://archive.org/download/v-flash-v-smile-pro-redump/
 /hyperscan/MAME/	mame_libretro hyprscan -cdrom		https://archive.org/download/mame-software-list-chds-2/hyperscan/
 /mame/Merged/	mame_libretro		https://archive.org/download/mame-roms-merged_/MAME%20ROMs%20%28merged%29/
 /mame/Non-Merged/	mame_libretro		https://archive.org/download/mame-0.264-roms-non-merged/MAME%200.264%20ROMs%20%28non-merged%29/
