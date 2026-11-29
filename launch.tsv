@@ -38,27 +38,6 @@ Voxatron/	vox
 /atari7800/App/	prosystem_libretro		https://archive.org/download/tosec-main/Atari/7800/Applications/Atari%207800%20-%20Applications%20%28TOSEC-v2024-07-03%29.zip/
 /atari7800/MAME/	mame_libretro a7800 -cart		https://archive.org/download/mame-sl/mame-sl/a7800.zip/a7800/
 /atari7800/NoIntro A78/	prosystem_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%207800%20%28A78%29.zip/
-/jaguar/NoIntro/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28J64%29.zip/
-/jaguar/Games J64/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BJ64%5D/Atari%20Jaguar%20-%20Games%20-%20%5BJ64%5D%20%28TOSEC-v2024-01-15%29.zip/
-/jaguar/Games ROM/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BROM%5D/Atari%20Jaguar%20-%20Games%20-%20%5BROM%5D%20%28TOSEC-v2024-01-15%29.zip/
-/jaguar/Demo [BIN]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BBIN%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/
-/jaguar/Demo [COF]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BCOF%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BCOF%5D%20%28TOSEC-v2018-07-01%29.zip/
-/jaguar/Demo [J64]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BJ64%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BJ64%5D%20%28TOSEC-v2025-01-15%29.zip/
-/jaguar/Demo [JAG]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BJAG%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BJAG%5D%20%28TOSEC-v2024-01-15%29.zip/
-/jaguar/Demo [ROM]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BROM%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BROM%5D%20%28TOSEC-v2024-07-03%29.zip/
-/jaguar/MAME/	mame_libretro jaguar -cart		https://archive.org/download/mame-sl/mame-sl/jaguar.zip/jaguar/
-/jaguar/NoIntro ABS/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28ABS%29.zip/
-/jaguar/NoIntro COF/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28COF%29.zip/
-/jaguar/NoIntro JAG/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28JAG%29.zip/
-/jaguar/NoIntro ROM/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28ROM%29.zip/
-/jaguarcd/Redump/	virtualjaguar_libretro	cue	https://archive.org/download/atari-jaguarcd-redump/
-/jaguarcd/NonRedump/	virtualjaguar_libretro	cdi	https://archive.org/download/non-redump_atari-jaguar-cd/
-/lynx/NoIntro/	mednafen_lynx_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Lynx%20%28LYX%29.zip/
-/lynx/TOSEC/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Compilations/Games/%5BLNX%5D/Atari%20Lynx%20-%20Compilations%20-%20Games%20-%20%5BLNX%5D%20%28TOSEC-v2022-06-08%29.zip/
-/lynx/Demo [LNX]/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Demos/%5BLNX%5D/Atari%20Lynx%20-%20Demos%20-%20%5BLNX%5D%20%28TOSEC-v2025-01-15%29.zip/
-/lynx/Demo [Multipart]/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Demos/%5BMultipart%5D/Atari%20Lynx%20-%20Demos%20-%20%5BMultipart%5D%20%28TOSEC-v2025-01-15%29.zip/
-/lynx/MAME/	mame_libretro lynx -cart	bin	https://archive.org/download/mame-sl/mame-sl/lynx.zip/lynx/
-/lynx/NoIntro LNX/	mednafen_lynx_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Lynx%20%28LNX%29.zip/
 /atari800/NoIntro/	atari800_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%208-bit%20Family.zip/
 /atari800/Games ATR/	atari800_libretro		https://archive.org/download/tosec-main/Atari/8bit/Games/%5BATR%5D/Atari%208bit%20-%20Games%20-%20%5BATR%5D%20%28TOSEC-v2025-01-15%29.zip/
 /atari800/Games XEX/	atari800_libretro		https://archive.org/download/tosec-main/Atari/8bit/Games/%5BXEX%5D/Atari%208bit%20-%20Games%20-%20%5BXEX%5D%20%28TOSEC-v2025-01-15%29.zip/
@@ -99,6 +78,27 @@ Voxatron/	vox
 /atarist/Edu [ST]/	hatari_libretro		https://archive.org/download/tosec-main/Atari/ST/Educational/%5BST%5D/Atari%20ST%20-%20Educational%20-%20%5BST%5D%20%28TOSEC-v2023-11-07%29.zip/
 /atarist/MAME/	mame_libretro st -flop		https://archive.org/download/mame-sl/mame-sl/st_flop.zip/st_flop/
 /atarist/Cart MAME/	mame_libretro st -rom		https://archive.org/download/mame-sl/mame-sl/st_cart.zip/st_cart/
+/jaguar/NoIntro/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28J64%29.zip/
+/jaguar/Games J64/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BJ64%5D/Atari%20Jaguar%20-%20Games%20-%20%5BJ64%5D%20%28TOSEC-v2024-01-15%29.zip/
+/jaguar/Games ROM/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BROM%5D/Atari%20Jaguar%20-%20Games%20-%20%5BROM%5D%20%28TOSEC-v2024-01-15%29.zip/
+/jaguar/Demo [BIN]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BBIN%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/
+/jaguar/Demo [COF]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BCOF%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BCOF%5D%20%28TOSEC-v2018-07-01%29.zip/
+/jaguar/Demo [J64]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BJ64%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BJ64%5D%20%28TOSEC-v2025-01-15%29.zip/
+/jaguar/Demo [JAG]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BJAG%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BJAG%5D%20%28TOSEC-v2024-01-15%29.zip/
+/jaguar/Demo [ROM]/	virtualjaguar_libretro		https://archive.org/download/tosec-main/Atari/Jaguar/Demos/%5BROM%5D/Atari%20Jaguar%20-%20Demos%20-%20%5BROM%5D%20%28TOSEC-v2024-07-03%29.zip/
+/jaguar/MAME/	mame_libretro jaguar -cart		https://archive.org/download/mame-sl/mame-sl/jaguar.zip/jaguar/
+/jaguar/NoIntro ABS/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28ABS%29.zip/
+/jaguar/NoIntro COF/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28COF%29.zip/
+/jaguar/NoIntro JAG/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28JAG%29.zip/
+/jaguar/NoIntro ROM/	virtualjaguar_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28ROM%29.zip/
+/jaguarcd/Redump/	virtualjaguar_libretro	cue	https://archive.org/download/atari-jaguarcd-redump/
+/jaguarcd/NonRedump/	virtualjaguar_libretro	cdi	https://archive.org/download/non-redump_atari-jaguar-cd/
+/lynx/NoIntro/	mednafen_lynx_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Lynx%20%28LYX%29.zip/
+/lynx/TOSEC/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Compilations/Games/%5BLNX%5D/Atari%20Lynx%20-%20Compilations%20-%20Games%20-%20%5BLNX%5D%20%28TOSEC-v2022-06-08%29.zip/
+/lynx/Demo [LNX]/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Demos/%5BLNX%5D/Atari%20Lynx%20-%20Demos%20-%20%5BLNX%5D%20%28TOSEC-v2025-01-15%29.zip/
+/lynx/Demo [Multipart]/	mednafen_lynx_libretro		https://archive.org/download/tosec-main/Atari/Lynx/Demos/%5BMultipart%5D/Atari%20Lynx%20-%20Demos%20-%20%5BMultipart%5D%20%28TOSEC-v2025-01-15%29.zip/
+/lynx/MAME/	mame_libretro lynx -cart	bin	https://archive.org/download/mame-sl/mame-sl/lynx.zip/lynx/
+/lynx/NoIntro LNX/	mednafen_lynx_libretro		https://archive.org/download/ni-roms/roms/Atari%20-%20Lynx%20%28LNX%29.zip/
 /atarivcs/Store/	atarivcs		https://archive.org/download/atari-vcs-complete-store-archive-2026/Atari-VCS-Software/games/
 /apple1/TOSEC/	mame_libretro apple1 -gameflix_lua apple1 -cass		https://archive.org/download/tosec-main/Apple/1/Games/Apple%201%20-%20Games%20%28TOSEC-v2023-08-29%29.zip/
 /apple1/App/	mame_libretro apple1 -gameflix_lua apple1 -cass		https://archive.org/download/tosec-main/Apple/1/Applications/Apple%201%20-%20Applications%20%28TOSEC-v2023-08-29%29.zip/
@@ -392,13 +392,10 @@ Voxatron/	vox
 /n64dd/Games NDD/	mame_libretro n64dd -hard		https://archive.org/download/tosec-main/Nintendo/64DD/Games/%5BNDD%5D/Nintendo%2064DD%20-%20Games%20-%20%5BNDD%5D%20%28TOSEC-v2021-07-25%29.zip/
 /gamecube/ISO/	dolphin_libretro	iso	https://archive.org/download/gamecubecollectionbyblopez/
 /wii/Redump/	dolphin_libretro		https://archive.org/download/redumpwiipalrvz/
+/wiiu/Redump/	cemu_libretro	tmd	https://archive.org/download/wii-u-retail-nus-usa/
 /pokemini/NoIntro/	pokemini_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Pokemon%20Mini.zip/
 /pokemini/TOSEC/	pokemini_libretro		https://archive.org/download/tosec-main/Nintendo/Pokemon%20Mini/Games/Nintendo%20Pokemon%20Mini%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/
 /pokemini/MAME/	mame_libretro pokemini -cart		https://archive.org/download/mame-sl/mame-sl/pokemini.zip/pokemini/
-/virtualboy/NoIntro/	mednafen_vb_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Virtual%20Boy.zip/
-/virtualboy/TOSEC/	mednafen_vb_libretro		https://archive.org/download/tosec-main/Nintendo/Virtual%20Boy/Games/Nintendo%20Virtual%20Boy%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/
-/virtualboy/Demo/	mednafen_vb_libretro		https://archive.org/download/tosec-main/Nintendo/Virtual%20Boy/Demos/Nintendo%20Virtual%20Boy%20-%20Demos%20%28TOSEC-v2012-04-13%29.zip/
-/virtualboy/MAME/	mame_libretro vboy -cart		https://archive.org/download/mame-sl/mame-sl/vboy.zip/vboy/
 /gb/NoIntro/	sameboy_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Game%20Boy.zip/
 /gb/TOSEC/	sameboy_libretro		https://archive.org/download/tosec-main/Nintendo/Game%20Boy/Games/Nintendo%20Game%20Boy%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/
 /gb/Demo/	sameboy_libretro		https://archive.org/download/tosec-main/Nintendo/Game%20Boy/Demos/Nintendo%20Game%20Boy%20-%20Demos%20%28TOSEC-v2025-01-15%29.zip/
@@ -415,6 +412,10 @@ Voxatron/	vox
 /gba/MAME/	mame_libretro gba -cart		https://archive.org/download/mame-sl/mame-sl/gba.zip/gba/
 /gba/e-Reader MAME/	mame_libretro gba -cart		https://archive.org/download/mame-sl/mame-sl/gba_ereader.zip/gba_ereader/
 /gba/NoIntro Video/	mgba_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Game%20Boy%20Advance%20%28Video%29.zip/
+/virtualboy/NoIntro/	mednafen_vb_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Virtual%20Boy.zip/
+/virtualboy/TOSEC/	mednafen_vb_libretro		https://archive.org/download/tosec-main/Nintendo/Virtual%20Boy/Games/Nintendo%20Virtual%20Boy%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/
+/virtualboy/Demo/	mednafen_vb_libretro		https://archive.org/download/tosec-main/Nintendo/Virtual%20Boy/Demos/Nintendo%20Virtual%20Boy%20-%20Demos%20%28TOSEC-v2012-04-13%29.zip/
+/virtualboy/MAME/	mame_libretro vboy -cart		https://archive.org/download/mame-sl/mame-sl/vboy.zip/vboy/
 /nds/DS NoIntro/	melonds_libretro		https://archive.org/download/ni-n-ds-dec_202401/
 /nds/DS Download/	melonds_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DS%20%28Download%20Play%29.zip/
 /nds/DS TOSEC/	melonds_libretro		https://archive.org/download/tosec-main/Nintendo/DS/Games/Nintendo%20DS%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
@@ -423,7 +424,6 @@ Voxatron/	vox
 /dsi/NoIntro/	melondsds_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Decrypted%29.zip/
 /dsi/TOSEC/	melondsds_libretro		https://archive.org/download/tosec-main/Nintendo/DSi/Games/Nintendo%20DSi%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
 /3ds/NoIntro/	citra_libretro	3ds	https://archive.org/download/nintendo-nintendo-3ds-games-decrypted/Nintendo%20-%20Nintendo%203DS/
-/wiiu/Redump/	cemu_libretro	tmd	https://archive.org/download/wii-u-retail-nus-usa/
 /sg1000/NoIntro/	gearsystem_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%20SG-1000.zip/
 /sg1000/TOSEC/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Game%201000/Games/Sega%20Game%201000%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
 /sg1000/Demo [BIN]/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Game%201000/Demos/%5BBIN%5D/Sega%20Game%201000%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2025-01-15%29.zip/
@@ -434,6 +434,7 @@ Voxatron/	vox
 /sc3000/Cart MAME/	mame_libretro sc3000 -cart		https://archive.org/download/mame-sl/mame-sl/sc3000_cart.zip/sc3000_cart/
 /sc3000/Cass MAME/	mame_libretro sc3000 -cart sc3000_cart:basic3 -autoboot_command 'LOAD\n' -autoboot_delay 5 -cass		https://archive.org/download/mame-sl/mame-sl/sc3000_cass.zip/sc3000_cass/
 /sc3000/Flop MAME/	mame_libretro sf7000 -flop		https://archive.org/download/mame-sl/mame-sl/sf7000.zip/sf7000/
+/multivision/Othello Multivision/	gearsystem_libretro		https://archive.org/download/tosec-main/Tsukuda%20Original/Othello%20Multivision/Games/Tsukuda%20Original%20Othello%20Multivision%20-%20Games%20%28TOSEC-v2021-02-12%29.zip/
 /segaai/MAME/	mame_libretro segaai -card		https://archive.org/download/mame-sl/mame-sl/segaai.zip/segaai/
 /mastersystem/NoIntro/	gearsystem_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%20Master%20System%20-%20Mark%20III.zip/
 /mastersystem/TOSEC/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Mark%20III%20%26%20Master%20System/Games/Sega%20Mark%20III%20%26%20Master%20System%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
@@ -447,12 +448,6 @@ Voxatron/	vox
 /megadrive/MAME/	mame_libretro megadriv -cart		https://archive.org/download/mame-sl/mame-sl/megadriv.zip/megadriv/
 /megadrive/Mega-Tech MAME/	mame_libretro megatech -cart		https://archive.org/download/mame-sl/mame-sl/megatech.zip/megatech/
 /megadrive-msu/Sega MSU-MD/	genesis_plus_gx_libretro	md	https://archive.org/download/SegaMD-Enhanced-ROMs/ROMs/Sega%20-%20Mega%20Drive%20-%20MSU-MD/
-/pico/NoIntro/	picodrive_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%20PICO.zip/
-/pico/TOSEC/	picodrive_libretro		https://archive.org/download/tosec-main/Sega/Pico/Educational/Sega%20Pico%20-%20Educational%20%28TOSEC-v2017-10-22%29.zip/
-/pico/MAME/	mame_libretro pico -cart		https://archive.org/download/mame-sl/mame-sl/pico.zip/pico/
-/beena/NoIntro/	mame_libretro beena -cart		https://archive.org/download/ni-roms/roms/Sega%20-%20Beena.zip/
-/beena/TOSEC/	mame_libretro beena -cart		https://archive.org/download/tosec-main/Sega/Advanced%20Pico%20Beena/Educational/Sega%20Advanced%20Pico%20Beena%20-%20Educational%20%28TOSEC-v2021-07-25%29.zip/
-/beena/MAME/	mame_libretro beena -cart		https://archive.org/download/mame-sl/mame-sl/sega_beena_cart.zip/sega_beena_cart/
 /sega32x/NoIntro/	picodrive_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%2032X.zip/
 /sega32x/TOSEC/	picodrive_libretro		https://archive.org/download/tosec-main/Sega/32X/Games/Sega%2032X%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/
 /sega32x/Demo/	picodrive_libretro		https://archive.org/download/tosec-main/Sega/32X/Demos/Sega%2032X%20-%20Demos%20%28TOSEC-v2022-06-08%29.zip/
@@ -470,15 +465,12 @@ Voxatron/	vox
 /gamegear/TOSEC/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Game%20Gear/Games/Sega%20Game%20Gear%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
 /gamegear/Demo/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Game%20Gear/Demos/Sega%20Game%20Gear%20-%20Demos%20%28TOSEC-v2024-01-15%29.zip/
 /gamegear/MAME/	mame_libretro gamegear -cart		https://archive.org/download/mame-sl/mame-sl/gamegear.zip/gamegear/
-/stv/MAME/	mame_libretro stvbios		https://archive.org/download/mame-sl/mame-sl/stv.zip/stv/
-/model1/Sega Model 1/	mame_libretro		https://archive.org/download/Ages_Sega_Model_1/Model1/
-/model2/Sega Model 2/	mame_libretro		https://archive.org/download/m2emu1.1a/Sega%20Model%202%20Emu%201.1a%20and%20Full%20Romset/Model%202%20Romset%20%28Merged%29/
-/model3/Sega Model 3/	mame_libretro		https://archive.org/download/segamodel3/ROMs/
-/naomi/MAME 0.255/	flycast_libretro		https://archive.org/download/sega-naomi-naomi2/Sega%20Naomi/
-/naomi2/Naomi 2/	flycast_libretro		https://archive.org/download/naomi-2/
-/hikaru/Hikaru/	odin_libretro		https://archive.org/download/hikaru_202607/
-/chihiro/Netboot/	xemu_libretro		https://archive.org/download/ChihiroNetboot/
-/lindbergh/Clean Data/	linuxloader_libretro		https://archive.org/download/SegaLindbergh/
+/pico/NoIntro/	picodrive_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%20PICO.zip/
+/pico/TOSEC/	picodrive_libretro		https://archive.org/download/tosec-main/Sega/Pico/Educational/Sega%20Pico%20-%20Educational%20%28TOSEC-v2017-10-22%29.zip/
+/pico/MAME/	mame_libretro pico -cart		https://archive.org/download/mame-sl/mame-sl/pico.zip/pico/
+/beena/NoIntro/	mame_libretro beena -cart		https://archive.org/download/ni-roms/roms/Sega%20-%20Beena.zip/
+/beena/TOSEC/	mame_libretro beena -cart		https://archive.org/download/tosec-main/Sega/Advanced%20Pico%20Beena/Educational/Sega%20Advanced%20Pico%20Beena%20-%20Educational%20%28TOSEC-v2021-07-25%29.zip/
+/beena/MAME/	mame_libretro beena -cart		https://archive.org/download/mame-sl/mame-sl/sega_beena_cart.zip/sega_beena_cart/
 /smc777/MAME/	mame_libretro smc777 -flop1		https://archive.org/download/mame-sl/mame-sl/smc777.zip/smc777/
 /psx/CHD EUR/	pcsx_rearmed_libretro		https://archive.org/download/PS1_EU_CHD_Arquivista/
 /psx/CHD JAP/	pcsx_rearmed_libretro		https://archive.org/download/PS1_JP_CHD_Arquivista/
@@ -561,12 +553,12 @@ Voxatron/	vox
 /psp/TOSEC/	ppsspp_libretro	iso	https://archive.org/download/tosec-iso-sony/PlayStation%20Portable/Games/%5BISO%5D/
 /psvita/USA NoNpDRM/	vita3k_libretro		https://archive.org/download/sony-playstation-vita-usa-full-set-nonpdrm-format/
 /ibm5150/MAME/	mame_libretro ibm5150 -hard1 ibm5150_hdd:freedos13_8086		https://archive.org/download/mame-sl/mame-sl/ibm5150.zip/ibm5150/
-/ibmpcjr/Cart MAME/	mame_libretro ibmpcjr		https://archive.org/download/mame-sl/mame-sl/ibmpcjr_cart.zip/ibmpcjr_cart/
-/ibmpcjr/Flop MAME/	mame_libretro ibmpcjr -hard1 ibm5150_hdd:freedos13_8086		https://archive.org/download/mame-sl/mame-sl/ibmpcjr_flop.zip/ibmpcjr_flop/
 /ibm5170/MAME/	mame_libretro ibm5170 -hard1 ibm5170_hdd:freedos13		https://archive.org/download/mame-sl/mame-sl/ibm5170.zip/ibm5170/
 /ibm5170/CDROM CHD/	mame_libretro ibm5170 -cdrom		https://archive.org/download/mame-software-list-chds-2/ibm5170_cdrom/
 /ibm5170/CDROM MAME/	mame_libretro ibm5170 -cdrom		https://archive.org/download/mame-sl/mame-sl/ibm5170_cdrom.zip/ibm5170_cdrom/
 /ibm5170/HDD CHD/	mame_libretro ibm5170 -hard		https://archive.org/download/mame-software-list-chds-2/ibm5170_hdd/
+/ibmpcjr/Cart MAME/	mame_libretro ibmpcjr		https://archive.org/download/mame-sl/mame-sl/ibmpcjr_cart.zip/ibmpcjr_cart/
+/ibmpcjr/Flop MAME/	mame_libretro ibmpcjr -hard1 ibm5150_hdd:freedos13_8086		https://archive.org/download/mame-sl/mame-sl/ibmpcjr_flop.zip/ibmpcjr_flop/
 /msx1/NoIntro/	bluemsx_libretro		https://archive.org/download/ni-roms/roms/Microsoft%20-%20MSX.zip/
 /msx1/Games CAS/	bluemsx_libretro		https://archive.org/download/tosec-main/MSX/MSX/Games/%5BCAS%5D/MSX%20MSX%20-%20Games%20-%20%5BCAS%5D%20%28TOSEC-v2025-01-15%29.zip/
 /msx1/Games DSK/	bluemsx_libretro		https://archive.org/download/tosec-main/MSX/MSX/Games/%5BDSK%5D/MSX%20MSX%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/
@@ -701,7 +693,6 @@ Voxatron/	vox
 /vii/MAME/	mame_libretro vii -cart		https://archive.org/download/mame-sl/mame-sl/vii.zip/vii/
 /ekara/MAME/	mame_libretro ekara -cart		https://archive.org/download/mame-sl/mame-sl/ekara_cart.zip/ekara_cart/
 /hikara/MAME/	mame_libretro hikara -cart		https://archive.org/download/mame-sl/mame-sl/hikara.zip/hikara/
-/multivision/Othello Multivision/	gearsystem_libretro		https://archive.org/download/tosec-main/Tsukuda%20Original/Othello%20Multivision/Games/Tsukuda%20Original%20Othello%20Multivision%20-%20Games%20%28TOSEC-v2021-02-12%29.zip/
 /videoart/MAME/	mame_libretro videoart -cart		https://archive.org/download/mame-sl/mame-sl/videoart.zip/videoart/
 /pdp1/MAME/	mame_libretro pdp1 -ptap1		https://archive.org/download/mame-sl/mame-sl/pdp1_ptp.zip/pdp1_ptp/
 /sol20/MAME/	mame_libretro sol20 -gameflix_tape '||5||||usage' -cass1		https://archive.org/download/mame-sl/mame-sl/sol20_cass.zip/sol20_cass/
@@ -1072,6 +1063,15 @@ Voxatron/	vox
 /ngpc/TOSEC/	mednafen_ngp_libretro		https://archive.org/download/tosec-main/SNK/Neo-Geo%20Pocket%20Color/Games/SNK%20Neo-Geo%20Pocket%20Color%20-%20Games%20%28TOSEC-v2023-11-07%29.zip/
 /ngpc/Demo/	mednafen_ngp_libretro		https://archive.org/download/tosec-main/SNK/Neo-Geo%20Pocket%20Color/Demos/SNK%20Neo-Geo%20Pocket%20Color%20-%20Demos%20%28TOSEC-v2014-07-01%29.zip/
 /ngpc/MAME/	mame_libretro ngpc -cart		https://archive.org/download/mame-sl/mame-sl/ngpc.zip/ngpc/
+/stv/MAME/	mame_libretro stvbios		https://archive.org/download/mame-sl/mame-sl/stv.zip/stv/
+/model1/Sega Model 1/	mame_libretro		https://archive.org/download/Ages_Sega_Model_1/Model1/
+/model2/Sega Model 2/	mame_libretro		https://archive.org/download/m2emu1.1a/Sega%20Model%202%20Emu%201.1a%20and%20Full%20Romset/Model%202%20Romset%20%28Merged%29/
+/model3/Sega Model 3/	mame_libretro		https://archive.org/download/segamodel3/ROMs/
+/naomi/MAME 0.255/	flycast_libretro		https://archive.org/download/sega-naomi-naomi2/Sega%20Naomi/
+/naomi2/Naomi 2/	flycast_libretro		https://archive.org/download/naomi-2/
+/hikaru/Hikaru/	odin_libretro		https://archive.org/download/hikaru_202607/
+/chihiro/Netboot/	xemu_libretro		https://archive.org/download/ChihiroNetboot/
+/lindbergh/Clean Data/	linuxloader_libretro		https://archive.org/download/SegaLindbergh/
 /gamepock/NoIntro/	mame_libretro gamepock -cart		https://archive.org/download/ni-roms/roms/Epoch%20-%20Game%20Pocket%20Computer.zip/
 /gamepock/MAME/	mame_libretro gamepock -cart		https://archive.org/download/mame-sl/mame-sl/gamepock.zip/gamepock/
 /supervision/NoIntro/	potator_libretro		https://archive.org/download/ni-roms/roms/Watara%20-%20Supervision.zip/
