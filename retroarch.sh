@@ -163,6 +163,7 @@ case "$adresar/" in
 *"/macintosh/HDD CHD/"*) core="mame_libretro macse -hard"; src="https://archive.org/download/mame-software-list-chds-2/mac_hdd/";;
 *"/macintosh/Games/"*) core="mame_libretro macse -flop1"; src="https://archive.org/download/tosec-main/Apple/Macintosh/Games/%5BDSK%5D/Apple%20Macintosh%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/zx80/MAME/"*) core="mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass"; src="https://archive.org/download/mame-sl/mame-sl/zx80_cass.zip/zx80_cass/";;
+*"/zx80/TOSEC/"*) core="mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass"; src="https://archive.org/download/tosec-main/Sinclair/ZX80/Games/Sinclair%20ZX80%20-%20Games%20%28TOSEC-v2021-07-25%29.zip/";;
 *"/zx81/TOSEC/"*) core="81_libretro"; src="https://archive.org/download/tosec-main/Sinclair/ZX81/Games/%5BMultipart%5D/Sinclair%20ZX81%20-%20Games%20-%20%5BMultipart%5D%20%28TOSEC-v2011-09-24%29.zip/";;
 *"/zx81/App/"*) core="81_libretro"; src="https://archive.org/download/tosec-main/Sinclair/ZX81/Applications/%5BMultipart%5D/Sinclair%20ZX81%20-%20Applications%20-%20%5BMultipart%5D%20%28TOSEC-v2011-09-24%29.zip/";;
 *"/zx81/Demo [P]/"*) core="81_libretro"; src="https://archive.org/download/tosec-main/Sinclair/ZX81/Demos/%5BP%5D/Sinclair%20ZX81%20-%20Demos%20-%20%5BP%5D%20%28TOSEC-v2024-07-03%29.zip/";;
@@ -210,6 +211,15 @@ case "$adresar/" in
 *"/ql/Cass MAME/"*) core="mame_libretro ql -autoboot_command 'BOOT\n' -autoboot_delay 5 -utap1"; src="https://archive.org/download/mame-sl/mame-sl/ql_cass.zip/ql_cass/";;
 *"/ql/Cart MAME/"*) core="mame_libretro ql -cart"; src="https://archive.org/download/mame-sl/mame-sl/ql_cart.zip/ql_cart/";;
 *"/ql/Flop MAME/"*) core="mame_libretro ql -exp trump -flop"; src="https://archive.org/download/mame-sl/mame-sl/ql_flop.zip/ql_flop/";;
+*"/jupace/MAME/"*) core="mame_libretro jupace -ramsize 48K -gameflix_tape 'load\n||5||0.15||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/jupace_cass.zip/jupace_cass/";;
+*"/jupace/Snap MAME/"*) core="mame_libretro jupace -dump"; src="https://archive.org/download/mame-sl/mame-sl/jupace_snap.zip/jupace_snap/";;
+*"/jupace/TOSEC/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Games/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Games%20-%20%5BACE%5D%20%28TOSEC-v2014-08-11%29.zip/";;
+*"/jupace/App/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Applications/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Applications%20-%20%5BACE%5D%20%28TOSEC-v2014-04-10%29.zip/";;
+*"/jupace/Demo/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Demos/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Demos%20-%20%5BACE%5D%20%28TOSEC-v2014-04-10%29.zip/";;
+*"/jupace/Edu/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Educational/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Educational%20-%20%5BACE%5D%20%28TOSEC-v2014-04-10%29.zip/";;
+*"/jupace/Compilations/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Compilations/Games/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Compilations%20-%20Games%20-%20%5BACE%5D%20%28TOSEC-v2014-08-11%29.zip/";;
+*"/jupace/Compilations App/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Compilations/Applications/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Compilations%20-%20Applications%20-%20%5BACE%5D%20%28TOSEC-v2014-04-10%29.zip/";;
+*"/jupace/Compilations Demo/"*) core="mame_libretro jupace -ramsize 48K -dump"; src="https://archive.org/download/tosec-main/Jupiter%20Cantab/Jupiter%20Ace/Compilations/Demos/%5BACE%5D/Jupiter%20Cantab%20Jupiter%20Ace%20-%20Compilations%20-%20Demos%20-%20%5BACE%5D%20%28TOSEC-v2014-04-10%29.zip/";;
 *"/z88/MAME/"*) core="mame_libretro z88 -cart1"; src="https://archive.org/download/mame-sl/mame-sl/z88_cart.zip/z88_cart/";;
 *"/amstradcpc/Games DSK/"*) core="cap32_libretro"; src="https://archive.org/download/tosec-main/Amstrad/CPC/Games/%5BDSK%5D/Amstrad%20CPC%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/amstradcpc/Compilations DSK/"*) core="cap32_libretro"; src="https://archive.org/download/tosec-main/Amstrad/CPC/Compilations/Games/%5BDSK%5D/Amstrad%20CPC%20-%20Compilations%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/";;
@@ -732,8 +742,6 @@ case "$adresar/" in
 *"/z80ne/Cass MAME/"*) core="mame_libretro z80net -cass1"; src="https://archive.org/download/mame-sl/mame-sl/z80ne_cass.zip/z80ne_cass/";;
 *"/z80ne/Flop MAME/"*) core="mame_libretro z80netf -flop1"; src="https://archive.org/download/mame-sl/mame-sl/z80ne_flop.zip/z80ne_flop/";;
 *"/osborne1/MAME/"*) core="mame_libretro osborne1 -gameflix_tape '\r||15|1' -flop1"; src="https://archive.org/download/mame-sl/mame-sl/osborne1.zip/osborne1/";;
-*"/jupace/MAME/"*) core="mame_libretro jupace -ramsize 48K -gameflix_tape 'load\n||5||0.15||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/jupace_cass.zip/jupace_cass/";;
-*"/jupace/Snap MAME/"*) core="mame_libretro jupace -dump"; src="https://archive.org/download/mame-sl/mame-sl/jupace_snap.zip/jupace_snap/";;
 *"/nascom/Snap MAME/"*) core="mame_libretro nascom2 -gameflix_tape 'E1000\n||3|1' -dump1"; src="https://archive.org/download/mame-sl/mame-sl/nascom_snap.zip/nascom_snap/";;
 *"/nascom/Flop MAME/"*) core="mame_libretro nascom2 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/nascom_flop.zip/nascom_flop/";;
 *"/nascom/ROM MAME/"*) core="mame_libretro nascom2 -rom1"; src="https://archive.org/download/mame-sl/mame-sl/nascom_socket.zip/nascom_socket/";;
@@ -778,11 +786,11 @@ case "$adresar/" in
 *"/oricatmos/MAME/"*) core="mame_libretro orica -gameflix_lua oric -cass"; src="https://archive.org/download/mame-sl/mame-sl/oric1_cass.zip/oric1_cass/";;
 *"/camplynx/MAME/"*) core="mame_libretro lynx48k -gameflix_tape 'LOAD \"\"\n||5||||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/camplynx_cass.zip/camplynx_cass/";;
 *"/camplynx/Flop MAME/"*) core="mame_libretro lynx128k -flop1"; src="https://archive.org/download/mame-sl/mame-sl/camplynx_flop.zip/camplynx_flop/";;
-*"/orao/MAME/"*) core="mame_libretro orao -gameflix_lua oraot -cass"; src="https://archive.org/download/mame-sl/mame-sl/orao.zip/orao/";;
-*"/vg5k/MAME/"*) core="mame_libretro vg5k -cass"; src="https://archive.org/download/mame-sl/mame-sl/vg5k.zip/vg5k/";;
+*"/orao/MAME/"*) core="mame_libretro orao103 -gameflix_lua oraot -cass"; src="https://archive.org/download/mame-sl/mame-sl/orao.zip/orao/";;
+*"/vg5k/MAME/"*) core="mame_libretro vg5k -gameflix_tape 'CLOAD\n|RUN\n|5' -cass"; src="https://archive.org/download/mame-sl/mame-sl/vg5k.zip/vg5k/";;
 *"/pegasus/MAME/"*) core="mame_libretro pegasus -rom1"; src="https://archive.org/download/mame-sl/mame-sl/pegasus_cart.zip/pegasus_cart/";;
 *"/juku/MAME/"*) core="mame_libretro juku -flop1"; src="https://archive.org/download/mame-sl/mame-sl/juku.zip/juku/";;
-*"/x07/MAME/"*) core="mame_libretro x07 -gameflix_lua x07 -cass"; src="https://archive.org/download/mame-sl/mame-sl/x07_cass.zip/x07_cass/";;
+*"/x07/MAME/"*) core="mame_libretro x07 -gameflix_tape 'CLOAD\n|RUN\n|5|90' -cass"; src="https://archive.org/download/mame-sl/mame-sl/x07_cass.zip/x07_cass/";;
 *"/x07/Card MAME/"*) core="mame_libretro x07 -cart"; src="https://archive.org/download/mame-sl/mame-sl/x07_card.zip/x07_card/";;
 *"/alice/A32 MAME/"*) core="mame_libretro alice32 -autoboot_command 'CLOAD\nRUN\n' -autoboot_delay 3 -cass"; src="https://archive.org/download/mame-sl/mame-sl/alice32.zip/alice32/";;
 *"/alice/A90 MAME/"*) core="mame_libretro alice90 -autoboot_command 'CLOAD\nRUN\n' -autoboot_delay 3 -cass"; src="https://archive.org/download/mame-sl/mame-sl/alice90.zip/alice90/";;
