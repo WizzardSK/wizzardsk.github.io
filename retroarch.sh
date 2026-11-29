@@ -1123,6 +1123,7 @@ case "$adresar/" in
 *"/svmu/Demo/"*) core="mame_libretro svmu -gameflix_lua svmu -quik"; src="https://archive.org/download/tosec-main/Sega/Visual%20Memory%20System/Demos/Sega%20Visual%20Memory%20System%20-%20Demos%20%28TOSEC-v2023-08-29%29.zip/";;
 *"/svmu/MAME/"*) core="mame_libretro svmu -gameflix_lua svmu -quik"; src="https://archive.org/download/mame-sl/mame-sl/svmu.zip/svmu/";;
 *"/pockstat/TOSEC/"*) core="mame_libretro pockstat -cart"; src="https://archive.org/download/tosec-main/Sony/PocketStation/Various/Sony%20PocketStation%20-%20Various%20%28TOSEC-v2014-05-29%29.zip/";;
+*"/ngage/NoIntro/"*) core="eka2l1_libretro"; ext=""; src="https://archive.org/download/NokiaN-Gage201808/ROMS.zip/";;
 *"/j2me/NoIntro/"*) core="squirreljme_libretro"; ext="jar"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
 *"/palm/NoIntro/"*) core="mu_libretro"; ext="prc"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
 esac
@@ -1320,6 +1321,30 @@ gameflix_vflash_bios() {
   fi
   rm -f "$dir/vflash_us.bin.part"
   echo "Could not fetch the boot ROM - put 70004.bin or vflash_us.bin in $dir yourself" >&2
+  return 1
+}
+
+# Nokia N-Gage (eka2l1_libretro): the core runs on a device installed under
+# system/eka2l1 (devices.yml, drives/z, roms). The N-Gage QD firmware on
+# archive.org is laid out as exactly that ("N-GageROM/Data", with its
+# devices.yml beside it); a system/eka2l1 that has devices already is left
+# alone.
+gameflix_ngage_firmware() {
+  local dir="$sysdir/eka2l1" tmp
+  [[ -s "$dir/devices.yml" ]] && return 0
+  mkdir -p "$dir"
+  tmp=$(mktemp -d)
+  echo "Fetching the N-Gage QD firmware ..." >&2
+  if curl -sfL --max-time 900 -o "$tmp/fw.zip" \
+       "https://archive.org/download/n-gage-rom-eka-2-l-1-windows-x-86-64/N-GageROM%20%2B%20EKA2L1-Windows-x86_64.zip" &&
+     unzip -oq "$tmp/fw.zip" 'N-GageROM/Data/*' 'N-GageROM/devices.yml' -d "$tmp" &&
+     cp -r "$tmp/N-GageROM/Data/drives" "$tmp/N-GageROM/Data/roms" "$dir/" &&
+     cp "$tmp/N-GageROM/devices.yml" "$dir/devices.yml"; then
+    rm -rf "$tmp"
+    return 0
+  fi
+  rm -rf "$tmp"
+  echo "Could not fetch the N-Gage firmware - install a device into $dir yourself" >&2
   return 1
 }
 
@@ -2063,6 +2088,7 @@ if [[ "$core" == *libretro* ]]; then
   corerel=""
   case "$corebin" in
     flashem_libretro) corerel="https://github.com/WizzardSK/flashem-libretro/releases/latest/download" ;;
+    eka2l1_libretro) corerel="https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download" ;;
   esac
   corepath=""
   for d in "${coredirs[@]}"; do
@@ -2095,7 +2121,7 @@ if [[ "$core" == *libretro* ]]; then
       if [[ -n "$corerel" ]]; then
         echo "Fetching core $corebin ($barch) from $corerel ..." >&2
         if curl -sfL --max-time 600 "$corerel/${corebin}_linux-${barch}.so" -o "$tmpz" &&
-           cp "$tmpz" "$dl/$corebin.so"; then
+           cp "$tmpz" "$dl/$corebin.so" && chmod 755 "$dl/$corebin.so"; then
           curl -sfL --max-time 60 "$corerel/$corebin.info" -o "$dl/$corebin.info" || rm -f "$dl/$corebin.info"
           if gameflix_core_arch_ok "$dl/$corebin.so"; then corepath="$dl/$corebin.so"; else rm -f "$dl/$corebin.so"; fi
         fi
@@ -2129,7 +2155,7 @@ if [[ "$core" == *libretro* ]]; then
   fi
   # Whatever core we ended up with - the one asked for, the one fetched, or the
   # near-name fallback - it is the one whose firmware has to be there.
-  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; esac
+  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; */eka2l1_libretro.so) gameflix_ngage_firmware ;; esac
   gameflix_fetch_firmware "$(basename "$corepath" .so)"
   case "$1" in */chihiro/*) gameflix_chihiro_files ;; */ps3/*) LC_ALL=C gameflix_ps3_dkey "$1" ;; esac
 fi
