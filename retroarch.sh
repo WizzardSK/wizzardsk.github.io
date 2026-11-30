@@ -791,6 +791,9 @@ case "$adresar/" in
 *"/phc25/MAME/"*) core="mame_libretro phc25 -gameflix_tape 'CLOAD\n|RUN\n|5||||usage|1\n' -cass"; src="https://archive.org/download/mame-sl/mame-sl/phc25_cass.zip/phc25_cass/";;
 *"/pasopia/Games WAV/"*) core="csp_libretro pasopia"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/pasopia/Comp WAV/"*) core="csp_libretro pasopia"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia/Compilations/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Compilations%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2019-12-18%29.zip/";;
+*"/pasopia7/Games DSK/"*) core="csp_libretro pasopia7"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia%207/Games/%5BDSK%5D/Toshiba%20Pasopia%207%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/pasopia7/Games WAV/"*) core="csp_libretro pasopia7"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia%207/Games/%5BWAV%5D/Toshiba%20Pasopia%207%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/multi8/Games CAS/"*) core="csp_libretro multi8"; src="https://archive.org/download/tosec-main/Mitsubishi/Multi%208/Games/%5BCAS%5D/Mitsubishi%20Multi%208%20-%20Games%20-%20%5BCAS%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/laser310/200 VZ/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20200/Games/%5BVZ%5D/VTech%20Laser%20200%20-%20Games%20-%20%5BVZ%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/laser310/200 App/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20200/Applications/VTech%20Laser%20200%20-%20Applications%20%28TOSEC-v2014-07-30%29.zip/";;
 *"/laser310/310 App/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20310/Applications/VTech%20Laser%20310%20-%20Applications%20%28TOSEC-v2014-01-21%29.zip/";;
@@ -955,6 +958,7 @@ case "$adresar/" in
 *"/pc80/PC-8001 N-BASIC Flop MAME/"*) core="mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1"; src="https://archive.org/download/mame-sl/mame-sl/pc8001_flop.zip/pc8001_flop/";;
 *"/pc80/PC-8001mkII N80 Flop MAME/"*) core="mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1"; src="https://archive.org/download/mame-sl/mame-sl/pc8001mk2_flop.zip/pc8001mk2_flop/";;
 *"/pc80/PC-8001mkIISR N80SR Flop MAME/"*) core="mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1"; src="https://archive.org/download/mame-sl/mame-sl/pc8001mk2sr_flop.zip/pc8001mk2sr_flop/";;
+*"/pc8201/Games/"*) core="csp_libretro pc8201"; src="https://archive.org/download/tosec-main/NEC/PC-8201/Games/NEC%20PC-8201%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/pc88/TOSEC/"*) core="quasi88_libretro"; src="https://archive.org/download/tosec-main/NEC/PC-8801/Games/%5BCAS%5D/NEC%20PC-8801%20-%20Games%20-%20%5BCAS%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/pc88/Demo/"*) core="quasi88_libretro"; src="https://archive.org/download/tosec-main/NEC/PC-8801/Demos/NEC%20PC-8801%20-%20Demos%20%28TOSEC-v2014-04-23%29.zip/";;
 *"/pc88/Flop MAME/"*) core="mame_libretro pc8801 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/pc8801_flop.zip/pc8801_flop/";;
@@ -1008,6 +1012,7 @@ case "$adresar/" in
 *"/mz700/MAME/"*) core="mame_libretro mz700 -gameflix_lua mzrun -cass"; src="https://archive.org/download/mame-sl/mame-sl/mz700_cass.zip/mz700_cass/";;
 *"/mz800/Games/"*) core="mame_libretro mz800 -gameflix_lua mz800 -cass"; src="https://archive.org/download/tosec-main/Sharp/MZ-800%20%26%20MZ-1500/Games/%5BMZF%5D/Sharp%20MZ-800%20%26%20MZ-1500%20-%20Games%20-%20%5BMZF%5D%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/mz800/MAME/"*) core="mame_libretro mz800 -gameflix_lua mz800 -cass"; src="https://archive.org/download/mame-sl/mame-sl/mz800_cass.zip/mz800_cass/";;
+*"/mz80b/Games MZT/"*) core="csp_libretro mz80b"; src="https://archive.org/download/tosec-main/Sharp/MZ-80B/Games/%5BMZT%5D/Sharp%20MZ-80B%20-%20Games%20-%20%5BMZT%5D%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/mz2000/MZT/"*) core="mame_libretro mz2000 -autoboot_command 'C' -autoboot_delay 5 -cass"; src="https://archive.org/download/tosec-main/Sharp/MZ-2000%20%26%20MZ-2200/Games/%5BMTW%5D/Sharp%20MZ-2000%20%26%20MZ-2200%20-%20Games%20-%20%5BMTW%5D%20%28TOSEC-v2024-01-15%29.zip/";;
 *"/mz2000/MAME/"*) core="mame_libretro mz2000 -autoboot_command 'C' -autoboot_delay 5 -cass"; src="https://archive.org/download/mame-sl/mame-sl/mz2000_cass.zip/mz2000_cass/";;
 *"/mz2000/Flop MAME/"*) core="mame_libretro mz2000 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/mz2000_flop.zip/mz2000_flop/";;
@@ -1017,6 +1022,8 @@ case "$adresar/" in
 *"/pv1000/MAME/"*) core="mame_libretro pv1000 -cart"; src="https://archive.org/download/mame-sl/mame-sl/pv1000.zip/pv1000/";;
 *"/pv2000/TOSEC/"*) core="mame_libretro pv2000 -cart"; src="https://archive.org/download/tosec-main/Casio/PV-2000/Games/Casio%20PV-2000%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/pv2000/MAME/"*) core="mame_libretro pv2000 -cart"; src="https://archive.org/download/mame-sl/mame-sl/pv2000.zip/pv2000/";;
+*"/fp1100/Games D88/"*) core="csp_libretro fp1100"; src="https://archive.org/download/tosec-main/Casio/FP-1000%20%26%20FP-1100/Games/%5BD88%5D/Casio%20FP-1000%20%26%20FP-1100%20-%20Games%20-%20%5BD88%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/fp1100/Games WAV/"*) core="csp_libretro fp1100"; src="https://archive.org/download/tosec-main/Casio/FP-1000%20%26%20FP-1100/Games/%5BWAV%5D/Casio%20FP-1000%20%26%20FP-1100%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/loopy/NoIntro/"*) core="mame_libretro casloopy -cart"; src="https://archive.org/download/ni-roms/roms/Casio%20-%20Loopy%20%28LittleEndian%29.zip/";;
 *"/loopy/TOSEC/"*) core="mame_libretro casloopy -cart"; src="https://archive.org/download/tosec-main/Casio/Loopy/Games/Multipart/Casio%20Loopy%20-%20Games%20-%20Multipart%20%28TOSEC-v2018-03-08%29.zip/";;
 *"/loopy/MAME/"*) core="mame_libretro casloopy -cart"; src="https://archive.org/download/mame-sl/mame-sl/casloopy.zip/casloopy/";;
@@ -1353,29 +1360,54 @@ gameflix_ngage_firmware() {
 
 # Common Source Code Project (csp_libretro <machine>): one core for the
 # machines of Takeda's emulators. The machine's ROMs go in system/csp/<machine>/
-# under the names CSP wants (taken from MAME sets, or for Family BASIC from the
-# No-Intro NES set, whose headered .nes is the image CSP reads).
+# under the names CSP wants, out of the MAME set of the same machine
+# ("member>NAME" pairs split by '|', as members hold spaces; "member>NAME@2048" keeps the second 2 KB: Pasopia 7's
+# font is the upper half of its 4 KB chip), or for Family BASIC out of the
+# No-Intro NES set, whose headered .nes is the image CSP reads.
 gameflix_csp_roms() {
-  local dir="$sysdir/csp/$1" tmp
+  local dir="$sysdir/csp/$1" tmp set="$1" pairs pair member name skip rc=0
+  case "$1" in
+    pasopia)  pairs="tbasic.rom>TBASIC.ROM|5t_2716.ic79>FONT.ROM" ;;
+    pasopia7) pairs="basic.rom>BASIC.ROM|bios.rom>BIOS.ROM|2732.ic146>FONT.ROM@2048" ;;
+    multi8)   pairs="basic.rom>BASIC.ROM|font.rom>FONT.ROM|kanji.rom>KANJI.ROM" ;;
+    pc8201)   pairs="3256a41-3b1*>IPL.ROM" ;;
+    mz80b)    pairs="ipl.rom>IPL.ROM|mzfont.rom>FONT.ROM" ;;
+    fp1100)   pairs="basic.rom>BASIC.ROM|sub1.rom>SUB1.ROM|sub2.rom>SUB2.ROM|sub3.rom>SUB3.ROM" ;;
+    familybasic) pairs="" ;;
+    *) return 0 ;;
+  esac
   mkdir -p "$dir"
   tmp=$(mktemp -d)
-  case "$1" in
-    pasopia)
-      [[ -s "$dir/TBASIC.ROM" && -s "$dir/FONT.ROM" ]] && { rm -rf "$tmp"; return 0; }
-      echo "Fetching the Pasopia ROMs ..." >&2
-      curl -sfL --max-time 300 -o "$tmp/p.zip" "$mame_sys_url/pasopia.zip" &&
-        unzip -p "$tmp/p.zip" tbasic.rom > "$dir/TBASIC.ROM" &&
-        unzip -p "$tmp/p.zip" 5t_2716.ic79 > "$dir/FONT.ROM" ;;
-    familybasic)
-      [[ -s "$dir/BASIC_V3.NES" ]] && { rm -rf "$tmp"; return 0; }
+  if [[ "$1" == familybasic ]]; then
+    if [[ ! -s "$dir/BASIC_V3.NES" ]]; then
       echo "Fetching Family BASIC V3 ..." >&2
       gameflix_ia_auth
       curl -sfL --location-trusted --max-time 300 ${ia_auth:+-H "Authorization: $ia_auth"} -o "$tmp/f.zip" \
         "https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20Entertainment%20System%20%28Headered%29.zip/Family%20BASIC%20V3%20%28Japan%29.zip" &&
         unzip -p "$tmp/f.zip" '*.nes' > "$dir/BASIC_V3.NES" &&
-        cp "$dir/BASIC_V3.NES" "$dir/BASIC.NES" ;;
-  esac
-  local rc=$?
+        cp "$dir/BASIC_V3.NES" "$dir/BASIC.NES"
+      rc=$?
+    fi
+  else
+    local have=1
+    while IFS= read -r pair; do
+      name="${pair##*>}"; name="${name%@*}"
+      [[ -s "$dir/$name" ]] || have=0
+    done < <(printf '%s\n' "$pairs" | tr '|' '\n')
+    if [[ $have == 0 ]]; then
+      echo "Fetching the $set ROMs ..." >&2
+      if curl -sfL --max-time 300 -o "$tmp/r.zip" "$mame_sys_url/$set.zip"; then
+        while IFS= read -r pair; do
+          member="${pair%>*}"; name="${pair##*>}"; skip=0
+          [[ "$name" == *@* ]] && { skip="${name#*@}"; name="${name%@*}"; }
+          unzip -p "$tmp/r.zip" "$member" | tail -c +$((skip + 1)) | head -c $((skip ? skip : 1048576)) > "$dir/$name" || rc=1
+          [[ -s "$dir/$name" ]] || rc=1
+        done < <(printf '%s\n' "$pairs" | tr '|' '\n')
+      else
+        rc=1
+      fi
+    fi
+  fi
   rm -rf "$tmp"
   [[ $rc == 0 ]] || echo "Could not fetch the $1 ROMs - put them in $dir yourself" >&2
   return $rc
@@ -1384,20 +1416,34 @@ gameflix_csp_roms() {
 # The machine is picked by the core options Manufacturer and Machine; RetroArch
 # reads a game's own options file, config/<core name>/<content name>.opt, so
 # the launcher writes one. The core types <content>.autotype on the machine's
-# keyboard (a line @N waits until frame N, !play presses the tape's Play):
-# the commands that load and start a tape, as the snap capture worked out.
+# keyboard (a line @N waits until frame N, !play presses the tape's Play,
+# !wait waits until the tape has stopped, !key N presses virtual key N): the
+# commands that load and start a tape. Disks start by themselves.
 gameflix_csp_setup() {
-  local m="$1" rom="$2" optdir name
+  local m="$1" rom="$2" optdir name maker label extra="" type=""
   optdir="${sysdir%/system}/config/Common Source Code Project"
-  name="${rom##*/}"; name="${name%.*}"
-  mkdir -p "$optdir"
   case "$m" in
-    pasopia)
-      printf 'csp_maker = "TOSHIBA"\ncsp_machine_toshiba = "TOSHIBA PASOPIA"\n' > "$optdir/$name.opt"
+    pasopia)  maker=TOSHIBA; label="TOSHIBA PASOPIA"
       # T-BASIC asks how many files first; RUN typed while CLOAD reads the
-      # tape waits in the keyboard buffer (Pasopia Derby tested)
-      printf '@700\n0\n@1000\nCLOAD\n@1300\nRUN\n' > "$rom.autotype" ;;
-    familybasic)
+      # tape waits in the keyboard buffer
+      type='@700\n0\n@1000\nCLOAD\n@1300\nRUN\n' ;;
+    pasopia7) maker=TOSHIBA; label="TOSHIBA PASOPIA 7"
+      type='@1000\n0\n@1300\n0\n@1600\nCLOAD\n!wait\nRUN\n' ;;
+    multi8)   maker=MITSUBISHI; label="MITSUBISHI Electric MULTI 8"
+      # CLOAD wants the name, which a .cas holds after its ten sync bytes. The
+      # core types for Caps Lock on, which is off: a lower-case letter goes
+      # with Shift, so the name is typed in lower case to arrive in upper case
+      local fname=""
+      [[ "$rom" == *.[cC][aA][sS] && $(od -An -t x1 -N 2 "$rom" | tr -d ' ') == d3d3 ]] && fname=$(dd if="$rom" bs=1 skip=10 count=6 2>/dev/null | tr -d '\000' | tr -cd 'A-Za-z0-9 ' | tr 'A-Z' 'a-z')
+      type="@300\nCLOAD\"${fname}\"\n!wait\nRUN\n" ;;
+    pc8201)   maker=NEC; label="NEC PC-8201"
+      # the menu's first entry is BASIC
+      type='@300\n\n@500\nRUN"CAS:"\n' ;;
+    mz80b)    maker=SHARP; label="SHARP MZ-80B" ;;   # the IPL loads the tape
+    fp1100)   maker=CASIO; label="CASIO FP-1100"
+      type='@300\nRUN"CAS0:"\n' ;;
+    familybasic) maker=Nintendo; label="Nintendo Family BASIC"
+      extra='csp_familybasic_boot_mode = "BASIC V3"\n'
       # The TOSEC tapes (8-bit WAVs) have the opposite polarity to the one the
       # Famicom keyboard reads (CSP and MAME alike: ?TP ERROR); the copy the
       # core gets has every sample turned over (255 - b after the header).
@@ -1411,12 +1457,18 @@ gameflix_csp_setup() {
           cp "$rom" "$csp_rom"
         fi
       fi
-      name="${csp_rom##*/}"; name="${name%.*}"
-      printf 'csp_maker = "Nintendo"\ncsp_machine_nintendo = "Nintendo Family BASIC"\ncsp_familybasic_boot_mode = "BASIC V3"\n' > "$optdir/$name.opt"
-      # The data recorder has no motor control: LOAD, then Play, then RUN once
-      # the tape has played through (!wait)
-      printf '@40\nLOAD\n@60\n!play\n!wait\nRUN\n' > "$csp_rom.autotype" ;;
+      rom="$csp_rom"
+      # no motor control: LOAD, then Play, then RUN once the tape has played
+      type='@40\nLOAD\n@60\n!play\n!wait\nRUN\n' ;;
+    *) return 0 ;;
   esac
+  case "$rom" in *.[wW][aA][vV]|*.[cC][aA][sS]|*.[cC][mM][tT]|*.[mM][zZ][tT]) ;; *) type="" ;; esac
+  mkdir -p "$optdir"
+  name="${rom##*/}"; name="${name%.*}"
+  printf 'csp_maker = "%s"\ncsp_machine_%s = "%s"\n%b' "$maker" "$(printf '%s' "$maker" | tr 'A-Z' 'a-z')" "$label" "$extra" > "$optdir/$name.opt"
+  rm -f "$rom.autotype"
+  [[ -n "$type" ]] && printf '%b' "$type" > "$rom.autotype"
+  return 0
 }
 
 # Sega Chihiro (xemu_libretro): the BIOS, the media board flash and the

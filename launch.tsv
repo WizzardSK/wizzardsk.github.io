@@ -781,6 +781,9 @@ Voxatron/	vox
 /phc25/MAME/	mame_libretro phc25 -gameflix_tape 'CLOAD\n|RUN\n|5||||usage|1\n' -cass		https://archive.org/download/mame-sl/mame-sl/phc25_cass.zip/phc25_cass/
 /pasopia/Games WAV/	csp_libretro pasopia		https://archive.org/download/tosec-main/Toshiba/Pasopia/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
 /pasopia/Comp WAV/	csp_libretro pasopia		https://archive.org/download/tosec-main/Toshiba/Pasopia/Compilations/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Compilations%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2019-12-18%29.zip/
+/pasopia7/Games DSK/	csp_libretro pasopia7		https://archive.org/download/tosec-main/Toshiba/Pasopia%207/Games/%5BDSK%5D/Toshiba%20Pasopia%207%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2024-07-03%29.zip/
+/pasopia7/Games WAV/	csp_libretro pasopia7		https://archive.org/download/tosec-main/Toshiba/Pasopia%207/Games/%5BWAV%5D/Toshiba%20Pasopia%207%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
+/multi8/Games CAS/	csp_libretro multi8		https://archive.org/download/tosec-main/Mitsubishi/Multi%208/Games/%5BCAS%5D/Mitsubishi%20Multi%208%20-%20Games%20-%20%5BCAS%5D%20%28TOSEC-v2024-07-03%29.zip/
 /laser310/200 VZ/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20200/Games/%5BVZ%5D/VTech%20Laser%20200%20-%20Games%20-%20%5BVZ%5D%20%28TOSEC-v2025-01-15%29.zip/
 /laser310/200 App/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20200/Applications/VTech%20Laser%20200%20-%20Applications%20%28TOSEC-v2014-07-30%29.zip/
 /laser310/310 App/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20310/Applications/VTech%20Laser%20310%20-%20Applications%20%28TOSEC-v2014-01-21%29.zip/
@@ -945,6 +948,7 @@ Voxatron/	vox
 /pc80/PC-8001 N-BASIC Flop MAME/	mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1		https://archive.org/download/mame-sl/mame-sl/pc8001_flop.zip/pc8001_flop/
 /pc80/PC-8001mkII N80 Flop MAME/	mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1		https://archive.org/download/mame-sl/mame-sl/pc8001mk2_flop.zip/pc8001mk2_flop/
 /pc80/PC-8001mkIISR N80SR Flop MAME/	mame_libretro pc8001mk2sr -gameflix_lua pc80run -flop1		https://archive.org/download/mame-sl/mame-sl/pc8001mk2sr_flop.zip/pc8001mk2sr_flop/
+/pc8201/Games/	csp_libretro pc8201		https://archive.org/download/tosec-main/NEC/PC-8201/Games/NEC%20PC-8201%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/
 /pc88/TOSEC/	quasi88_libretro		https://archive.org/download/tosec-main/NEC/PC-8801/Games/%5BCAS%5D/NEC%20PC-8801%20-%20Games%20-%20%5BCAS%5D%20%28TOSEC-v2024-07-03%29.zip/
 /pc88/Demo/	quasi88_libretro		https://archive.org/download/tosec-main/NEC/PC-8801/Demos/NEC%20PC-8801%20-%20Demos%20%28TOSEC-v2014-04-23%29.zip/
 /pc88/Flop MAME/	mame_libretro pc8801 -flop1		https://archive.org/download/mame-sl/mame-sl/pc8801_flop.zip/pc8801_flop/
@@ -998,6 +1002,7 @@ Voxatron/	vox
 /mz700/MAME/	mame_libretro mz700 -gameflix_lua mzrun -cass		https://archive.org/download/mame-sl/mame-sl/mz700_cass.zip/mz700_cass/
 /mz800/Games/	mame_libretro mz800 -gameflix_lua mz800 -cass		https://archive.org/download/tosec-main/Sharp/MZ-800%20%26%20MZ-1500/Games/%5BMZF%5D/Sharp%20MZ-800%20%26%20MZ-1500%20-%20Games%20-%20%5BMZF%5D%20%28TOSEC-v2022-06-08%29.zip/
 /mz800/MAME/	mame_libretro mz800 -gameflix_lua mz800 -cass		https://archive.org/download/mame-sl/mame-sl/mz800_cass.zip/mz800_cass/
+/mz80b/Games MZT/	csp_libretro mz80b		https://archive.org/download/tosec-main/Sharp/MZ-80B/Games/%5BMZT%5D/Sharp%20MZ-80B%20-%20Games%20-%20%5BMZT%5D%20%28TOSEC-v2022-06-08%29.zip/
 /mz2000/MZT/	mame_libretro mz2000 -autoboot_command 'C' -autoboot_delay 5 -cass		https://archive.org/download/tosec-main/Sharp/MZ-2000%20%26%20MZ-2200/Games/%5BMTW%5D/Sharp%20MZ-2000%20%26%20MZ-2200%20-%20Games%20-%20%5BMTW%5D%20%28TOSEC-v2024-01-15%29.zip/
 /mz2000/MAME/	mame_libretro mz2000 -autoboot_command 'C' -autoboot_delay 5 -cass		https://archive.org/download/mame-sl/mame-sl/mz2000_cass.zip/mz2000_cass/
 /mz2000/Flop MAME/	mame_libretro mz2000 -flop1		https://archive.org/download/mame-sl/mame-sl/mz2000_flop.zip/mz2000_flop/
@@ -1007,6 +1012,8 @@ Voxatron/	vox
 /pv1000/MAME/	mame_libretro pv1000 -cart		https://archive.org/download/mame-sl/mame-sl/pv1000.zip/pv1000/
 /pv2000/TOSEC/	mame_libretro pv2000 -cart		https://archive.org/download/tosec-main/Casio/PV-2000/Games/Casio%20PV-2000%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/
 /pv2000/MAME/	mame_libretro pv2000 -cart		https://archive.org/download/mame-sl/mame-sl/pv2000.zip/pv2000/
+/fp1100/Games D88/	csp_libretro fp1100		https://archive.org/download/tosec-main/Casio/FP-1000%20%26%20FP-1100/Games/%5BD88%5D/Casio%20FP-1000%20%26%20FP-1100%20-%20Games%20-%20%5BD88%5D%20%28TOSEC-v2024-07-03%29.zip/
+/fp1100/Games WAV/	csp_libretro fp1100		https://archive.org/download/tosec-main/Casio/FP-1000%20%26%20FP-1100/Games/%5BWAV%5D/Casio%20FP-1000%20%26%20FP-1100%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
 /loopy/NoIntro/	mame_libretro casloopy -cart		https://archive.org/download/ni-roms/roms/Casio%20-%20Loopy%20%28LittleEndian%29.zip/
 /loopy/TOSEC/	mame_libretro casloopy -cart		https://archive.org/download/tosec-main/Casio/Loopy/Games/Multipart/Casio%20Loopy%20-%20Games%20-%20Multipart%20%28TOSEC-v2018-03-08%29.zip/
 /loopy/MAME/	mame_libretro casloopy -cart		https://archive.org/download/mame-sl/mame-sl/casloopy.zip/casloopy/
