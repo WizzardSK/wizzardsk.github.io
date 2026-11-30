@@ -376,6 +376,7 @@ case "$adresar/" in
 *"/fds/Demo/"*) core="nestopia_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Demos/Nintendo%20Famicom%20Disk%20System%20-%20Demos%20%28TOSEC-v2018-03-08%29.zip/";;
 *"/fds/Edu/"*) core="nestopia_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Educational/Nintendo%20Famicom%20Disk%20System%20-%20Educational%20%28TOSEC-v2018-03-08%29.zip/";;
 *"/fds/Disk System MAME/"*) core="mame_libretro fds -flop"; src="https://archive.org/download/mame-sl/mame-sl/famicom_flop.zip/famicom_flop/";;
+*"/familybasic/Games WAV/"*) core="csp_libretro familybasic"; src="https://archive.org/download/tosec-main/Nintendo/Family%20BASIC/Games/%5BWAV%5D/Nintendo%20Family%20BASIC%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/snes/NoIntro/"*) core="snes9x_libretro"; src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System.zip/";;
 *"/snes/TOSEC/"*) core="snes9x_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Games/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/snes/Demo/"*) core="snes9x_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Demos/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Demos%20%28TOSEC-v2025-01-15%29.zip/";;
@@ -788,6 +789,8 @@ case "$adresar/" in
 *"/mc10/TOSEC/"*) core="mame_libretro mc10 -ramsize 20K -gameflix_tape 'CLOAD\n|RUN\n|5||||ml' -cass"; src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20MC-10/Various/Tandy%20Radio%20Shack%20TRS-80%20MC-10%20-%20Various%20%28TOSEC-v2014-05-29%29.zip/";;
 *"/mc10/MAME/"*) core="mame_libretro mc10 -ramsize 20K -gameflix_tape 'CLOAD\n|RUN\n|5||||ml' -cass"; src="https://archive.org/download/mame-sl/mame-sl/mc10.zip/mc10/";;
 *"/phc25/MAME/"*) core="mame_libretro phc25 -gameflix_tape 'CLOAD\n|RUN\n|5||||usage|1\n' -cass"; src="https://archive.org/download/mame-sl/mame-sl/phc25_cass.zip/phc25_cass/";;
+*"/pasopia/Games WAV/"*) core="csp_libretro pasopia"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/pasopia/Comp WAV/"*) core="csp_libretro pasopia"; src="https://archive.org/download/tosec-main/Toshiba/Pasopia/Compilations/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Compilations%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2019-12-18%29.zip/";;
 *"/laser310/200 VZ/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20200/Games/%5BVZ%5D/VTech%20Laser%20200%20-%20Games%20-%20%5BVZ%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/laser310/200 App/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20200/Applications/VTech%20Laser%20200%20-%20Applications%20%28TOSEC-v2014-07-30%29.zip/";;
 *"/laser310/310 App/"*) core="mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump"; src="https://archive.org/download/tosec-main/VTech/Laser%20310/Applications/VTech%20Laser%20310%20-%20Applications%20%28TOSEC-v2014-01-21%29.zip/";;
@@ -1346,6 +1349,74 @@ gameflix_ngage_firmware() {
   rm -rf "$tmp"
   echo "Could not fetch the N-Gage firmware - install a device into $dir yourself" >&2
   return 1
+}
+
+# Common Source Code Project (csp_libretro <machine>): one core for the
+# machines of Takeda's emulators. The machine's ROMs go in system/csp/<machine>/
+# under the names CSP wants (taken from MAME sets, or for Family BASIC from the
+# No-Intro NES set, whose headered .nes is the image CSP reads).
+gameflix_csp_roms() {
+  local dir="$sysdir/csp/$1" tmp
+  mkdir -p "$dir"
+  tmp=$(mktemp -d)
+  case "$1" in
+    pasopia)
+      [[ -s "$dir/TBASIC.ROM" && -s "$dir/FONT.ROM" ]] && { rm -rf "$tmp"; return 0; }
+      echo "Fetching the Pasopia ROMs ..." >&2
+      curl -sfL --max-time 300 -o "$tmp/p.zip" "$mame_sys_url/pasopia.zip" &&
+        unzip -p "$tmp/p.zip" tbasic.rom > "$dir/TBASIC.ROM" &&
+        unzip -p "$tmp/p.zip" 5t_2716.ic79 > "$dir/FONT.ROM" ;;
+    familybasic)
+      [[ -s "$dir/BASIC_V3.NES" ]] && { rm -rf "$tmp"; return 0; }
+      echo "Fetching Family BASIC V3 ..." >&2
+      gameflix_ia_auth
+      curl -sfL --location-trusted --max-time 300 ${ia_auth:+-H "Authorization: $ia_auth"} -o "$tmp/f.zip" \
+        "https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20Entertainment%20System%20%28Headered%29.zip/Family%20BASIC%20V3%20%28Japan%29.zip" &&
+        unzip -p "$tmp/f.zip" '*.nes' > "$dir/BASIC_V3.NES" &&
+        cp "$dir/BASIC_V3.NES" "$dir/BASIC.NES" ;;
+  esac
+  local rc=$?
+  rm -rf "$tmp"
+  [[ $rc == 0 ]] || echo "Could not fetch the $1 ROMs - put them in $dir yourself" >&2
+  return $rc
+}
+
+# The machine is picked by the core options Manufacturer and Machine; RetroArch
+# reads a game's own options file, config/<core name>/<content name>.opt, so
+# the launcher writes one. The core types <content>.autotype on the machine's
+# keyboard (a line @N waits until frame N, !play presses the tape's Play):
+# the commands that load and start a tape, as the snap capture worked out.
+gameflix_csp_setup() {
+  local m="$1" rom="$2" optdir name
+  optdir="${sysdir%/system}/config/Common Source Code Project"
+  name="${rom##*/}"; name="${name%.*}"
+  mkdir -p "$optdir"
+  case "$m" in
+    pasopia)
+      printf 'csp_maker = "TOSHIBA"\ncsp_machine_toshiba = "TOSHIBA PASOPIA"\n' > "$optdir/$name.opt"
+      # T-BASIC asks how many files first; RUN typed while CLOAD reads the
+      # tape waits in the keyboard buffer (Pasopia Derby tested)
+      printf '@700\n0\n@1000\nCLOAD\n@1300\nRUN\n' > "$rom.autotype" ;;
+    familybasic)
+      # The TOSEC tapes (8-bit WAVs) have the opposite polarity to the one the
+      # Famicom keyboard reads (CSP and MAME alike: ?TP ERROR); the copy the
+      # core gets has every sample turned over (255 - b after the header).
+      csp_rom="${rom%.*}.csp.wav"
+      if [[ ! -s "$csp_rom" ]]; then
+        if [[ $(od -An -t u2 -j 34 -N 2 "$rom" | tr -d ' ') == 8 ]]; then
+          local a="" b="" i
+          for ((i = 0; i < 256; i++)); do a+=$(printf '\\%03o' $i); b+=$(printf '\\%03o' $((255 - i))); done
+          { head -c 44 "$rom"; tail -c +45 "$rom" | LC_ALL=C tr "$a" "$b"; } > "$csp_rom"
+        else
+          cp "$rom" "$csp_rom"
+        fi
+      fi
+      name="${csp_rom##*/}"; name="${name%.*}"
+      printf 'csp_maker = "Nintendo"\ncsp_machine_nintendo = "Nintendo Family BASIC"\ncsp_familybasic_boot_mode = "BASIC V3"\n' > "$optdir/$name.opt"
+      # The data recorder has no motor control: LOAD, then Play, then RUN once
+      # the tape has played through (!wait)
+      printf '@40\nLOAD\n@60\n!play\n!wait\nRUN\n' > "$csp_rom.autotype" ;;
+  esac
 }
 
 # Sega Chihiro (xemu_libretro): the BIOS, the media board flash and the
@@ -2089,6 +2160,7 @@ if [[ "$core" == *libretro* ]]; then
   case "$corebin" in
     flashem_libretro) corerel="https://github.com/WizzardSK/flashem-libretro/releases/latest/download" ;;
     eka2l1_libretro) corerel="https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download" ;;
+    csp_libretro) corerel="https://github.com/WizzardSK/csp-libretro/releases/latest/download" ;;
   esac
   corepath=""
   for d in "${coredirs[@]}"; do
@@ -2316,6 +2388,13 @@ if [[ "$core" == "mame" || "$core" == "mame "* ]]; then
   eval "cmd=($core)"
   "${cmd[@]}" "${rom}" ${rompath:+-rompath "$rompath"} -skip_gameinfo -snapname "${basename}"
   exit
+fi
+
+if [[ "$core" == "csp_libretro "* ]]; then
+  gameflix_csp_roms "${core#csp_libretro }"
+  csp_rom="$rom"
+  gameflix_csp_setup "${core#csp_libretro }" "$rom"
+  rom="$csp_rom"
 fi
 
 if [[ "$core" == *"libretro"* ]]; then

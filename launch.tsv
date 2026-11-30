@@ -366,6 +366,7 @@ Voxatron/	vox
 /fds/Demo/	nestopia_libretro		https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Demos/Nintendo%20Famicom%20Disk%20System%20-%20Demos%20%28TOSEC-v2018-03-08%29.zip/
 /fds/Edu/	nestopia_libretro		https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Educational/Nintendo%20Famicom%20Disk%20System%20-%20Educational%20%28TOSEC-v2018-03-08%29.zip/
 /fds/Disk System MAME/	mame_libretro fds -flop		https://archive.org/download/mame-sl/mame-sl/famicom_flop.zip/famicom_flop/
+/familybasic/Games WAV/	csp_libretro familybasic		https://archive.org/download/tosec-main/Nintendo/Family%20BASIC/Games/%5BWAV%5D/Nintendo%20Family%20BASIC%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
 /snes/NoIntro/	snes9x_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System.zip/
 /snes/TOSEC/	snes9x_libretro		https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Games/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
 /snes/Demo/	snes9x_libretro		https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Demos/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Demos%20%28TOSEC-v2025-01-15%29.zip/
@@ -778,6 +779,8 @@ Voxatron/	vox
 /mc10/TOSEC/	mame_libretro mc10 -ramsize 20K -gameflix_tape 'CLOAD\n|RUN\n|5||||ml' -cass		https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20MC-10/Various/Tandy%20Radio%20Shack%20TRS-80%20MC-10%20-%20Various%20%28TOSEC-v2014-05-29%29.zip/
 /mc10/MAME/	mame_libretro mc10 -ramsize 20K -gameflix_tape 'CLOAD\n|RUN\n|5||||ml' -cass		https://archive.org/download/mame-sl/mame-sl/mc10.zip/mc10/
 /phc25/MAME/	mame_libretro phc25 -gameflix_tape 'CLOAD\n|RUN\n|5||||usage|1\n' -cass		https://archive.org/download/mame-sl/mame-sl/phc25_cass.zip/phc25_cass/
+/pasopia/Games WAV/	csp_libretro pasopia		https://archive.org/download/tosec-main/Toshiba/Pasopia/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
+/pasopia/Comp WAV/	csp_libretro pasopia		https://archive.org/download/tosec-main/Toshiba/Pasopia/Compilations/Games/%5BWAV%5D/Toshiba%20Pasopia%20-%20Compilations%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2019-12-18%29.zip/
 /laser310/200 VZ/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20200/Games/%5BVZ%5D/VTech%20Laser%20200%20-%20Games%20-%20%5BVZ%5D%20%28TOSEC-v2025-01-15%29.zip/
 /laser310/200 App/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20200/Applications/VTech%20Laser%20200%20-%20Applications%20%28TOSEC-v2014-07-30%29.zip/
 /laser310/310 App/	mame_libretro laser310 -mem laser_64k -autoboot_command 'RUN\n' -autoboot_delay 3 -dump		https://archive.org/download/tosec-main/VTech/Laser%20310/Applications/VTech%20Laser%20310%20-%20Applications%20%28TOSEC-v2014-01-21%29.zip/
