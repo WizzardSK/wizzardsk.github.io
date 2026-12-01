@@ -914,9 +914,9 @@ case "$adresar/" in
 *"/thomson/TO7 QD MAME/"*) core="mame_libretro to7 -flop"; src="https://archive.org/download/mame-sl/mame-sl/to7_qd.zip/to7_qd/";;
 *"/thomson/TO8 QD MAME/"*) core="mame_libretro to8 -flop"; src="https://archive.org/download/mame-sl/mame-sl/to8_qd.zip/to8_qd/";;
 *"/rainbow/Games/"*) core="mame_libretro rainbow -gameflix_pad 409600 -gameflix_lua rainbow -flop1 cpm8021 -flop2"; src="https://archive.org/download/tosec-main/DEC/Rainbow%20100/Games/DEC%20Rainbow%20100%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
-*"/rainbow/Applications/"*) core="mame_libretro rainbow -gameflix_lua rainbowboot -flop1"; src="https://archive.org/download/tosec-main/DEC/Rainbow%20100/Applications/DEC%20Rainbow%20100%20-%20Applications%20%28TOSEC-v2018-07-01%29.zip/";;
-*"/rainbow/OS/"*) core="mame_libretro rainbow -gameflix_lua rainbowboot -flop1"; src="https://archive.org/download/tosec-main/DEC/Rainbow%20100/Operating%20Systems/DEC%20Rainbow%20100%20-%20Operating%20Systems%20%28TOSEC-v2018-07-01%29.zip/";;
-*"/rainbow/MAME/"*) core="mame_libretro rainbow -gameflix_lua rainbowboot -flop1"; src="https://archive.org/download/mame-sl/mame-sl/rainbow.zip/rainbow/";;
+*"/rainbow/Applications/"*) core="mame_libretro rainbow -ramsize 512K -gameflix_lua rainbowboot -flop3 cpm8021 -flop4 msdos211 -flop1"; src="https://archive.org/download/tosec-main/DEC/Rainbow%20100/Applications/DEC%20Rainbow%20100%20-%20Applications%20%28TOSEC-v2018-07-01%29.zip/";;
+*"/rainbow/OS/"*) core="mame_libretro rainbow -ramsize 512K -gameflix_lua rainbowboot -flop3 cpm8021 -flop4 msdos211 -flop1"; src="https://archive.org/download/tosec-main/DEC/Rainbow%20100/Operating%20Systems/DEC%20Rainbow%20100%20-%20Operating%20Systems%20%28TOSEC-v2018-07-01%29.zip/";;
+*"/rainbow/MAME/"*) core="mame_libretro rainbow -ramsize 512K -gameflix_lua rainbowboot -flop3 cpm8021 -flop4 msdos211 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/rainbow.zip/rainbow/";;
 *"/tiki100/MAME/"*) core="mame_libretro tiki100 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/tiki100.zip/tiki100/";;
 *"/pro128/Cass MAME/"*) core="mame_libretro pro128 -gameflix_tape 'RUN\"\"\n||10|||1|usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/pro128_cass.zip/pro128_cass/";;
 *"/pro128/Cart MAME/"*) core="mame_libretro pro128 -cart"; src="https://archive.org/download/mame-sl/mame-sl/pro128_cart.zip/pro128_cart/";;
