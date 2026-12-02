@@ -417,6 +417,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/nds/Edu/"*) src="https://archive.org/download/tosec-main/Nintendo/DS/Educational/Nintendo%20DS%20-%20Educational%20%28TOSEC-v2021-07-22%29.zip/";;
   *"/dsi/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Decrypted%29.zip/";;
   *"/dsi/TOSEC/"*) src="https://archive.org/download/tosec-main/Nintendo/DSi/Games/Nintendo%20DSi%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
+  *"/dsi/DSiWare/"*) src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Digital%29%20%28CDN%29%20%28Decrypted%29.zip/";;
   *"/3ds/NoIntro/"*) src="https://archive.org/download/nintendo-nintendo-3ds-games-decrypted/Nintendo%20-%20Nintendo%203DS/";;
   *"/sg1000/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Sega%20-%20SG-1000.zip/";;
   *"/sg1000/TOSEC/"*) src="https://archive.org/download/tosec-main/Sega/Game%201000/Games/Sega%20Game%201000%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;

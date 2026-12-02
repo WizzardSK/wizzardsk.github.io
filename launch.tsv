@@ -424,6 +424,7 @@ Voxatron/	vox
 /nds/Edu/	melonds_libretro		https://archive.org/download/tosec-main/Nintendo/DS/Educational/Nintendo%20DS%20-%20Educational%20%28TOSEC-v2021-07-22%29.zip/
 /dsi/NoIntro/	melondsds_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Decrypted%29.zip/
 /dsi/TOSEC/	melondsds_libretro		https://archive.org/download/tosec-main/Nintendo/DSi/Games/Nintendo%20DSi%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/
+/dsi/DSiWare/	melondsds_libretro		https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Digital%29%20%28CDN%29%20%28Decrypted%29.zip/
 /3ds/NoIntro/	citra_libretro	3ds	https://archive.org/download/nintendo-nintendo-3ds-games-decrypted/Nintendo%20-%20Nintendo%203DS/
 /sg1000/NoIntro/	gearsystem_libretro		https://archive.org/download/ni-roms/roms/Sega%20-%20SG-1000.zip/
 /sg1000/TOSEC/	gearsystem_libretro		https://archive.org/download/tosec-main/Sega/Game%201000/Games/Sega%20Game%201000%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/

@@ -434,6 +434,7 @@ case "$adresar/" in
 *"/nds/Edu/"*) core="melonds_libretro"; src="https://archive.org/download/tosec-main/Nintendo/DS/Educational/Nintendo%20DS%20-%20Educational%20%28TOSEC-v2021-07-22%29.zip/";;
 *"/dsi/NoIntro/"*) core="melondsds_libretro"; src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Decrypted%29.zip/";;
 *"/dsi/TOSEC/"*) core="melondsds_libretro"; src="https://archive.org/download/tosec-main/Nintendo/DSi/Games/Nintendo%20DSi%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
+*"/dsi/DSiWare/"*) core="melondsds_libretro"; src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Nintendo%20DSi%20%28Digital%29%20%28CDN%29%20%28Decrypted%29.zip/";;
 *"/3ds/NoIntro/"*) core="citra_libretro"; ext="3ds"; src="https://archive.org/download/nintendo-nintendo-3ds-games-decrypted/Nintendo%20-%20Nintendo%203DS/";;
 *"/sg1000/NoIntro/"*) core="gearsystem_libretro"; src="https://archive.org/download/ni-roms/roms/Sega%20-%20SG-1000.zip/";;
 *"/sg1000/TOSEC/"*) core="gearsystem_libretro"; src="https://archive.org/download/tosec-main/Sega/Game%201000/Games/Sega%20Game%201000%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
@@ -2467,6 +2468,34 @@ if [[ "$core" == "csp_libretro "* ]]; then
   csp_rom="$rom"
   gameflix_csp_setup "${core#csp_libretro }" "$rom"
   rom="$csp_rom"
+fi
+
+# Nintendo DSi: melonDS DS in DSi mode, with the DSi BIOS, firmware and NAND
+# in its system folder (melonDS DS/). A DSiWare title of No-Intro's CDN set is
+# a zip of its program (a content file named by its number, 00000000 or
+# 00000001...) and its TMD (tmd.0, tmd.1...): the program goes to the
+# cache as <name>.nds (the zip may be on a read-only mount), and the TMD where
+# the core looks for it to install the title on the NAND for the session
+# (melonDS DS/tmd/<name>.tmd).
+if [[ "$core" == melondsds_libretro && "$adresar/" == *"/dsi/"* ]]; then
+  dsi_name="${1##*/}"; dsi_name="${dsi_name%.*}"
+  dsi_app=""; dsi_tmd=""
+  if [[ "$1" == *.zip ]]; then
+    dsi_app=$(unzip -Z1 "$1" 2>/dev/null | grep -xE '[0-9a-fA-F]{8}' | head -n 1)
+    dsi_tmd=$(unzip -Z1 "$1" 2>/dev/null | grep -xE 'tmd(\.[0-9]+)?' | head -n 1)
+  fi
+  if [[ -n "$dsi_app" ]]; then
+    dsi_dir="${XDG_CACHE_HOME:-$HOME/.cache}/gameflix/dsi"
+    mkdir -p "$dsi_dir"
+    unzip -p "$1" "$dsi_app" > "$dsi_dir/$dsi_name.nds" && rom="$dsi_dir/$dsi_name.nds"
+    if [[ -n "$dsi_tmd" ]]; then
+      mkdir -p "$sysdir/melonDS DS/tmd"
+      unzip -p "$1" "$dsi_tmd" > "$sysdir/melonDS DS/tmd/$dsi_name.tmd"
+    fi
+  fi
+  # the game's own options file (config/<core>/<content>.opt)
+  mkdir -p "$radir/config/melonDS DS"
+  printf 'melonds_console_mode = "dsi"\n' > "$radir/config/melonDS DS/$dsi_name.opt"
 fi
 
 if [[ "$core" == *"libretro"* ]]; then
