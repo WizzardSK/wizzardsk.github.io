@@ -800,7 +800,7 @@ case "$adresar/" in
 *"/bk/Demo [V0]/"*) core="bk_libretro"; src="https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Demos/%5BV0%5D/Elektronika%20BK-0010-0011M%20-%20Demos%20-%20%5BV0%5D%20%28TOSEC-v2024-01-15%29.zip/";;
 *"/bk/Demo [WAV]/"*) core="bk_libretro"; src="https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Demos/%5BWAV%5D/Elektronika%20BK-0010-0011M%20-%20Demos%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/bk/MAME/"*) core="mame_libretro bk0010 -gameflix_tape '||5||||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/bk0010.zip/bk0010/";;
-*"/pmd85/MAME/"*) core="mame_libretro pmd851 -gameflix_lua pmd85 -cass"; src="https://archive.org/download/mame-sl/mame-sl/pmd85_cass.zip/pmd85_cass/";;
+*"/pmd85/MAME/"*) core="mame_libretro pmd852a -gameflix_lua pmd85 -cass"; src="https://archive.org/download/mame-sl/mame-sl/pmd85_cass.zip/pmd85_cass/";;
 *"/lviv/MAME/"*) core="mame_libretro lviv -gameflix_tape 'CLOAD\"\"\n|RUN\n|10||||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/lviv.zip/lviv/";;
 *"/mc1000/MAME/"*) core="mame_libretro mc1000 -gameflix_tape 'TLOAD\n|RUN\n|5||||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/mc1000_cass.zip/mc1000_cass/";;
 *"/pecom64/MAME/"*) core="mame_libretro pecom64 -gameflix_lua pecom64 -cass"; src="https://archive.org/download/mame-sl/mame-sl/pecom_cass.zip/pecom_cass/";;
@@ -809,7 +809,7 @@ case "$adresar/" in
 *"/orion128/Cass MAME/"*) core="mame_libretro orion128 -cart romdisk -gameflix_lua orion -cass"; src="https://archive.org/download/mame-sl/mame-sl/orion_cass.zip/orion_cass/";;
 *"/orion128/Cart MAME/"*) core="mame_libretro orion128 -cart"; src="https://archive.org/download/mame-sl/mame-sl/orion_cart.zip/orion_cart/";;
 *"/videobrain/MAME/"*) core="mame_libretro vidbrain -cart"; src="https://archive.org/download/mame-sl/mame-sl/vidbrain.zip/vidbrain/";;
-*"/super80/Cass MAME/"*) core="mame_libretro super80 -gameflix_tape '||5||0.2||usage' -cass"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
+*"/super80/Cass MAME/"*) core="mame_libretro super80m -gameflix_compat 'M=super80m,V=super80v,R=super80r,D=super80d,DEF=super80d,E=super80e' -gameflix_lua s80run -cass"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
 *"/super80/Flop MAME/"*) core="mame_libretro super80r -flop1"; src="https://archive.org/download/mame-sl/mame-sl/super80_flop.zip/super80_flop/";;
 *"/bbcmicro/TOSEC/"*) core="mame_libretro bbcb -gameflix_lua bbcboot -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Games/%5BADL%5D/Acorn%20BBC%20-%20Games%20-%20%5BADL%5D%20%28TOSEC-v2013-10-22%29.zip/";;
 *"/bbcmicro/Demo [BIN]/"*) core="mame_libretro bbcb -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Demos/%5BBIN%5D/Acorn%20BBC%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2013-10-22%29.zip/";;
@@ -2373,6 +2373,30 @@ if [[ "$core" == "mame_libretro" || "$core" == "mame_libretro "* ]]; then
   elif [[ "$mame_args" =~ (^|[[:space:]])-gameflix_lua[[:space:]]+([^[:space:]]+) ]]; then
     lua_name="${BASH_REMATCH[2]}"
     mame_args="${mame_args/"${BASH_REMATCH[0]}"/ }"
+  fi
+  # -gameflix_compat 'M=super80m,V=super80v,...': the machine the software
+  # list names for the entry in its compatibility feature, the first of the
+  # pairs it lists; the table's machine when it names none of them
+  # (Super-80: a tape is for one model, and the plain V1.2 loads hardly any)
+  if [[ "$mame_args" =~ (^|[[:space:]])-gameflix_compat[[:space:]]+\'([^\']*)\' ]]; then
+    compat_map="${BASH_REMATCH[2]}"
+    mame_args="${mame_args/"${BASH_REMATCH[0]}"/ }"
+    if [[ "$src" =~ /mame-sl/([^/]+)\.zip/ ]]; then
+      compat_xml="$sysdir/mame/hash/${BASH_REMATCH[1]}.xml"
+      mkdir -p "$sysdir/mame/hash"
+      [[ -f "$compat_xml" ]] || curl -sfL -o "$compat_xml" \
+        "https://raw.githubusercontent.com/libretro/mame/master/hash/${BASH_REMATCH[1]}.xml" || rm -f "$compat_xml"
+      compat_item="${rom##*/}"; compat_item="${compat_item%.*}"
+      compat=$(awk -v n="<software name=\"$compat_item\"" 'index($0, n) { f = 1 }
+        f && /name="compatibility"/ { sub(/.*value="/, ""); sub(/".*/, ""); print; exit }
+        f && /<\/software>/ { exit }' "$compat_xml" 2>/dev/null)
+      for pair in ${compat_map//,/ }; do
+        if [[ ",$compat," == *",${pair%%=*},"* ]]; then
+          mame_args="${pair#*=} ${mame_args#* }"
+          break
+        fi
+      done
+    fi
   fi
   gameflix_fetch_mame_bios "${mame_args%% *}"
   gameflix_fetch_mame_software "$mame_args"

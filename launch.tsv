@@ -779,7 +779,7 @@ Voxatron/	vox
 /bk/Demo [V0]/	bk_libretro		https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Demos/%5BV0%5D/Elektronika%20BK-0010-0011M%20-%20Demos%20-%20%5BV0%5D%20%28TOSEC-v2024-01-15%29.zip/
 /bk/Demo [WAV]/	bk_libretro		https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Demos/%5BWAV%5D/Elektronika%20BK-0010-0011M%20-%20Demos%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/
 /bk/MAME/	mame_libretro bk0010 -gameflix_tape '||5||||usage' -cass		https://archive.org/download/mame-sl/mame-sl/bk0010.zip/bk0010/
-/pmd85/MAME/	mame_libretro pmd851 -gameflix_lua pmd85 -cass		https://archive.org/download/mame-sl/mame-sl/pmd85_cass.zip/pmd85_cass/
+/pmd85/MAME/	mame_libretro pmd852a -gameflix_lua pmd85 -cass		https://archive.org/download/mame-sl/mame-sl/pmd85_cass.zip/pmd85_cass/
 /lviv/MAME/	mame_libretro lviv -gameflix_tape 'CLOAD""\n|RUN\n|10||||usage' -cass		https://archive.org/download/mame-sl/mame-sl/lviv.zip/lviv/
 /mc1000/MAME/	mame_libretro mc1000 -gameflix_tape 'TLOAD\n|RUN\n|5||||usage' -cass		https://archive.org/download/mame-sl/mame-sl/mc1000_cass.zip/mc1000_cass/
 /pecom64/MAME/	mame_libretro pecom64 -gameflix_lua pecom64 -cass		https://archive.org/download/mame-sl/mame-sl/pecom_cass.zip/pecom_cass/
@@ -788,7 +788,7 @@ Voxatron/	vox
 /orion128/Cass MAME/	mame_libretro orion128 -cart romdisk -gameflix_lua orion -cass		https://archive.org/download/mame-sl/mame-sl/orion_cass.zip/orion_cass/
 /orion128/Cart MAME/	mame_libretro orion128 -cart		https://archive.org/download/mame-sl/mame-sl/orion_cart.zip/orion_cart/
 /videobrain/MAME/	mame_libretro vidbrain -cart		https://archive.org/download/mame-sl/mame-sl/vidbrain.zip/vidbrain/
-/super80/Cass MAME/	mame_libretro super80 -gameflix_tape '||5||0.2||usage' -cass		https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/
+/super80/Cass MAME/	mame_libretro super80m -gameflix_compat 'M=super80m,V=super80v,R=super80r,D=super80d,DEF=super80d,E=super80e' -gameflix_lua s80run -cass		https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/
 /super80/Flop MAME/	mame_libretro super80r -flop1		https://archive.org/download/mame-sl/mame-sl/super80_flop.zip/super80_flop/
 /bbcmicro/TOSEC/	mame_libretro bbcb -gameflix_lua bbcboot -flop1		https://archive.org/download/tosec-main/Acorn/BBC/Games/%5BADL%5D/Acorn%20BBC%20-%20Games%20-%20%5BADL%5D%20%28TOSEC-v2013-10-22%29.zip/
 /bbcmicro/Demo [BIN]/	mame_libretro bbcb -flop1		https://archive.org/download/tosec-main/Acorn/BBC/Demos/%5BBIN%5D/Acorn%20BBC%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2013-10-22%29.zip/
