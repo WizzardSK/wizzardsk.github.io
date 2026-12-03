@@ -217,8 +217,8 @@ case "$adresar/" in
 *"/zxspectrum/Cart MAME/"*) core="mame_libretro specpls3 -cart"; src="https://archive.org/download/mame-sl/mame-sl/spectrum_cart.zip/spectrum_cart/";;
 *"/zxspectrum/MGT Flop MAME/"*) core="mame_libretro spec128 -exp plusd -flop1"; src="https://archive.org/download/mame-sl/mame-sl/spectrum_mgt_flop.zip/spectrum_mgt_flop/";;
 *"/specpls3/MAME/"*) core="mame_libretro specpls3 -flop"; src="https://archive.org/download/mame-sl/mame-sl/specpls3_flop.zip/specpls3_flop/";;
-*"/ql/Demos MDV/"*) core="mame_libretro ql -autoboot_command 'BOOT\n' -autoboot_delay 5 -utap1"; ext="mdv"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BBAS%5D/Sinclair%20QL%20-%20Demos%20-%20%5BBAS%5D%20%28TOSEC-v2024-07-03%29.zip/";;
-*"/ql/Demo [MDV]/"*) core="mame_libretro ql -autoboot_command 'BOOT\n' -autoboot_delay 5 -utap1"; ext="mdv"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BMDV%5D/Sinclair%20QL%20-%20Demos%20-%20%5BMDV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/ql/Demos MDV/"*) core="mame_libretro ql -gameflix_lua qlrun -gameflix_nomedia"; ext="bas"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BBAS%5D/Sinclair%20QL%20-%20Demos%20-%20%5BBAS%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+*"/ql/Demo [MDV]/"*) core="mame_libretro ql -gameflix_lua qlrun -utap1"; ext="mdv"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BMDV%5D/Sinclair%20QL%20-%20Demos%20-%20%5BMDV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/ql/Cass MAME/"*) core="mame_libretro ql -autoboot_command 'BOOT\n' -autoboot_delay 5 -utap1"; src="https://archive.org/download/mame-sl/mame-sl/ql_cass.zip/ql_cass/";;
 *"/ql/Cart MAME/"*) core="mame_libretro ql -cart"; src="https://archive.org/download/mame-sl/mame-sl/ql_cart.zip/ql_cart/";;
 *"/ql/Flop MAME/"*) core="mame_libretro ql -exp trump -flop"; src="https://archive.org/download/mame-sl/mame-sl/ql_flop.zip/ql_flop/";;
