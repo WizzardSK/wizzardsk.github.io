@@ -861,11 +861,11 @@ Voxatron/	vox
 /coco/Edu [ROM]/	mame_libretro coco3 -cart		https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Educational/%5BROM%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Educational%20-%20%5BROM%5D%20%28TOSEC-v2011-01-01%29.zip/
 /coco/MAME/	mame_libretro coco3 -cart		https://archive.org/download/mame-sl/mame-sl/coco_cart.zip/coco_cart/
 /coco/Flop MAME/	mame_libretro coco3 -gameflix_tape 'DOS\n||4||||usage+coco' -flop1		https://archive.org/download/mame-sl/mame-sl/coco_flop.zip/coco_flop/
-/samcoupe/DSK/	mame_libretro samcoupe -gameflix_tape 'BOOT\n||4' -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Compilations/Games/MGT%20Sam%20Coupe%20-%20Compilations%20-%20Games%20%28TOSEC-v2023-08-29%29.zip/
-/samcoupe/Demo [DSK]/	mame_libretro samcoupe -gameflix_tape 'BOOT\n||4' -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BDSK%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BDSK%5D%20%28TOSEC-v2024-01-15%29.zip/
-/samcoupe/Demo [MGT]/	mame_libretro samcoupe -gameflix_tape 'BOOT\n||4' -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BMGT%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BMGT%5D%20%28TOSEC-v2024-01-15%29.zip/
-/samcoupe/Demo [SAD]/	mame_libretro samcoupe -gameflix_tape 'BOOT\n||4' -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BSAD%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BSAD%5D%20%28TOSEC-v2014-04-11%29.zip/
-/samcoupe/Demo [TD0]/	mame_libretro samcoupe -gameflix_tape 'BOOT\n||4' -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BTD0%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BTD0%5D%20%28TOSEC-v2014-04-11%29.zip/
+/samcoupe/DSK/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Compilations/Games/MGT%20Sam%20Coupe%20-%20Compilations%20-%20Games%20%28TOSEC-v2023-08-29%29.zip/
+/samcoupe/Demo [DSK]/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BDSK%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BDSK%5D%20%28TOSEC-v2024-01-15%29.zip/
+/samcoupe/Demo [MGT]/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BMGT%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BMGT%5D%20%28TOSEC-v2024-01-15%29.zip/
+/samcoupe/Demo [SAD]/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BSAD%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BSAD%5D%20%28TOSEC-v2014-04-11%29.zip/
+/samcoupe/Demo [TD0]/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/tosec-main/MGT/Sam%20Coupe/Demos/%5BTD0%5D/MGT%20Sam%20Coupe%20-%20Demos%20-%20%5BTD0%5D%20%28TOSEC-v2014-04-11%29.zip/
 /samcoupe/MAME/	mame_libretro samcoupe -gameflix_lua samboot -flop1		https://archive.org/download/mame-sl/mame-sl/samcoupe_flop.zip/samcoupe_flop/
 /samcoupe/Cass MAME/	mame_libretro samcoupe -autoboot_command 'LOAD ""\n' -autoboot_delay 5 -cass		https://archive.org/download/mame-sl/mame-sl/samcoupe_cass.zip/samcoupe_cass/
 /enterprise/Games/	ep128emu_core_libretro		https://archive.org/download/tosec-main/Enterprise/64%20%26%20128/Games/%5BAPP%5D/Enterprise%2064%20%26%20128%20-%20Games%20-%20%5BAPP%5D%20%28TOSEC-v2021-07-25%29.zip/
