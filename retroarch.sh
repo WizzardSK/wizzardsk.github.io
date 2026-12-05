@@ -645,6 +645,7 @@ case "$adresar/" in
 *"/dos/TDC 2011/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2011/";;
 *"/dos/TDC 2014/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2014/";;
 *"/dos/TDC 2015/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2015/";;
+*"/win3x/eXoWin3x/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exowin3x_202107/eXo/eXoWin3x/";;
 *"/xbox/XISO 0-M/"*) core="xemu_libretro"; src="https://archive.org/download/metal-gear-solid-2-substance-usa/";;
 *"/xbox/XISO M-Z/"*) core="xemu_libretro"; src="https://archive.org/download/microsoft-xbox-xemu.xisoready-software-collection-part-2/";;
 *"/xbox/XISO Extra/"*) core="xemu_libretro"; src="https://archive.org/download/microsoft-xbox-xemu-ready-software-collection-part-3/";;
@@ -809,7 +810,7 @@ case "$adresar/" in
 *"/orion128/Cass MAME/"*) core="mame_libretro orion128 -cart romdisk -gameflix_lua orion -cass"; src="https://archive.org/download/mame-sl/mame-sl/orion_cass.zip/orion_cass/";;
 *"/orion128/Cart MAME/"*) core="mame_libretro orion128 -cart"; src="https://archive.org/download/mame-sl/mame-sl/orion_cart.zip/orion_cart/";;
 *"/videobrain/MAME/"*) core="mame_libretro vidbrain -cart"; src="https://archive.org/download/mame-sl/mame-sl/vidbrain.zip/vidbrain/";;
-*"/super80/Cass MAME/"*) core="mame_libretro super80m -gameflix_compat 'M=super80m,V=super80v,R=super80r,D=super80d,DEF=super80d,E=super80e' -gameflix_lua s80run -cass"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
+*"/super80/Cass MAME/"*) core="mame_libretro super80m -gameflix_compat 'M=super80m"; ext="V=super80v"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
 *"/super80/Flop MAME/"*) core="mame_libretro super80r -flop1"; src="https://archive.org/download/mame-sl/mame-sl/super80_flop.zip/super80_flop/";;
 *"/bbcmicro/TOSEC/"*) core="mame_libretro bbcb -gameflix_lua bbcboot -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Games/%5BADL%5D/Acorn%20BBC%20-%20Games%20-%20%5BADL%5D%20%28TOSEC-v2013-10-22%29.zip/";;
 *"/bbcmicro/Demo [BIN]/"*) core="mame_libretro bbcb -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Demos/%5BBIN%5D/Acorn%20BBC%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2013-10-22%29.zip/";;
@@ -1860,9 +1861,10 @@ gameflix_chd_names() {
 }
 
 # A Sega Lindbergh game, once unpacked, is the folder beside where its zip was
-# (gameflix_lindbergh): not fetched again
+# (gameflix_lindbergh): not fetched again; an eXoWin3x game too
+# (gameflix_exowin3x)
 lindbergh_unpacked=0
-[[ "$core" == linuxloader_libretro && "$1" == *.zip && -d "${1%.zip}" ]] && lindbergh_unpacked=1
+[[ ( "$core" == linuxloader_libretro || "$src" == *exowin3x* ) && "$1" == *.zip && -d "${1%.zip}" ]] && lindbergh_unpacked=1
 
 if [[ -n "$src" && ! -e "$1" && $lindbergh_unpacked == 0 ]]; then
   mkdir -p "$(dirname "$1")"
@@ -2165,6 +2167,74 @@ gameflix_lindbergh() {
   echo "Lindbergh program: ${rom#$game/}" >&2
 }
 [[ "$core" == linuxloader_libretro && "$1" == *.zip ]] && gameflix_lindbergh "$1"
+
+# Windows 3.x games from eXoWin3x. A game's zip is its C: drive (its folder
+# holds WINDOWS\, the sound card's drivers and the game), unpacked once into
+# the folder of its name beside it, as Windows writes to it. How it starts is
+# in the game's dosbox.conf, in the collection's metadata zip on the Internet
+# Archive (!win3x\<folder>\dosbox.conf): its mount/imgmount lines name paths
+# relative to the collection (.\eXoWin3x\<folder>\cd\x.cue), written out here
+# as absolute ones, each part matched without case (the conf says cd, the
+# folder is CD). DOSBox Pure runs the conf.
+gameflix_exowin3x_path() {
+  local p="${1//\\//}" out="$2" part real
+  p="${p#/}"
+  local IFS=/
+  for part in $p; do
+    [[ -z "$part" ]] && continue
+    real=$(find "$out" -mindepth 1 -maxdepth 1 -iname "$part" 2>/dev/null | head -n 1)
+    out="${real:-$out/$part}"
+  done
+  printf '%s' "$out"
+}
+
+gameflix_exowin3x_enc() {
+  local LC_ALL=C s="$1" i c e=""
+  for ((i=0;i<${#s};i++)); do
+    c="${s:i:1}"
+    case "$c" in [a-zA-Z0-9._~-]) e+="$c" ;; *) printf -v c '%d' "'$c"; printf -v c '%%%02X' $((c & 255)); e+="$c" ;; esac
+  done
+  printf '%s' "$e"
+}
+
+gameflix_exowin3x() {
+  local zip="$1" game="${1%.zip}" top conf line pre path post
+  if [[ ! -d "$game" ]]; then
+    echo "Unpacking $(basename "$zip") ..." >&2
+    rm -rf "$game.part"; mkdir -p "$game.part"
+    unzip -qo "$zip" -d "$game.part" || { rm -rf "$game.part"; echo "Could not unpack $zip" >&2; exit 1; }
+    mv "$game.part" "$game"
+    rm -f "$zip"   # unpacked, the zip is only a second copy (up to 4 GB)
+  fi
+  top=$(find "$game" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+  [[ -n "$top" ]] || { echo "No game folder in $game" >&2; exit 1; }
+  conf="$game/gameflix-dosbox.conf"
+  if [[ ! -s "$conf" ]]; then
+    echo "Fetching dosbox.conf of ${top##*/} ..." >&2
+    curl -sfL --retry 3 -o "$conf.orig" "https://archive.org/download/exowin3x_202107/Content/%21Win3Xmetadata.zip/eXo/eXoWin3x/%21win3x/$(gameflix_exowin3x_enc "${top##*/}")/dosbox.conf" ||
+      { rm -f "$conf.orig"; echo "No dosbox.conf for ${top##*/}" >&2; exit 1; }
+    : > "$conf.part"
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      line="${line%$'\r'}"
+      # every .\eXoWin3x\... path, quoted or not
+      while [[ "$line" =~ ^(.*)\.\\[eE][xX][oO][wW][iI][nN]3[xX]\\(.*)$ ]]; do
+        pre="${BASH_REMATCH[1]}"; path="${BASH_REMATCH[2]}"; post=""
+        if [[ "$pre" == *\" ]]; then
+          pre="${pre%\"}"
+          [[ "$path" == *\"* ]] && post="${path#*\"}"
+          path="${path%%\"*}"
+        elif [[ "$path" == *" "* ]]; then
+          post=" ${path#* }"; path="${path%% *}"
+        fi
+        line="$pre\"$(gameflix_exowin3x_path "$path" "$game")\"$post"
+      done
+      printf '%s\n' "$line" >> "$conf.part"
+    done < "$conf.orig"
+    mv "$conf.part" "$conf"; rm -f "$conf.orig"
+  fi
+  core="dosbox_pure_libretro"; rom="$conf"
+}
+[[ "$src" == *exowin3x* && "$1" == *.zip ]] && gameflix_exowin3x "$1"
 
 # Ensure the libretro core exists locally: look in the native and flatpak
 # cores directories, fetch from the libretro buildbot if missing, and as a

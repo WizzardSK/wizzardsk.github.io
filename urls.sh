@@ -617,6 +617,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/dos/TDC 2011/"*) src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2011/";;
   *"/dos/TDC 2014/"*) src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2014/";;
   *"/dos/TDC 2015/"*) src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2015/";;
+  *"/win3x/eXoWin3x/"*) src="https://archive.org/download/exowin3x_202107/eXo/eXoWin3x/";;
   *"/xbox/XISO 0-M/"*) src="https://archive.org/download/metal-gear-solid-2-substance-usa/";;
   *"/xbox/XISO M-Z/"*) src="https://archive.org/download/microsoft-xbox-xemu.xisoready-software-collection-part-2/";;
   *"/xbox/XISO Extra/"*) src="https://archive.org/download/microsoft-xbox-xemu-ready-software-collection-part-3/";;
