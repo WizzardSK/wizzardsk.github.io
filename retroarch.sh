@@ -639,6 +639,9 @@ case "$adresar/" in
 *"/msxturbor/Flop MAME/"*) core="mame_libretro fsa1gt -flop1"; src="https://archive.org/download/mame-sl/mame-sl/msxr_flop.zip/msxr_flop/";;
 *"/msxturbor/Cart MAME/"*) core="mame_libretro fsa1gt -cart1"; src="https://archive.org/download/mame-sl/mame-sl/msxr_cart.zip/msxr_cart/";;
 *"/dos/eXoDOS/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exodos-full/eXoDOS/eXo/eXoDOS/";;
+*"/dos/eXoDOS German/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exodos-full/eXoDOS/eXo/eXoDOS/%21german/";;
+*"/dos/eXoDOS Spanish/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exodos-full/eXoDOS/eXo/eXoDOS/%21spanish/";;
+*"/dos/eXoDOS Polish/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exodos-full/eXoDOS/eXo/eXoDOS/%21polish/";;
 *"/dos/TOSEC/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/tosec-main/IBM/PC%20Compatibles/Compilations/Games/%5BIMG%5D/IBM%20PC%20Compatibles%20-%20Compilations%20-%20Games%20-%20%5BIMG%5D%20%28TOSEC-v2024-04-20%29.zip/";;
 *"/dos/App TOSEC/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/tosec-main/IBM/PC%20Compatibles/Applications/Addons%20%26%20Patches/IBM%20PC%20Compatibles%20-%20Applications%20-%20Addons%20%26%20Patches%20%28TOSEC-v2023-11-07%29.zip/";;
 *"/dos/Edu [IMG]/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/tosec-main/IBM/PC%20Compatibles/Educational/%5BIMG%5D/IBM%20PC%20Compatibles%20-%20Educational%20-%20%5BIMG%5D%20%28TOSEC-v2024-04-20%29.zip/";;
