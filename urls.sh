@@ -120,6 +120,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/apple2/Misc MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/apple2_flop_misc.zip/apple2_flop_misc/";;
   *"/apple2/Orig MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/apple2_flop_orig.zip/apple2_flop_orig/";;
   *"/apple2/Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/apple2_cass.zip/apple2_cass/";;
+  *"/apple2gs/eXo/"*) src="https://archive.org/download/eXoAppleIIGS/eXo/eXoAppleIIGS/";;
   *"/apple2gs/2MG/"*) src="https://archive.org/download/tosec-main/Apple/IIGS/Compilations/Games/Apple%20IIGS%20-%20Compilations%20-%20Games%20%28TOSEC-v2023-06-14%29.zip/";;
   *"/apple2gs/Edu/"*) src="https://archive.org/download/tosec-main/Apple/IIGS/Educational/%5B2MG%5D/Apple%20IIGS%20-%20Educational%20-%20%5B2MG%5D%20%28TOSEC-v2024-01-15%29.zip/";;
   *"/apple2gs/App/"*) src="https://archive.org/download/tosec-main/Apple/IIGS/Applications/%5B2MG%5D/Apple%20IIGS%20-%20Applications%20-%20%5B2MG%5D%20%28TOSEC-v2025-01-15%29.zip/";;
