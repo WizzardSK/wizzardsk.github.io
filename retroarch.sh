@@ -645,7 +645,7 @@ case "$adresar/" in
 *"/dos/TDC 2011/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2011/";;
 *"/dos/TDC 2014/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2014/";;
 *"/dos/TDC 2015/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/Total_DOS_Collection_Release_16_March_2019/Games/Files/2015/";;
-*"/win3x/eXoWin3x/"*) core="dosbox_pure_libretro"; src="https://archive.org/download/exowin3x_202107/eXo/eXoWin3x/";;
+*"/win3x/eXoWin3x/"*) core="dosbox_libretro"; src="https://archive.org/download/exowin3x_202107/eXo/eXoWin3x/";;
 *"/win9x/eXoWin9x 1994/"*) core="dosbox_libretro"; src="https://archive.org/download/exowin9x-full/eXoWin9x/eXo/eXoWin9x/1994/";;
 *"/win9x/eXoWin9x 1995/"*) core="dosbox_libretro"; src="https://archive.org/download/exowin9x-full/eXoWin9x/eXo/eXoWin9x/1995/";;
 *"/win9x/eXoWin9x 1996/"*) core="dosbox_libretro"; src="https://archive.org/download/exowin9x-full/eXoWin9x/eXo/eXoWin9x/1996/";;
