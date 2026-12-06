@@ -1867,7 +1867,10 @@ gameflix_chd_names() {
 # (gameflix_lindbergh): not fetched again; an eXoWin3x or eXoWin9x game too
 # (gameflix_exowin3x, gameflix_exowin9x)
 lindbergh_unpacked=0
-[[ ( "$core" == linuxloader_libretro || "$src" == *exowin3x* || "$src" == *exowin9x* ) && "$1" == *.zip && -d "${1%.zip}" ]] && lindbergh_unpacked=1
+[[ ( "$core" == linuxloader_libretro || "$src" == *exowin3x* ) && "$1" == *.zip && -d "${1%.zip}" ]] && lindbergh_unpacked=1
+# eXoWin9x: the folder beside the zip holds only the conf and the game's
+# differencing disk now, the zip stays; unpacked only by an earlier launcher
+[[ "$src" == *exowin9x* && "$1" == *.zip && -n $(find "${1%.zip}" -mindepth 2 -maxdepth 2 -iname '*.vhd' 2>/dev/null | head -n 1) ]] && lindbergh_unpacked=1
 
 if [[ -n "$src" && ! -e "$1" && $lindbergh_unpacked == 0 ]]; then
   mkdir -p "$(dirname "$1")"
@@ -2242,8 +2245,13 @@ gameflix_exowin3x() {
 # Windows 95/98 games from eXoWin9x, in the DOSBox-X core (dosbox_libretro;
 # DOSBox Pure has no differencing VHDs). A game's zip holds its folder: the
 # game's own hard disk (<game>.vhd, D: in Windows, where it is installed) and
-# its CD images or zips; unpacked once beside the zip, as Windows writes to
-# that disk. Windows itself is a base disk shared by all games (W98-C.vhd and
+# its CD images or zips. The zip is mounted into ~/iso (gameflix_open_archive;
+# unpacked there without a mount tool), not unpacked beside it: the game's
+# disk is read from there as the parent of a differencing disk in the folder
+# beside the zip (<zip without .zip>/<game>.vhd), made once, which takes what
+# Windows writes (saves, settings), so the zip stays as downloaded. A game
+# unpacked by an earlier launcher (its folder beside the zip) runs from that
+# folder as before. Windows itself is a base disk shared by all games (W98-C.vhd and
 # five others), from the collection's util zip on the Internet Archive: the
 # conf's vhdmake makes a fresh differencing C: on it at every start. The base
 # disks are members of EXTWin9x.zip, stored inside utilWin9x.zip, each one
@@ -2278,19 +2286,19 @@ gameflix_exowin9x_base() {
 }
 
 gameflix_exowin9x() {
-  local zip="$1" game="${1%.zip}" year top conf line pre path post rel real base
+  local zip="$1" game="${1%.zip}" year top conf line pre path post rel real base root child
   year="${game%/*}"; year="${year##*/}"
+  [[ "$year" =~ ([0-9]{4})$ ]] && year="${BASH_REMATCH[1]}"   # the list's folder: "eXoWin9x 1994"
   base="$sysdir/eXoWin9x"
-  if [[ ! -d "$game" ]]; then
-    echo "Unpacking $(basename "$zip") ..." >&2
-    rm -rf "$game.part"; mkdir -p "$game.part"
-    unzip -qo "$zip" -d "$game.part" || { rm -rf "$game.part"; echo "Could not unpack $zip" >&2; exit 1; }
-    mv "$game.part" "$game"
-    rm -f "$zip"   # unpacked, the zip is only a second copy (up to 7 GB)
-  fi
-  top=$(find "$game" -mindepth 1 -maxdepth 1 -type d | head -n 1)
-  [[ -n "$top" ]] || { echo "No game folder in $game" >&2; exit 1; }
   conf="$game/gameflix-dosbox.conf"
+  root="$game"   # an earlier launcher's unpacked folder: <game>/<top>/<game>.vhd
+  if [[ -z $(find "$game" -mindepth 2 -maxdepth 2 -iname '*.vhd' 2>/dev/null | head -n 1) ]]; then
+    gameflix_open_archive "$zip" || exit 1
+    root="$isodir"
+    mkdir -p "$game"
+  fi
+  top=$(find "$root" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+  [[ -n "$top" ]] || { echo "No game folder in $zip" >&2; exit 1; }
   if [[ ! -s "$conf" ]]; then
     echo "Fetching Play.conf of ${top##*/} ..." >&2
     curl -sfL --retry 3 -o "$conf.orig" "https://archive.org/download/exowin9x-full/eXoWin9x/Content/%21Win9Xmetadata.zip/eXo/eXoWin9x/%21win9x/$year/$(gameflix_exowin3x_enc "${top##*/}")/Play.conf" ||
@@ -2313,9 +2321,17 @@ gameflix_exowin9x() {
           real="$base/emulators/${path//\\//}"
           [[ "${real,,}" == */parent/*.vhd ]] && { gameflix_exowin9x_base "$real" || exit 1; }
         else
-          real=$(gameflix_exowin3x_path "${path#*\\}" "$game")   # past the year
+          real=$(gameflix_exowin3x_path "${path#*\\}" "$root")   # past the year
         fi
         line="$pre\"$real\"$post"
+        # the game's disk in the read-only mount: a differencing disk beside
+        # the zip on it, made only once (vhdmake without -f keeps one that
+        # is there), written to instead
+        if [[ "$root" != "$game" && "${line,,}" =~ ^[[:space:]]*imgmount[[:space:]] && "${real,,}" == *.vhd && "$real" == "$root"/* ]]; then
+          child="$game/${real##*/}"
+          printf 'vhdmake -l "%s" "%s"\n' "$real" "$child" >> "$conf.part"
+          line="$pre\"$child\"$post"
+        fi
       done
       printf '%s\n' "$line" >> "$conf.part"
     done < "$conf.orig"
@@ -2352,7 +2368,7 @@ if [[ "$core" == *libretro* ]]; then
     csp_libretro) corerel="https://github.com/WizzardSK/csp-libretro/releases/latest/download" ;;
     atarivcs_libretro) corerel="https://github.com/WizzardSK/atarivcs-libretro/releases/download/libretro-latest" ;;
     # DOSBox-X, until libretro/dosbox-libretro#158 puts it on the buildbot
-    dosbox_libretro) corerel="https://github.com/WizzardSK/dosbox-libretro/releases/download/libretro-latest" ;;
+    dosbox_libretro) corerel="https://github.com/WizzardSK/dosboxx-libretro/releases/download/libretro-latest" ;;
   esac
   corepath=""
   for d in "${coredirs[@]}"; do
@@ -2430,12 +2446,12 @@ if [[ "$core" == "mame_libretro" || "$core" == "mame_libretro "* ]]; then
     case "$src" in
       *tosec*|*ni-roms*|*redump*|*memorex*)
         # A plain image (TOSEC, No-Intro, Redump), not a MAME set: MAME needs
-        # its path, and it cannot open an image inside a zip.
+        # its path, and it cannot open an image inside a zip. The zip is
+        # mounted (read-only, as the CD systems' are), not unpacked beside it.
         rom="$1"
         if [[ "$1" == *.zip ]]; then
-          mkdir -p "${1%.*}"
-          unzip -oq "$1" -d "${1%.*}"
-          rom=$(gameflix_largest "${1%.*}")
+          gameflix_open_archive "$1"
+          rom=$(gameflix_largest "$isodir")
         fi
         ;;
       *) rom="${1##*/}"; rom="${rom%.*}" ;;   # a set MAME finds by its short name
@@ -2462,14 +2478,16 @@ if [[ "$core" == "mame_libretro" || "$core" == "mame_libretro "* ]]; then
     lua_nomedia=1; mame_args="${mame_args/"${BASH_REMATCH[0]}"/ }"
   fi
   # -gameflix_pad N: a disk image cut off after its last used sector (TOSEC's
-  # Rainbow .cpm), filled up with E5 to N bytes as <name>.img beside it, the
-  # raw image MAME knows by its size
+  # Rainbow .cpm), filled up with E5 to N bytes as <name>.img beside the
+  # downloaded file (the image itself may be in the read-only ~/iso), the raw
+  # image MAME knows by its size
   if [[ "$mame_args" =~ (^|[[:space:]])-gameflix_pad[[:space:]]+([0-9]+) ]]; then
     pad_to="${BASH_REMATCH[2]}"
     mame_args="${mame_args/"${BASH_REMATCH[0]}"/ }"
     pad_have=$(stat -c %s "$rom")
     if (( pad_have < pad_to )); then
-      { cat "$rom"; head -c $((pad_to - pad_have)) /dev/zero | LC_ALL=C tr '\000' '\345'; } > "${rom%.*}.img" && rom="${rom%.*}.img"
+      pad_img="$(dirname "$1")/$(basename "${rom%.*}").img"
+      { cat "$rom"; head -c $((pad_to - pad_have)) /dev/zero | LC_ALL=C tr '\000' '\345'; } > "$pad_img" && rom="$pad_img"
     fi
   fi
   if [[ "$mame_args" =~ (^|[[:space:]])-gameflix_tape[[:space:]]+\'([^\']*)\' ]]; then
