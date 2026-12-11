@@ -818,7 +818,7 @@ case "$adresar/" in
 *"/orion128/Cass MAME/"*) core="mame_libretro orion128 -cart romdisk -gameflix_lua orion -cass"; src="https://archive.org/download/mame-sl/mame-sl/orion_cass.zip/orion_cass/";;
 *"/orion128/Cart MAME/"*) core="mame_libretro orion128 -cart"; src="https://archive.org/download/mame-sl/mame-sl/orion_cart.zip/orion_cart/";;
 *"/videobrain/MAME/"*) core="mame_libretro vidbrain -cart"; src="https://archive.org/download/mame-sl/mame-sl/vidbrain.zip/vidbrain/";;
-*"/super80/Cass MAME/"*) core="mame_libretro super80m -gameflix_compat 'M=super80m"; ext="V=super80v"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
+*"/super80/Cass MAME/"*) core="mame_libretro super80m -gameflix_compat 'M=super80m,V=super80v,R=super80r,D=super80d,DEF=super80d,E=super80e' -gameflix_lua s80run -cass"; src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
 *"/super80/Flop MAME/"*) core="mame_libretro super80r -flop1"; src="https://archive.org/download/mame-sl/mame-sl/super80_flop.zip/super80_flop/";;
 *"/bbcmicro/TOSEC/"*) core="mame_libretro bbcb -gameflix_lua bbcboot -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Games/%5BADL%5D/Acorn%20BBC%20-%20Games%20-%20%5BADL%5D%20%28TOSEC-v2013-10-22%29.zip/";;
 *"/bbcmicro/Demo [BIN]/"*) core="mame_libretro bbcb -flop1"; src="https://archive.org/download/tosec-main/Acorn/BBC/Demos/%5BBIN%5D/Acorn%20BBC%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2013-10-22%29.zip/";;
