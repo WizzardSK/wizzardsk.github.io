@@ -2126,13 +2126,13 @@ gameflix_open_archive() {
     # the cache of fuse-archive goes to disk, not to /tmp, which is often in
     # RAM and too small for a Wii U title
     fa=$(gameflix_fuse_archive) && mkdir -p "$cache/tmp" &&
-      TMPDIR="$cache/tmp" "$fa" $mode "$1" ~/iso && return
+      TMPDIR="$cache/tmp" "$fa" $mode ${gameflix_notrim:+-o notrim} "$1" ~/iso && return
     command -v ratarmount >/dev/null && ratarmount "$1" ~/iso && return
   else
     command -v mount-zip >/dev/null && mount-zip "$1" ~/iso && return
     # a zip compresses each file on its own: lazycache unpacks only what is read
     fa=$(gameflix_fuse_archive) && mkdir -p "$cache/tmp" &&
-      TMPDIR="$cache/tmp" "$fa" -o lazycache "$1" ~/iso && return
+      TMPDIR="$cache/tmp" "$fa" -o lazycache ${gameflix_notrim:+-o notrim} "$1" ~/iso && return
   fi
   # never into a mount point that failed to come off
   mountpoint -q ~/iso 2>/dev/null && { echo "$HOME/iso is still mounted" >&2; return 1; }
@@ -2484,7 +2484,9 @@ gameflix_exowin3x() {
   local zip="$1" game="${1%.zip}" top conf line pre path post root real ov
   root="$game"   # an earlier launcher's unpacked folder: <game>/<top>/WINDOWS
   if [[ -z $(find "$game" -mindepth 1 -maxdepth 1 -type d ! -name gameflix-overlay 2>/dev/null | head -n 1) ]]; then
-    gameflix_open_archive "$zip" || exit 1
+    # the zip's one folder is the game's eXo name: fuse-archive must keep it
+    # (Microsoft Encarta '95's MSEncart was trimmed away, leaving Apps)
+    gameflix_notrim=1 gameflix_open_archive "$zip" || exit 1
     root="$isodir"
     mkdir -p "$game"
   fi
@@ -2584,7 +2586,7 @@ gameflix_exowin9x() {
   conf="$game/gameflix-dosbox.conf"
   root="$game"   # an earlier launcher's unpacked folder: <game>/<top>/<game>.vhd
   if [[ -z $(find "$game" -mindepth 2 -maxdepth 2 -iname '*.vhd' 2>/dev/null | head -n 1) ]]; then
-    gameflix_open_archive "$zip" || exit 1
+    gameflix_notrim=1 gameflix_open_archive "$zip" || exit 1   # keep its folder
     root="$isodir"
     mkdir -p "$game"
   fi
@@ -2635,11 +2637,106 @@ gameflix_exowin9x() {
 [[ "$src" == *exowin9x* && "$1" == *.zip ]] && gameflix_exowin9x "$1"
 [[ "$core" == *-gameflix_exoiigs* && "$1" == *.zip ]] && gameflix_exoiigs_gsplus "$1"
 
+# RetroArch itself: the one on PATH, else the flatpak, else the libretro
+# buildbot's nightly, installed under ~/.local/share/gameflix/retroarch the
+# first time and refreshed from the buildbot at most once a day. Only that
+# copy is updated here: a RetroArch installed some other way has its own.
+# The buildbot builds it for x86_64 (an AppImage, unpacked here so that no
+# FUSE is needed) and aarch64 (the bare program, on the system's libraries).
+ra_home="${XDG_DATA_HOME:-$HOME/.local/share}/gameflix/retroarch"
+gameflix_7z() {   # a 7-Zip for the buildbot's .7z; 7-Zip's static 7zz if none
+  local t a
+  for t in 7z 7zz 7za; do command -v "$t" >/dev/null && { echo "$t"; return 0; }; done
+  t="$ra_home/7zz"
+  if [[ ! -x "$t" ]]; then
+    case "$(uname -m)" in x86_64) a=x64 ;; aarch64|arm64) a=arm64 ;; *) return 1 ;; esac
+    mkdir -p "$ra_home" &&
+      curl -sfL --max-time 300 "https://www.7-zip.org/a/7z2600-linux-$a.tar.xz" | tar -xJ -C "$ra_home" 7zz 2>/dev/null &&
+      chmod 755 "$t" || return 1
+  fi
+  echo "$t"
+}
+gameflix_ra_bin() {   # the program in an unpacked nightly
+  if [[ -x "$1/AppRun" ]]; then echo "$1/AppRun"; else echo "$1/retroarch"; fi
+}
+gameflix_retroarch_nightly() {
+  local barch url stamp z tmp new bin sz code
+  case "$(uname -m)" in x86_64) barch=x86_64 ;; aarch64|arm64) barch=aarch64 ;; *) return 1 ;; esac
+  url="https://buildbot.libretro.com/nightly/linux/$barch/RetroArch.7z"
+  stamp="$ra_home/RetroArch.7z.date"
+  if [[ -d "$ra_home/current" ]]; then
+    [[ -e "$ra_home/checked" && -z "$(find "$ra_home/checked" -mmin +1440 2>/dev/null)" ]] && return 0
+    touch "$ra_home/checked"
+    # not under a running RetroArch (one instance at a time)
+    pgrep -f "$ra_home/current/" >/dev/null && return 0
+  fi
+  mkdir -p "$ra_home" || return 1
+  z="$ra_home/RetroArch.7z.part"
+  [[ -d "$ra_home/current" ]] || echo "Downloading RetroArch (nightly) from the libretro buildbot ..." >&2
+  local since=()
+  [[ -e "$stamp" && -d "$ra_home/current" ]] && since=(-z "$stamp")
+  code=$(curl -sL --max-time 1800 -R "${since[@]}" -o "$z" -w '%{http_code}' "$url")
+  if [[ "$code" != 200 ]]; then
+    rm -f "$z"
+    [[ "$code" == 304 ]] && return 0
+    [[ -d "$ra_home/current" ]] && return 0
+    echo "Could not download RetroArch from $url (HTTP $code)" >&2
+    return 1
+  fi
+  [[ -d "$ra_home/current" ]] && echo "Updating RetroArch (nightly) from the libretro buildbot ..." >&2
+  sz=$(gameflix_7z) || { rm -f "$z"; echo "No 7-Zip to unpack RetroArch with" >&2; return 1; }
+  tmp=$(mktemp -d "$ra_home/unpack.XXXXXX")
+  new="$ra_home/new"; rm -rf "$new"
+  if ! "$sz" x -y -bd -o"$tmp" "$z" >/dev/null; then
+    rm -rf "$tmp" "$z"; echo "Could not unpack $url" >&2; return 1
+  fi
+  if [[ -e "$tmp/RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage" ]]; then
+    ( cd "$tmp" && chmod +x RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage &&
+      ./RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage --appimage-extract >/dev/null ) &&
+      mv "$tmp/squashfs-root" "$new"
+    # the assets, filters, shaders etc. it ships for its config folder, where
+    # this RetroArch looks for them; what is there already stays
+    if [[ -d "$tmp/RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage.home/.config/retroarch" ]]; then
+      mkdir -p "$HOME/.config/retroarch" &&
+        cp -rn "$tmp/RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage.home/.config/retroarch/." "$HOME/.config/retroarch/" 2>/dev/null
+    fi
+  elif [[ -f "$tmp/retroarch" ]]; then
+    mkdir -p "$new" && mv "$tmp/retroarch" "$new/retroarch" && chmod 755 "$new/retroarch"
+  fi
+  rm -rf "$tmp"
+  bin=$(gameflix_ra_bin "$new")
+  # it has to run here before it replaces the copy that does
+  if [[ ! -x "$bin" ]] || ! "$bin" --version >/dev/null 2>&1; then
+    echo "The buildbot's RetroArch does not start on this system:" >&2
+    [[ -x "$bin" ]] && ldd "$bin" 2>/dev/null | grep 'not found' >&2
+    rm -rf "$new" "$z"
+    [[ -d "$ra_home/current" ]] && return 0
+    echo "Install RetroArch with your package manager (or its flatpak) instead." >&2
+    return 1
+  fi
+  rm -rf "$ra_home/current" && mv "$new" "$ra_home/current"
+  touch -r "$z" "$stamp"; rm -f "$z"
+  touch "$ra_home/checked"
+}
+gameflix_retroarch() {   # sets ra_cmd
+  if command -v retroarch >/dev/null; then
+    ra_cmd=(retroarch)
+  elif command -v flatpak >/dev/null && flatpak info org.libretro.RetroArch >/dev/null 2>&1; then
+    ra_cmd=(flatpak run org.libretro.RetroArch)
+  elif gameflix_retroarch_nightly; then
+    ra_cmd=("$(gameflix_ra_bin "$ra_home/current")")
+  else
+    echo "RetroArch is not installed and the libretro buildbot's could not be set up; install RetroArch." >&2
+    exit 1
+  fi
+}
+
 # Ensure the libretro core exists locally: look in the native and flatpak
 # cores directories, fetch from the libretro buildbot if missing, and as a
 # last resort fall back to an installed core with the same name stem
 # (e.g. stella -> stella2014 on arches the buildbot doesn't cover).
 if [[ "$core" == *libretro* ]]; then
+  gameflix_retroarch
   corebin="${core%% *}"
   # Flatpak cores dir first: on flatpak-RetroArch machines a same-named core
   # in ~/.config may be built against the wrong libc for the sandbox.
@@ -2654,20 +2751,20 @@ if [[ "$core" == *libretro* ]]; then
   esac
   # Cores the buildbot did not build come from the releases of their forks.
   # Once the buildbot has one, its build is taken instead (fetched or, for a
-  # fork's copy already here, at the daily check below), unless forkonly: the
-  # buildbot's core of that name is another one.
-  corerel=""; forkonly=""
+  # fork's copy already here, at the daily check below).
+  corerel=""
   case "$corebin" in
     flashem_libretro) corerel="https://github.com/WizzardSK/flashem-libretro/releases/latest/download" ;;
     eka2l1_libretro) corerel="https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download" ;;
     csp_libretro) corerel="https://github.com/WizzardSK/csp-libretro/releases/latest/download" ;;
     atarivcs_libretro) corerel="https://github.com/WizzardSK/atarivcs-libretro/releases/download/libretro-latest" ;;
     gsplus_libretro) corerel="https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest" ;;
-    # DOSBox-X, until libretro/dosbox-libretro#158 puts it on the buildbot
-    dosbox_libretro) corerel="https://github.com/WizzardSK/dosboxx-libretro/releases/download/libretro-latest"; forkonly=1 ;;
+    # DOSBox-X: on the buildbot since libretro/dosbox-libretro#158, the
+    # fork's release only where the buildbot has no build of it (armhf)
+    dosbox_libretro) corerel="https://github.com/WizzardSK/dosboxx-libretro/releases/download/libretro-latest" ;;
   esac
   bbzip="https://buildbot.libretro.com/nightly/linux/${barch}/latest/${corebin}.so.zip"
-  gameflix_on_buildbot() { [[ -z "$forkonly" && -n "$barch" ]] && curl -sfI --max-time 30 "$bbzip" >/dev/null; }
+  gameflix_on_buildbot() { [[ -n "$barch" ]] && curl -sfI --max-time 30 "$bbzip" >/dev/null; }
   corepath=""
   for d in "${coredirs[@]}"; do
     [[ -e "$d/$corebin.so" ]] || continue
@@ -2933,7 +3030,7 @@ if [[ "$core" == "mame_libretro" || "$core" == "mame_libretro "* ]]; then
   lua_rom="\"$rom\""; [[ -n "$lua_nomedia" ]] && lua_rom=""
   echo "${cmd_args:+$cmd_args }$lua_rom${rompath:+ -rompath \"$rompath\"}$hashpath_opt -skip_gameinfo -snapname \"$basename\"$lua_opt" > "$cmd_file"
   trap 'rm -f "$cmd_file" ${lua_file:+"$lua_file"} ${lua_img:+"$lua_img"}' EXIT   # do not litter the ROM dir if we are killed
-  retroarch -L "$corepath" "$cmd_file"
+  "${ra_cmd[@]}" -L "$corepath" "$cmd_file"
   rm -f "$cmd_file" ${lua_file:+"$lua_file"} ${lua_img:+"$lua_img"}
   exit
 fi
@@ -2988,7 +3085,7 @@ if [[ "$core" == melondsds_libretro && "$adresar/" == *"/dsi/"* ]]; then
 fi
 
 if [[ "$core" == *"libretro"* ]]; then
-  retroarch -L "$corepath" "${rom}"
+  "${ra_cmd[@]}" -L "$corepath" "${rom}"
 else
   ${core} "${rom}"
 fi
