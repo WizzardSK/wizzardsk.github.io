@@ -633,6 +633,56 @@ $RetroArch = Find-Exe $env:GAMEFLIX_RETROARCH 'retroarch.exe' (@(
   'Emulators\RetroArch\retroarch.exe',
   'SteamLibrary\steamapps\common\RetroArch\retroarch.exe'
 )))
+# RetroArch itself, when none is installed: the libretro buildbot's nightly,
+# unpacked into %LOCALAPPDATA%\Programs\RetroArch (where the lookup above finds
+# it from then on) and refreshed from the buildbot at most once a day. Only
+# that copy is updated here, marked by gameflix-nightly.txt; a RetroArch
+# installed some other way has its own updater. The archive holds no
+# retroarch.cfg (only retroarch.default.cfg), so an update keeps the settings.
+$RaHome = Join-Path $env:LOCALAPPDATA 'Programs\RetroArch'
+$RaMark = Join-Path $RaHome 'gameflix-nightly.txt'
+function Install-RetroArchNightly([bool]$update) {
+  $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'x86') { 'x86' } else { 'x86_64' }
+  $url = "https://buildbot.libretro.com/nightly/windows/$arch/RetroArch.7z"
+  $remote = $null
+  try { $remote = [string](Invoke-WebRequest -UseBasicParsing -Method Head -Uri $url -TimeoutSec 60).Headers['Last-Modified'] } catch { }
+  if ($update) {
+    if (-not $remote -or (Get-Content -LiteralPath $RaMark -ErrorAction SilentlyContinue) -eq $remote) { return }
+    if (Get-Process retroarch -ErrorAction SilentlyContinue) { return }   # one instance at a time
+    Write-Host 'Updating RetroArch (nightly) from the libretro buildbot ...'
+  } else {
+    Write-Host 'Downloading RetroArch (nightly) from the libretro buildbot ...'
+  }
+  $sz = Get-SevenZip
+  if (-not $sz) { throw "No 7-Zip to unpack RetroArch with; install RetroArch, or 7-Zip." }
+  $tmp = Join-Path $env:TEMP "gameflix-retroarch-$PID"
+  New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+  try {
+    $z = Join-Path $tmp 'RetroArch.7z'
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $z -TimeoutSec 1800
+    & $sz.Source x -y -bd "-o$tmp" $z | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "7-Zip could not unpack $url" }
+    $src = Get-ChildItem -LiteralPath $tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'retroarch.exe') } | Select-Object -First 1
+    if (-not $src) { throw "No retroarch.exe in $url" }
+    New-Item -ItemType Directory -Force -Path $RaHome | Out-Null
+    Copy-Item -Path (Join-Path $src.FullName '*') -Destination $RaHome -Recurse -Force
+    if ($remote) { Set-Content -LiteralPath $RaMark -Value $remote }
+  } catch {
+    if (-not $update) { throw "RetroArch is not installed and the libretro buildbot's could not be set up ($($_.Exception.Message)); install RetroArch." }
+    Write-Host "RetroArch update skipped: $($_.Exception.Message)"
+  } finally {
+    Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+  }
+}
+$raExe = Join-Path $RaHome 'retroarch.exe'
+if ($RetroArch -and (Test-Path -LiteralPath $RaMark) -and
+          [string]::Equals([IO.Path]::GetFullPath($RetroArch), [IO.Path]::GetFullPath($raExe), [StringComparison]::OrdinalIgnoreCase)) {
+  $chk = Join-Path $env:TEMP 'gameflix-retroarch-check'
+  if (-not (Test-Path -LiteralPath $chk) -or (Get-Item -LiteralPath $chk).LastWriteTime -lt (Get-Date).AddDays(-1)) {
+    Set-Content -LiteralPath $chk -Value '' -ErrorAction SilentlyContinue
+    Install-RetroArchNightly $true
+  }
+}
 $CoresDir = if ($env:GAMEFLIX_CORES) { $env:GAMEFLIX_CORES }
             elseif ($RetroArch)      { Join-Path (Split-Path -Parent $RetroArch) 'cores' }
             else                     { Join-Path $env:APPDATA 'RetroArch\cores' }
@@ -641,18 +691,26 @@ $CoresDir = if ($env:GAMEFLIX_CORES) { $env:GAMEFLIX_CORES }
 # buildbot if missing, and as a last resort fall back to an installed core
 # with the same name stem (e.g. stella -> stella2014), mirroring retroarch.end.
 function Resolve-LibretroCore([string]$name) {
+  # none installed: the buildbot's nightly (only for a libretro core, so a
+  # standalone emulator's game does not fetch it)
+  if (-not $RetroArch -and -not $env:GAMEFLIX_RETROARCH) {
+    Install-RetroArchNightly $false
+    if (Test-Path -LiteralPath $raExe) {
+      $script:RetroArch = $raExe
+      if (-not $env:GAMEFLIX_CORES) { $script:CoresDir = Join-Path $RaHome 'cores' }
+    }
+  }
   if (-not $RetroArch) { throw "retroarch.exe not found. Install RetroArch, add it to PATH, or set the GAMEFLIX_RETROARCH environment variable." }
   $dll = Join-Path $CoresDir "$name.dll"
   # Cores the buildbot did not build come from the releases of their forks.
   # Once the buildbot has one, its build is taken instead (fetched or, for a
-  # fork's copy already here, at the daily check below), except DOSBox-X: the
-  # buildbot's dosbox_libretro is another core.
+  # fork's copy already here, at the daily check below). DOSBox-X
+  # (dosbox_libretro) is on the buildbot since libretro/dosbox-libretro#158.
   # The buildbot only ships x86 and x86_64 Windows cores; on ARM64 RetroArch
   # itself runs x86_64 under emulation, so the x86_64 core is the right one.
   $barch = if ($env:PROCESSOR_ARCHITECTURE -eq 'x86') { 'x86' } else { 'x86_64' }
   $bbzip = "https://buildbot.libretro.com/nightly/windows/$barch/latest/$name.dll.zip"
   $onBuildbot = {
-    if ($name -eq 'dosbox_libretro') { return $false }
     try { Invoke-WebRequest -UseBasicParsing -Method Head -Uri $bbzip -TimeoutSec 30 | Out-Null; $true } catch { $false }
   }
   $rel = switch ($name) { 'flashem_libretro' { 'https://github.com/WizzardSK/flashem-libretro/releases/latest/download' } 'eka2l1_libretro' { 'https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download' } 'csp_libretro' { 'https://github.com/WizzardSK/csp-libretro/releases/latest/download' } 'gsplus_libretro' { 'https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest' } 'dosbox_libretro' { 'https://github.com/WizzardSK/dosboxx-libretro/releases/latest/download' } default { $null } }
