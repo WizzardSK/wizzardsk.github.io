@@ -1019,8 +1019,8 @@ case "$adresar/" in
 *"/sv8000/MAME/"*) core="mame_libretro sv8000 -cart"; src="https://archive.org/download/mame-sl/mame-sl/sv8000.zip/sv8000/";;
 *"/playdia/Redump/"*) core="playdiaemu_libretro"; src="https://archive.org/download/bandai_playdia_quick_interactive_system/";;
 *"/pippin/CHD/"*) core="mame_libretro pippin -cdrm"; src="https://archive.org/download/mame-software-list-chds-2/pippin/";;
-*"/pippin/Redump/"*) core="mame_libretro pippin -cdrm"; src="https://archive.org/download/REDUMP_Apple_-_Pippin/";;
-*"/pippin/NonRedump/"*) core="mame_libretro pippin -cdrm"; src="https://archive.org/download/non-redump_apple-bandai_pippin/";;
+*"/pippin/Redump/"*) core="livadix_libretro"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Pippin/";;
+*"/pippin/NonRedump/"*) core="livadix_libretro"; ext="cue"; src="https://archive.org/download/non-redump_apple-bandai_pippin/";;
 *"/myvision/MAME/"*) core="mame_libretro myvision -cart"; src="https://archive.org/download/mame-sl/mame-sl/myvision.zip/myvision/";;
 *"/amigacdtv/Redump/"*) core="puae_libretro"; ext="cue"; src="https://archive.org/download/commodore-amiga-cdtv-redump/";;
 *"/amigacdtv/ISO/"*) core="puae_libretro"; ext="cue"; src="https://archive.org/download/tosec-iso-commodore/Amiga%20CDTV/Games/%5BISO%5D/";;
@@ -1358,6 +1358,27 @@ gameflix_vflash_bios() {
   fi
   rm -f "$dir/vflash_us.bin.part"
   echo "Could not fetch the boot ROM - put 70004.bin or vflash_us.bin in $dir yourself" >&2
+  return 1
+}
+
+# Bandai Pippin (livadix_libretro): the console's ROM in system/livadix, known
+# to the core by its content. It takes the retail ROM 1.0 as the four chip
+# dumps of MAME's set and the development ROM (1.2 and 1.3 it does not).
+gameflix_pippin_rom() {
+  local dir="$sysdir/livadix" tmp
+  [[ -s "$dir/pippin-dev.rom" && ( -s "$dir/pippin.rom" || -s "$dir/341s0254.u4" ) ]] && return 0
+  mkdir -p "$dir"
+  tmp=$(mktemp -d)
+  echo "Fetching the Pippin ROMs ..." >&2
+  if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url pippin)" &&
+     unzip -ojq "$tmp/r.zip" '341s025[1-4].u?' -d "$dir" &&
+     unzip -p "$tmp/r.zip" '*gm flash*.rom' > "$tmp/dev.rom" && [[ -s "$tmp/dev.rom" ]]; then
+    mv "$tmp/dev.rom" "$dir/pippin-dev.rom"
+    rm -rf "$tmp"
+    return 0
+  fi
+  rm -rf "$tmp"
+  echo "Could not fetch the Pippin ROMs - put pippin.rom (Kinka 1.0) or pippin-dev.rom in $dir yourself" >&2
   return 1
 }
 
@@ -2736,6 +2757,7 @@ if [[ "$core" == *libretro* ]]; then
     csp_libretro) corerel="https://github.com/WizzardSK/csp-libretro/releases/latest/download" ;;
     atarivcs_libretro) corerel="https://github.com/WizzardSK/atarivcs-libretro/releases/download/libretro-latest" ;;
     gsplus_libretro) corerel="https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest" ;;
+    livadix_libretro) corerel="https://github.com/WizzardSK/livadix-libretro/releases/download/libretro-latest" ;;
     # DOSBox-X: on the buildbot since libretro/dosbox-libretro#158, the
     # fork's release only where the buildbot has no build of it (armhf)
     dosbox_libretro) corerel="https://github.com/WizzardSK/dosboxx-libretro/releases/download/libretro-latest" ;;
@@ -2817,7 +2839,7 @@ if [[ "$core" == *libretro* ]]; then
   fi
   # Whatever core we ended up with - the one asked for, the one fetched, or the
   # near-name fallback - it is the one whose firmware has to be there.
-  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; */eka2l1_libretro.so) gameflix_ngage_firmware ;; esac
+  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; */eka2l1_libretro.so) gameflix_ngage_firmware ;; */livadix_libretro.so) gameflix_pippin_rom ;; esac
   gameflix_fetch_firmware "$(basename "$corepath" .so)"
   case "$1" in */chihiro/*) gameflix_chihiro_files ;; */ps3/*) LC_ALL=C gameflix_ps3_dkey "$1" ;; esac
 fi
