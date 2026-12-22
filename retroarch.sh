@@ -1018,7 +1018,7 @@ case "$adresar/" in
 *"/scv/MAME/"*) core="mame_libretro scv -cart"; src="https://archive.org/download/mame-sl/mame-sl/scv.zip/scv/";;
 *"/sv8000/MAME/"*) core="mame_libretro sv8000 -cart"; src="https://archive.org/download/mame-sl/mame-sl/sv8000.zip/sv8000/";;
 *"/playdia/Redump/"*) core="playdiaemu_libretro"; src="https://archive.org/download/bandai_playdia_quick_interactive_system/";;
-*"/pippin/CHD/"*) core="mame_libretro pippin -cdrm"; src="https://archive.org/download/mame-software-list-chds-2/pippin/";;
+*"/pippin/CHD/"*) core="livadix_libretro"; src="https://archive.org/download/mame-software-list-chds-2/pippin/";;
 *"/pippin/Redump/"*) core="livadix_libretro"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Pippin/";;
 *"/pippin/NonRedump/"*) core="livadix_libretro"; ext="cue"; src="https://archive.org/download/non-redump_apple-bandai_pippin/";;
 *"/myvision/MAME/"*) core="mame_libretro myvision -cart"; src="https://archive.org/download/mame-sl/mame-sl/myvision.zip/myvision/";;
@@ -1259,6 +1259,8 @@ gameflix_fetch_firmware() {
     path="${line#*= \"}"; path="${path%\"}"
     [[ -z "$path" || "$path" == "$line" ]] && continue
     [[ -e "$sysdir/$path" ]] && continue
+    # The same ROM as MAME's four chip dumps, which gameflix_pippin_rom fetched
+    [[ "$path" == livadix/pippin.rom && -s "$sysdir/livadix/341s0254.u4" ]] && continue
     wanted+=("$path")
   done < <(grep -E '^firmware[0-9]+_path[[:space:]]*=' "$infofile")
   [[ ${#wanted[@]} -eq 0 ]] && return 0
@@ -3081,6 +3083,13 @@ if [[ "$core" == melondsds_libretro && "$adresar/" == *"/dsi/"* ]]; then
   # the game's own options file (config/<core>/<content>.opt)
   mkdir -p "$radir/config/melonDS DS"
   printf 'melonds_console_mode = "dsi"\n' > "$radir/config/melonDS DS/$dsi_name.opt"
+fi
+
+# Bandai Pippin's CHD list: the entry is a folder (MAME's software list), and
+# the core takes the disc in it.
+if [[ "$core" == livadix_libretro && -d "$rom" ]]; then
+  pippin_chd=$(find "$rom" -maxdepth 1 -name '*.chd' | sort | head -n 1)
+  [[ -n "$pippin_chd" ]] && rom="$pippin_chd"
 fi
 
 if [[ "$core" == *"libretro"* ]]; then

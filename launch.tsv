@@ -997,7 +997,7 @@ Voxatron/	vox
 /scv/MAME/	mame_libretro scv -cart		https://archive.org/download/mame-sl/mame-sl/scv.zip/scv/
 /sv8000/MAME/	mame_libretro sv8000 -cart		https://archive.org/download/mame-sl/mame-sl/sv8000.zip/sv8000/
 /playdia/Redump/	playdiaemu_libretro		https://archive.org/download/bandai_playdia_quick_interactive_system/
-/pippin/CHD/	mame_libretro pippin -cdrm		https://archive.org/download/mame-software-list-chds-2/pippin/
+/pippin/CHD/	livadix_libretro		https://archive.org/download/mame-software-list-chds-2/pippin/
 /pippin/Redump/	livadix_libretro	cue	https://archive.org/download/REDUMP_Apple_-_Pippin/
 /pippin/NonRedump/	livadix_libretro	cue	https://archive.org/download/non-redump_apple-bandai_pippin/
 /myvision/MAME/	mame_libretro myvision -cart		https://archive.org/download/mame-sl/mame-sl/myvision.zip/myvision/
