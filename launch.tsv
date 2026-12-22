@@ -154,6 +154,8 @@ Voxatron/	vox
 /macintosh/HDD CHD/	mame_libretro macse -hard		https://archive.org/download/mame-software-list-chds-2/mac_hdd/
 /macintosh/Games/	mame_libretro macse -flop1		https://archive.org/download/tosec-main/Apple/Macintosh/Games/%5BDSK%5D/Apple%20Macintosh%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/
 /macintosh/Redump CD/	mame_libretro macqd605 -ramsize 32M -hard mac755 -cdrm	cue	https://archive.org/download/REDUMP_Apple_-_Macintosh/
+/macintosh/Redump CD (PowerPC)/	livadix_libretro macintosh	cue	https://archive.org/download/REDUMP_Apple_-_Macintosh/
+/macintosh/Redump CD (G3)/	livadix_libretro macintosh_g3	cue	https://archive.org/download/REDUMP_Apple_-_Macintosh/
 /zx80/MAME/	mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass		https://archive.org/download/mame-sl/mame-sl/zx80_cass.zip/zx80_cass/
 /zx80/TOSEC/	mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass		https://archive.org/download/tosec-main/Sinclair/ZX80/Games/Sinclair%20ZX80%20-%20Games%20%28TOSEC-v2021-07-25%29.zip/
 /zx81/TOSEC/	81_libretro		https://archive.org/download/tosec-main/Sinclair/ZX81/Games/%5BMultipart%5D/Sinclair%20ZX81%20-%20Games%20-%20%5BMultipart%5D%20%28TOSEC-v2011-09-24%29.zip/
