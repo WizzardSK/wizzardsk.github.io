@@ -174,7 +174,7 @@ case "$adresar/" in
 *"/macintosh/HDflop MAME/"*) core="mame_libretro macse -flop1"; src="https://archive.org/download/mame-sl/mame-sl/mac_hdflop.zip/mac_hdflop/";;
 *"/macintosh/HDD CHD/"*) core="mame_libretro macse -hard"; src="https://archive.org/download/mame-software-list-chds-2/mac_hdd/";;
 *"/macintosh/Games/"*) core="mame_libretro macse -flop1"; src="https://archive.org/download/tosec-main/Apple/Macintosh/Games/%5BDSK%5D/Apple%20Macintosh%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/";;
-*"/macintosh/Redump CD/"*) core="mame_libretro macqd605 -ramsize 32M -hard mac755 -cdrm"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Macintosh/";;
+*"/macintosh/Redump CD/"*) core="livadix_libretro macintosh_quadra"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Macintosh/";;
 *"/macintosh/Redump CD (PowerPC)/"*) core="livadix_libretro macintosh"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Macintosh/";;
 *"/macintosh/Redump CD (G3)/"*) core="livadix_libretro macintosh_g3"; ext="cue"; src="https://archive.org/download/REDUMP_Apple_-_Macintosh/";;
 *"/zx80/MAME/"*) core="mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass"; src="https://archive.org/download/mame-sl/mame-sl/zx80_cass.zip/zx80_cass/";;
@@ -1387,7 +1387,7 @@ gameflix_pippin_rom() {
   return 1
 }
 
-# Macintosh CDs (livadix_libretro macintosh | macintosh_g3): the Mac's ROM and
+# Macintosh CDs (livadix_libretro macintosh_quadra | macintosh | macintosh_g3): the Mac's ROM and
 # start-up disk in system/livadix, and the machine in the disc's own options.
 # The 6100's disk is MAME's System 7.5.5 (a .chd the core unpacks once); there
 # is no ready Mac OS 9 disk to fetch for the G3, so that one is the user's.
@@ -1410,7 +1410,17 @@ gameflix_livadix_mac() {
       rc=1
     fi
   else
-    if [[ ! -s "$dir/9feb69b3.rom" ]]; then
+    if [[ "$machine" == macintosh_quadra ]]; then
+      if [[ ! -s "$dir/ff7439ee.rom" ]]; then
+        echo "Fetching the Quadra 605 ROM ..." >&2
+        if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url macqd605)" &&
+           unzip -p "$tmp/r.zip" '*ff7439ee.bin' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
+          mv "$tmp/rom" "$dir/ff7439ee.rom"
+        else
+          echo "Could not fetch the ROM - put ff7439ee.rom in $dir yourself" >&2; rc=1
+        fi
+      fi
+    elif [[ ! -s "$dir/9feb69b3.rom" ]]; then
       echo "Fetching the Power Macintosh 6100 ROM ..." >&2
       if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url pmac6100)" &&
          unzip -p "$tmp/r.zip" '*9feb69b3.rom' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
