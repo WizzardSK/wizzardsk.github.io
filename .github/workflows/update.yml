@@ -11,6 +11,10 @@ on:
         description: 'Only the front page (main.html, menu): no platform pages, no fantasy consoles'
         type: boolean
         default: false
+      platform:
+        description: 'Only this platform (its key in platforms.csv, e.g. macintosh): its page, launcher lines, menu count and gamelist'
+        type: string
+        default: ''
 
 jobs:
   build:
@@ -26,4 +30,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAIN_ONLY: ${{ inputs.main_only }}
+          ONLY: ${{ inputs.platform }}
         run: bash update.sh
