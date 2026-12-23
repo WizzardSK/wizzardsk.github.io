@@ -174,9 +174,7 @@ case "$adresar/" in
 *"/macintosh/HDflop MAME/"*) core="mame_libretro macse -flop1"; src="https://archive.org/download/mame-sl/mame-sl/mac_hdflop.zip/mac_hdflop/";;
 *"/macintosh/HDD CHD/"*) core="mame_libretro macse -hard"; src="https://archive.org/download/mame-software-list-chds-2/mac_hdd/";;
 *"/macintosh/Games/"*) core="mame_libretro macse -flop1"; src="https://archive.org/download/tosec-main/Apple/Macintosh/Games/%5BDSK%5D/Apple%20Macintosh%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2025-01-15%29.zip/";;
-*"/macintosh/Redump CD/"*) core="livadix_libretro macintosh_quadra"; ext="cue"; src="https://archive.org/download/apple-macintosh-redump-2/";;
-*"/macintosh/Redump CD (PowerPC)/"*) core="livadix_libretro macintosh"; ext="cue"; src="https://archive.org/download/apple-macintosh-redump-2/";;
-*"/macintosh/Redump CD (G3)/"*) core="livadix_libretro macintosh_g3"; ext="cue"; src="https://archive.org/download/apple-macintosh-redump-2/";;
+*"/macintosh/Redump CD/"*) core="livadix_libretro macintosh_auto"; ext="cue"; src="https://archive.org/download/apple-macintosh-redump-2/";;
 *"/zx80/MAME/"*) core="mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass"; src="https://archive.org/download/mame-sl/mame-sl/zx80_cass.zip/zx80_cass/";;
 *"/zx80/TOSEC/"*) core="mame_libretro zx80 -gameflix_tape 'W\n|R\n|4|2' -cass"; src="https://archive.org/download/tosec-main/Sinclair/ZX80/Games/Sinclair%20ZX80%20-%20Games%20%28TOSEC-v2021-07-25%29.zip/";;
 *"/zx81/TOSEC/"*) core="81_libretro"; src="https://archive.org/download/tosec-main/Sinclair/ZX81/Games/%5BMultipart%5D/Sinclair%20ZX81%20-%20Games%20-%20%5BMultipart%5D%20%28TOSEC-v2011-09-24%29.zip/";;
