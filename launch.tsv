@@ -667,6 +667,7 @@ Voxatron/	vox
 /vc4000/NoIntro/	mame_libretro vc4000 -cart		https://archive.org/download/ni-roms/roms/Interton%20-%20VC%204000.zip/
 /vc4000/MAME/	mame_libretro vc4000 -cart		https://archive.org/download/mame-sl/mame-sl/vc4000.zip/vc4000/
 /database/MAME/	mame_libretro database -cart		https://archive.org/download/mame-sl/mame-sl/database.zip/database/
+/cx3000tc/MAME/	mame_libretro cx3000tc -cart		https://archive.org/download/mame-sl/mame-sl/cx3000tc.zip/cx3000tc/
 /unichamp/MAME/	mame_libretro unichamp -cart		https://archive.org/download/mame-sl/mame-sl/unichamp.zip/unichamp/
 /pdp1/MAME/	mame_libretro pdp1 -ptap1		https://archive.org/download/mame-sl/mame-sl/pdp1_ptp.zip/pdp1_ptp/
 /sol20/MAME/	mame_libretro sol20 -gameflix_tape '||5||||usage' -cass1		https://archive.org/download/mame-sl/mame-sl/sol20_cass.zip/sol20_cass/

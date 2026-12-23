@@ -688,6 +688,7 @@ case "$adresar/" in
 *"/vc4000/NoIntro/"*) core="mame_libretro vc4000 -cart"; src="https://archive.org/download/ni-roms/roms/Interton%20-%20VC%204000.zip/";;
 *"/vc4000/MAME/"*) core="mame_libretro vc4000 -cart"; src="https://archive.org/download/mame-sl/mame-sl/vc4000.zip/vc4000/";;
 *"/database/MAME/"*) core="mame_libretro database -cart"; src="https://archive.org/download/mame-sl/mame-sl/database.zip/database/";;
+*"/cx3000tc/MAME/"*) core="mame_libretro cx3000tc -cart"; src="https://archive.org/download/mame-sl/mame-sl/cx3000tc.zip/cx3000tc/";;
 *"/unichamp/MAME/"*) core="mame_libretro unichamp -cart"; src="https://archive.org/download/mame-sl/mame-sl/unichamp.zip/unichamp/";;
 *"/pdp1/MAME/"*) core="mame_libretro pdp1 -ptap1"; src="https://archive.org/download/mame-sl/mame-sl/pdp1_ptp.zip/pdp1_ptp/";;
 *"/sol20/MAME/"*) core="mame_libretro sol20 -gameflix_tape '||5||||usage' -cass1"; src="https://archive.org/download/mame-sl/mame-sl/sol20_cass.zip/sol20_cass/";;
