@@ -659,6 +659,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/arcadia/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/arcadia.zip/arcadia/";;
   *"/vc4000/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Interton%20-%20VC%204000.zip/";;
   *"/vc4000/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vc4000.zip/vc4000/";;
+  *"/database/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/database.zip/database/";;
   *"/unichamp/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/unichamp.zip/unichamp/";;
   *"/pdp1/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/pdp1_ptp.zip/pdp1_ptp/";;
   *"/sol20/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/sol20_cass.zip/sol20_cass/";;
