@@ -1388,66 +1388,61 @@ gameflix_pippin_rom() {
   return 1
 }
 
-# Macintosh CDs (livadix_libretro macintosh_quadra | macintosh | macintosh_g3): the Mac's ROM and
-# start-up disk in system/livadix, and the machine in the disc's own options.
-# The 6100's disk is MAME's System 7.5.5 (a .chd the core unpacks once); there
-# is no ready Mac OS 9 disk to fetch for the G3, so that one is the user's.
+# Macintosh CDs (livadix_libretro macintosh_auto): the core picks the machine
+# for each disc (Quadra 605, Power Macintosh 6100, or the G3 for a Mac OS
+# Extended disc). Their ROMs and the start-up disk go into system/livadix:
+# the 6100's and Quadra's disk is MAME's System 7.5.5 (a .chd the core
+# unpacks once); there is no ready Mac OS 9 disk to fetch for the G3, so
+# without the user's macintosh-g3.img the core takes the 6100 instead. A
+# disc's own options file gets the automatic machine when it is made; one
+# that names a machine already (the user's pick, or the older lists') keeps it.
 gameflix_livadix_mac() {
-  local dir="$sysdir/livadix" machine="$1" name opt tmp rc=0
+  local dir="$sysdir/livadix" name opt tmp rc=0
   mkdir -p "$dir"
   tmp=$(mktemp -d)
-  if [[ "$machine" == macintosh_g3 ]]; then
-    if [[ ! -s "$dir/78f57389.rom" ]]; then
-      echo "Fetching the Power Macintosh G3 ROM ..." >&2
-      if curl -sfL --retry 3 --max-time 300 -o "$tmp/rom" "https://archive.org/download/macroms/Mac_ROMs.zip/Mac_ROMs%2FPowerPC%2FOld%20World%2FPower%20Macintosh%20G3%2F1997-11%20-%2078F57389%20-%20Power%20Mac%20G3%20%28v3%29.ROM" &&
-         [[ $(od -An -t x1 -N 4 "$tmp/rom" | tr -d ' ') == 78f57389 ]]; then
-        mv "$tmp/rom" "$dir/78f57389.rom"
-      else
-        echo "Could not fetch the ROM - put 78f57389.rom in $dir yourself" >&2; rc=1
-      fi
+  if [[ ! -s "$dir/ff7439ee.rom" ]]; then
+    echo "Fetching the Quadra 605 ROM ..." >&2
+    if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url macqd605)" &&
+       unzip -p "$tmp/r.zip" '*ff7439ee.bin' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
+      mv "$tmp/rom" "$dir/ff7439ee.rom"
+    else
+      echo "Could not fetch the Quadra 605 ROM - put ff7439ee.rom in $dir yourself (the core uses the 6100 meanwhile)" >&2
     fi
-    if [[ ! -s "$dir/macintosh-g3.img" && ! -s "$dir/macintosh-g3.chd" ]]; then
-      echo "The Power Macintosh G3 needs a hard disk with Mac OS 8 to 9.2: put a raw image as macintosh-g3.img in $dir" >&2
-      rc=1
+  fi
+  if [[ ! -s "$dir/9feb69b3.rom" ]]; then
+    echo "Fetching the Power Macintosh 6100 ROM ..." >&2
+    if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url pmac6100)" &&
+       unzip -p "$tmp/r.zip" '*9feb69b3.rom' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
+      mv "$tmp/rom" "$dir/9feb69b3.rom"
+    else
+      echo "Could not fetch the ROM - put 9feb69b3.rom in $dir yourself" >&2; rc=1
     fi
-  else
-    if [[ "$machine" == macintosh_quadra ]]; then
-      if [[ ! -s "$dir/ff7439ee.rom" ]]; then
-        echo "Fetching the Quadra 605 ROM ..." >&2
-        if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url macqd605)" &&
-           unzip -p "$tmp/r.zip" '*ff7439ee.bin' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
-          mv "$tmp/rom" "$dir/ff7439ee.rom"
-        else
-          echo "Could not fetch the ROM - put ff7439ee.rom in $dir yourself" >&2; rc=1
-        fi
-      fi
-    elif [[ ! -s "$dir/9feb69b3.rom" ]]; then
-      echo "Fetching the Power Macintosh 6100 ROM ..." >&2
-      if curl -sfL --retry 3 --max-time 300 -o "$tmp/r.zip" "$(gameflix_mame_sys_url pmac6100)" &&
-         unzip -p "$tmp/r.zip" '*9feb69b3.rom' > "$tmp/rom" && [[ -s "$tmp/rom" ]]; then
-        mv "$tmp/rom" "$dir/9feb69b3.rom"
-      else
-        echo "Could not fetch the ROM - put 9feb69b3.rom in $dir yourself" >&2; rc=1
-      fi
+  fi
+  if [[ ! -s "$dir/78f57389.rom" ]]; then
+    echo "Fetching the Power Macintosh G3 ROM ..." >&2
+    if curl -sfL --retry 3 --max-time 300 -o "$tmp/rom" "https://archive.org/download/macroms/Mac_ROMs.zip/Mac_ROMs%2FPowerPC%2FOld%20World%2FPower%20Macintosh%20G3%2F1997-11%20-%2078F57389%20-%20Power%20Mac%20G3%20%28v3%29.ROM" &&
+       [[ $(od -An -t x1 -N 4 "$tmp/rom" | tr -d ' ') == 78f57389 ]]; then
+      mv "$tmp/rom" "$dir/78f57389.rom"
     fi
-    if [[ ! -s "$dir/macintosh.img" && ! -s "$dir/macintosh.chd" ]]; then
-      echo "Fetching the System 7.5.5 hard disk ..." >&2
-      if curl -sfL --retry 3 --max-time 900 -o "$dir/macintosh.chd.part" "https://archive.org/download/mame-software-list-chds-2/mac_hdd/mac755/mac755.chd"; then
-        mv "$dir/macintosh.chd.part" "$dir/macintosh.chd"
-      else
-        rm -f "$dir/macintosh.chd.part"
-        echo "Could not fetch the hard disk - put a raw image with a System as macintosh.img in $dir yourself" >&2; rc=1
-      fi
+  fi
+  if [[ ! -s "$dir/macintosh.img" && ! -s "$dir/macintosh.chd" ]]; then
+    echo "Fetching the System 7.5.5 hard disk ..." >&2
+    if curl -sfL --retry 3 --max-time 900 -o "$dir/macintosh.chd.part" "https://archive.org/download/mame-software-list-chds-2/mac_hdd/mac755/mac755.chd"; then
+      mv "$dir/macintosh.chd.part" "$dir/macintosh.chd"
+    else
+      rm -f "$dir/macintosh.chd.part"
+      echo "Could not fetch the hard disk - put a raw image with a System as macintosh.img in $dir yourself" >&2; rc=1
     fi
   fi
   rm -rf "$tmp"
-  # the disc's own options: those it has, else the core's, with this machine
   name="${2##*/}"; name="${name%.*}"
   opt="$radir/config/Livadix/$name.opt"
   mkdir -p "$radir/config/Livadix"
-  [[ -s "$opt" ]] || cp "$radir/config/Livadix/Livadix.opt" "$opt" 2>/dev/null || : > "$opt"
-  sed -i '/^livadix_machine *=/d' "$opt"
-  printf 'livadix_machine = "%s"\n' "$machine" >> "$opt"
+  if [[ ! -s "$opt" ]]; then
+    cp "$radir/config/Livadix/Livadix.opt" "$opt" 2>/dev/null || : > "$opt"
+    sed -i '/^livadix_machine *=/d' "$opt"
+  fi
+  grep -q '^livadix_machine *=' "$opt" || printf 'livadix_machine = "macintosh_auto"\n' >> "$opt"
   return $rc
 }
 
@@ -1473,6 +1468,37 @@ gameflix_ngage_firmware() {
   rm -rf "$tmp"
   echo "Could not fetch the N-Gage firmware - install a device into $dir yourself" >&2
   return 1
+}
+
+# Nokia Symbian^3 (eka2l1_libretro): the games run on a Nokia C7-00. Its
+# firmware (ROM + RPKG, from the EKA2L1 ROM collection on archive.org) goes in
+# system/eka2l1/firmware/C7-00, where the core installs it as a device of its
+# own beside the N-Gage on the next start (installed.txt there lists the
+# dumps it installed), and picks it for a Symbian^3 package by itself.
+gameflix_symbian_firmware() {
+  local dir="$sysdir/eka2l1/firmware/C7-00" tmp fa mnt rc=1
+  [[ -s "$dir/C7.rom" && -s "$dir/C7.RPKG" ]] && return 0
+  grep -qs '^C7.rom ' "$sysdir/eka2l1/firmware/installed.txt" && return 0
+  mkdir -p "$dir"
+  tmp=$(mktemp -d)
+  echo "Fetching the Nokia C7-00 firmware (116 MB) ..." >&2
+  if curl -sfL --max-time 1800 -o "$tmp/c7.7z" \
+       "https://archive.org/download/images-1_202601/Symbian%20OS%20rom.zip/Symbian%20OS%20rom%20dump%20%28for%20eka2l1%20emulator%29%2FSymbian%5E3%20Anna%20Belle%2FC7-00%20%28Symbian%5E3%29.7z"; then
+    if command -v 7z >/dev/null; then
+      7z e -y -bd -o"$dir" "$tmp/c7.7z" 'C7-00 (Symbian^3)/C7.rom' 'C7-00 (Symbian^3)/C7.RPKG' >/dev/null && rc=0
+    elif command -v bsdtar >/dev/null; then
+      bsdtar -xf "$tmp/c7.7z" -C "$tmp" && mv "$tmp/C7-00 (Symbian^3)/C7.rom" "$tmp/C7-00 (Symbian^3)/C7.RPKG" "$dir/" && rc=0
+    elif fa=$(gameflix_fuse_archive); then
+      mnt="$tmp/mnt"; mkdir -p "$mnt"
+      if "$fa" "$tmp/c7.7z" "$mnt"; then
+        cp "$mnt/C7-00 (Symbian^3)/C7.rom" "$mnt/C7-00 (Symbian^3)/C7.RPKG" "$dir/" && rc=0
+        fusermount -u "$mnt" 2>/dev/null || umount "$mnt"
+      fi
+    fi
+  fi
+  rm -rf "$tmp"
+  [[ $rc -eq 0 ]] || { rm -f "$dir/C7.rom" "$dir/C7.RPKG"; echo "Could not fetch the Nokia C7-00 firmware - put C7.rom and C7.RPKG into $dir yourself" >&2; }
+  return $rc
 }
 
 # Common Source Code Project (csp_libretro <machine>): one core for the
@@ -2908,7 +2934,7 @@ if [[ "$core" == *libretro* ]]; then
   fi
   # Whatever core we ended up with - the one asked for, the one fetched, or the
   # near-name fallback - it is the one whose firmware has to be there.
-  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; */eka2l1_libretro.so) gameflix_ngage_firmware ;; */livadix_libretro.so) [[ "$core" == *" macintosh"* ]] || gameflix_pippin_rom ;; esac
+  case "$corepath" in */x16emu_libretro.so) gameflix_x16_rom ;; */flashem_libretro.so) gameflix_vflash_bios ;; */eka2l1_libretro.so) case "$1" in */symbian/*) gameflix_symbian_firmware ;; *) gameflix_ngage_firmware ;; esac ;; */livadix_libretro.so) [[ "$core" == *" macintosh"* ]] || gameflix_pippin_rom ;; esac
   gameflix_fetch_firmware "$(basename "$corepath" .so)"
   case "$1" in */chihiro/*) gameflix_chihiro_files ;; */ps3/*) LC_ALL=C gameflix_ps3_dkey "$1" ;; esac
 fi
@@ -3125,7 +3151,7 @@ if [[ "$core" == "csp_libretro "* ]]; then
 fi
 
 if [[ "$core" == "livadix_libretro macintosh"* ]]; then
-  gameflix_livadix_mac "${core#livadix_libretro }" "$rom" || exit 1
+  gameflix_livadix_mac "" "$rom" || exit 1
 fi
 
 # Nintendo DSi: melonDS DS in DSi mode, with the DSi BIOS, firmware and NAND
