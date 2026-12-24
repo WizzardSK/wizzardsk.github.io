@@ -1110,6 +1110,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/svmu/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/svmu.zip/svmu/";;
   *"/pockstat/TOSEC/"*) src="https://archive.org/download/tosec-main/Sony/PocketStation/Various/Sony%20PocketStation%20-%20Various%20%28TOSEC-v2014-05-29%29.zip/";;
   *"/ngage/NoIntro/"*) src="https://archive.org/download/NokiaN-Gage201808/ROMS.zip/";;
+  *"/symbian/Symbian^3/"*) src="https://archive.org/download/symbian-games/";;
   *"/j2me/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
   *"/palm/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
   esac; }

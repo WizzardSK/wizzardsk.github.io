@@ -1138,6 +1138,7 @@ case "$adresar/" in
 *"/svmu/MAME/"*) core="mame_libretro svmu -gameflix_lua svmu -quik"; src="https://archive.org/download/mame-sl/mame-sl/svmu.zip/svmu/";;
 *"/pockstat/TOSEC/"*) core="mame_libretro pockstat -cart"; src="https://archive.org/download/tosec-main/Sony/PocketStation/Various/Sony%20PocketStation%20-%20Various%20%28TOSEC-v2014-05-29%29.zip/";;
 *"/ngage/NoIntro/"*) core="eka2l1_libretro"; src="https://archive.org/download/NokiaN-Gage201808/ROMS.zip/";;
+*"/symbian/Symbian^3/"*) core="eka2l1_libretro"; src="https://archive.org/download/symbian-games/";;
 *"/j2me/NoIntro/"*) core="squirreljme_libretro"; ext="jar"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
 *"/palm/NoIntro/"*) core="mu_libretro"; ext="prc"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
 esac
