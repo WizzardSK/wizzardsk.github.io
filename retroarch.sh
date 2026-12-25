@@ -1065,6 +1065,7 @@ case "$adresar/" in
 *"/hikara/MAME/"*) core="mame_libretro hikara -cart"; src="https://archive.org/download/mame-sl/mame-sl/hikara.zip/hikara/";;
 *"/videoart/MAME/"*) core="mame_libretro videoart -cart"; src="https://archive.org/download/mame-sl/mame-sl/videoart.zip/videoart/";;
 *"/snspell/MAME/"*) core="mame_libretro snspell -cart"; src="https://archive.org/download/mame-sl/mame-sl/snspell.zip/snspell/";;
+*"/snread/MAME/"*) core="mame_libretro snread -cart"; src="https://archive.org/download/mame-sl/mame-sl/snread.zip/snread/";;
 *"/mame/Merged/"*) core="mame_libretro"; src="https://archive.org/download/mame-roms-merged_/MAME%20ROMs%20%28merged%29/";;
 *"/mame/Non-Merged/"*) core="mame_libretro"; src="https://archive.org/download/mame-0.264-roms-non-merged/MAME%200.264%20ROMs%20%28non-merged%29/";;
 *"/mame/Split/"*) core="mame_libretro"; src="https://archive.org/download/mame-0.260-roms-split_202310/MAME%200.260%20ROMs%20%28split%29/MAME%200.260%20ROMs%20%28split%29/";;
