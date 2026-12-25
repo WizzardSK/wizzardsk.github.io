@@ -837,6 +837,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/tvc/TVC Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/tvc_cass.zip/tvc_cass/";;
   *"/tvc/TVC Cart MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/tvc_cart.zip/tvc_cart/";;
   *"/dai/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/dai_cass.zip/dai_cass/";;
+  *"/t1000/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/t1000.zip/t1000/";;
   *"/coco/TOSEC/"*) src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Games/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Games%20-%20%5BBIN%5D%20%28TOSEC-v2025-01-15%29.zip/";;
   *"/coco/App/"*) src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Applications/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Applications%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/";;
   *"/coco/Demo [BIN]/"*) src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Demos/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/";;

@@ -865,6 +865,7 @@ case "$adresar/" in
 *"/tvc/TVC Cass MAME/"*) core="mame_libretro tvc64 -gameflix_tape '\rload\r|run\r|8' -cass"; src="https://archive.org/download/mame-sl/mame-sl/tvc_cass.zip/tvc_cass/";;
 *"/tvc/TVC Cart MAME/"*) core="mame_libretro tvc64p -cart"; src="https://archive.org/download/mame-sl/mame-sl/tvc_cart.zip/tvc_cart/";;
 *"/dai/MAME/"*) core="mame_libretro dai -gameflix_tape '\nLOAD\n|RUN\n|4' -cass"; src="https://archive.org/download/mame-sl/mame-sl/dai_cass.zip/dai_cass/";;
+*"/t1000/MAME/"*) core="mame_libretro t1000 -flop1"; src="https://archive.org/download/mame-sl/mame-sl/t1000.zip/t1000/";;
 *"/coco/TOSEC/"*) core="mame_libretro coco3 -cart"; src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Games/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Games%20-%20%5BBIN%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/coco/App/"*) core="mame_libretro coco3 -cart"; src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Applications/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Applications%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/coco/Demo [BIN]/"*) core="mame_libretro coco3 -cart"; src="https://archive.org/download/tosec-main/Tandy%20Radio%20Shack/TRS-80%20Color%20Computer/Demos/%5BBIN%5D/Tandy%20Radio%20Shack%20TRS-80%20Color%20Computer%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/";;
