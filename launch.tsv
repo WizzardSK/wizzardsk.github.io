@@ -197,6 +197,8 @@ Voxatron/	vox
 /zxspectrum/Opus Flop MAME/	mame_libretro spec128 -exp opus -flop1		https://archive.org/download/mame-sl/mame-sl/spectrum_flop_opus.zip/spectrum_flop_opus/
 /zxspectrum/Cart MAME/	mame_libretro specpls3 -cart		https://archive.org/download/mame-sl/mame-sl/spectrum_cart.zip/spectrum_cart/
 /zxspectrum/MGT Flop MAME/	mame_libretro spec128 -exp plusd -flop1		https://archive.org/download/mame-sl/mame-sl/spectrum_mgt_flop.zip/spectrum_mgt_flop/
+/zxspectrum/TS-2068 Dock MAME/	mame_libretro ts2068 -cart		https://archive.org/download/mame-sl/mame-sl/timex_dock.zip/timex_dock/
+/zxspectrum/Pentagon Cass MAME/	mame_libretro pentagon -gameflix_tape '\n||3' -cass		https://archive.org/download/mame-sl/mame-sl/pentagon_cass.zip/pentagon_cass/
 /specpls3/MAME/	mame_libretro specpls3 -flop		https://archive.org/download/mame-sl/mame-sl/specpls3_flop.zip/specpls3_flop/
 /ql/Demos MDV/	mame_libretro ql -gameflix_lua qlrun -gameflix_nomedia	bas	https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BBAS%5D/Sinclair%20QL%20-%20Demos%20-%20%5BBAS%5D%20%28TOSEC-v2024-07-03%29.zip/
 /ql/Demo [MDV]/	mame_libretro ql -gameflix_lua qlrun -utap1	mdv	https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BMDV%5D/Sinclair%20QL%20-%20Demos%20-%20%5BMDV%5D%20%28TOSEC-v2024-07-03%29.zip/

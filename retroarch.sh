@@ -218,6 +218,8 @@ case "$adresar/" in
 *"/zxspectrum/Opus Flop MAME/"*) core="mame_libretro spec128 -exp opus -flop1"; src="https://archive.org/download/mame-sl/mame-sl/spectrum_flop_opus.zip/spectrum_flop_opus/";;
 *"/zxspectrum/Cart MAME/"*) core="mame_libretro specpls3 -cart"; src="https://archive.org/download/mame-sl/mame-sl/spectrum_cart.zip/spectrum_cart/";;
 *"/zxspectrum/MGT Flop MAME/"*) core="mame_libretro spec128 -exp plusd -flop1"; src="https://archive.org/download/mame-sl/mame-sl/spectrum_mgt_flop.zip/spectrum_mgt_flop/";;
+*"/zxspectrum/TS-2068 Dock MAME/"*) core="mame_libretro ts2068 -cart"; src="https://archive.org/download/mame-sl/mame-sl/timex_dock.zip/timex_dock/";;
+*"/zxspectrum/Pentagon Cass MAME/"*) core="mame_libretro pentagon -gameflix_tape '\n||3' -cass"; src="https://archive.org/download/mame-sl/mame-sl/pentagon_cass.zip/pentagon_cass/";;
 *"/specpls3/MAME/"*) core="mame_libretro specpls3 -flop"; src="https://archive.org/download/mame-sl/mame-sl/specpls3_flop.zip/specpls3_flop/";;
 *"/ql/Demos MDV/"*) core="mame_libretro ql -gameflix_lua qlrun -gameflix_nomedia"; ext="bas"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BBAS%5D/Sinclair%20QL%20-%20Demos%20-%20%5BBAS%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/ql/Demo [MDV]/"*) core="mame_libretro ql -gameflix_lua qlrun -utap1"; ext="mdv"; src="https://archive.org/download/tosec-main/Sinclair/QL/Demos/%5BMDV%5D/Sinclair%20QL%20-%20Demos%20-%20%5BMDV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
