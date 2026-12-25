@@ -1143,6 +1143,7 @@ case "$adresar/" in
 *"/gp2x/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/wiz/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/caanoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+*"/pandora/TOSEC/"*) core="magiceyes_libretro"; src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/advision/NoIntro/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/ni-roms/roms/Entex%20-%20Adventure%20Vision.zip/";;
 *"/advision/TOSEC/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/tosec-main/Entex/Adventure%20Vision/Games/Entex%20Adventure%20Vision%20-%20Games%20%28TOSEC-v2014-01-23%29.zip/";;
 *"/advision/MAME/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/mame-sl/mame-sl/advision.zip/advision/";;
