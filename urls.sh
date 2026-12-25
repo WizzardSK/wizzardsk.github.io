@@ -710,6 +710,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/partner/Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/partner_cass.zip/partner_cass/";;
   *"/partner/Flop MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/partner_flop.zip/partner_flop/";;
   *"/korvet/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/korvet_flop.zip/korvet_flop/";;
+  *"/microtan/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/mt65_snap.zip/mt65_snap/";;
   *"/atom/TOSEC/"*) src="https://archive.org/download/tosec-main/Acorn/Atom/Compilations/Games/Acorn%20Atom%20-%20Compilations%20-%20Games%20%28TOSEC-v2018-03-08%29.zip/";;
   *"/atom/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/atom_flop.zip/atom_flop/";;
   *"/atom/ROM MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/atom_rom.zip/atom_rom/";;

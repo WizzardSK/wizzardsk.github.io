@@ -738,6 +738,7 @@ case "$adresar/" in
 *"/partner/Cass MAME/"*) core="mame_libretro partner -gameflix_rk le -cass"; src="https://archive.org/download/mame-sl/mame-sl/partner_cass.zip/partner_cass/";;
 *"/partner/Flop MAME/"*) core="mame_libretro partner -flop1"; src="https://archive.org/download/mame-sl/mame-sl/partner_flop.zip/partner_flop/";;
 *"/korvet/MAME/"*) core="mame_libretro korvet -flop1"; src="https://archive.org/download/mame-sl/mame-sl/korvet_flop.zip/korvet_flop/";;
+*"/microtan/MAME/"*) core="mame_libretro mt65 -snapshot"; src="https://archive.org/download/mame-sl/mame-sl/mt65_snap.zip/mt65_snap/";;
 *"/atom/TOSEC/"*) core="mame_libretro atom -cass"; src="https://archive.org/download/tosec-main/Acorn/Atom/Compilations/Games/Acorn%20Atom%20-%20Compilations%20-%20Games%20%28TOSEC-v2018-03-08%29.zip/";;
 *"/atom/MAME/"*) core="mame_libretro atom -flop1"; src="https://archive.org/download/mame-sl/mame-sl/atom_flop.zip/atom_flop/";;
 *"/atom/ROM MAME/"*) core="mame_libretro atom -cart"; src="https://archive.org/download/mame-sl/mame-sl/atom_rom.zip/atom_rom/";;
