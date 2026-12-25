@@ -1140,6 +1140,7 @@ case "$adresar/" in
 *"/gp32/NoIntro/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;
 *"/gp32/TOSEC/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/tosec-main/Game%20Park/GP32/Games/%5BFPK%5D/Game%20Park%20GP32%20-%20Games%20-%20%5BFPK%5D%20%28TOSEC-v2012-08-27%29.zip/";;
 *"/gp32/MAME/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/mame-sl/mame-sl/gp32.zip/gp32/";;
+*"/gp2x/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/advision/NoIntro/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/ni-roms/roms/Entex%20-%20Adventure%20Vision.zip/";;
 *"/advision/TOSEC/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/tosec-main/Entex/Adventure%20Vision/Games/Entex%20Adventure%20Vision%20-%20Games%20%28TOSEC-v2014-01-23%29.zip/";;
 *"/advision/MAME/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/mame-sl/mame-sl/advision.zip/advision/";;
