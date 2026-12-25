@@ -384,6 +384,7 @@ case "$adresar/" in
 *"/nes/ADE MAME/"*) core="mame_libretro nes -cart"; src="https://archive.org/download/mame-sl/mame-sl/nes_ade.zip/nes_ade/";;
 *"/nes/NTB MAME/"*) core="mame_libretro nes -cart1 nes:nantbb -cart2"; src="https://archive.org/download/mame-sl/mame-sl/nes_ntbrom.zip/nes_ntbrom/";;
 *"/famicom/Cass MAME/"*) core="mame_libretro famicom famibs30 -cass"; src="https://archive.org/download/mame-sl/mame-sl/famicom_cass.zip/famicom_cass/";;
+*"/famicom/FamicomBox MAME/"*) core="mame_libretro famicom -gameflix_slname -cart"; src="https://archive.org/download/mame-sl/mame-sl/famibox.zip/famibox/";;
 *"/fds/Disk System NoIntro/"*) core="nestopia_libretro"; src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Family%20Computer%20Disk%20System%20%28FDS%29.zip/";;
 *"/fds/Disk System TOSEC/"*) core="nestopia_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Games/%5BFDS%5D/Nintendo%20Famicom%20Disk%20System%20-%20Games%20-%20%5BFDS%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/fds/Demo/"*) core="nestopia_libretro"; src="https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Demos/Nintendo%20Famicom%20Disk%20System%20-%20Demos%20%28TOSEC-v2018-03-08%29.zip/";;
