@@ -769,6 +769,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/orion128/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/orion_flop.zip/orion_flop/";;
   *"/orion128/Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/orion_cass.zip/orion_cass/";;
   *"/orion128/Cart MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/orion_cart.zip/orion_cart/";;
+  *"/mbc55x/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/mbc55x.zip/mbc55x/";;
   *"/videobrain/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vidbrain.zip/vidbrain/";;
   *"/super80/Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/super80_cass.zip/super80_cass/";;
   *"/super80/Flop MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/super80_flop.zip/super80_flop/";;
