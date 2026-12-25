@@ -362,6 +362,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/fds/Edu/"*) src="https://archive.org/download/tosec-main/Nintendo/Famicom%20Disk%20System/Educational/Nintendo%20Famicom%20Disk%20System%20-%20Educational%20%28TOSEC-v2018-03-08%29.zip/";;
   *"/fds/Disk System MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/famicom_flop.zip/famicom_flop/";;
   *"/familybasic/Games WAV/"*) src="https://archive.org/download/tosec-main/Nintendo/Family%20BASIC/Games/%5BWAV%5D/Nintendo%20Family%20BASIC%20-%20Games%20-%20%5BWAV%5D%20%28TOSEC-v2024-07-03%29.zip/";;
+  *"/studybox/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Fukutake%20Publishing%20-%20StudyBox.zip/";;
   *"/snes/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System.zip/";;
   *"/snes/TOSEC/"*) src="https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Games/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Games%20%28TOSEC-v2025-01-15%29.zip/";;
   *"/snes/Demo/"*) src="https://archive.org/download/tosec-main/Nintendo/Super%20Famicom%20%26%20Super%20Entertainment%20System/Demos/Nintendo%20Super%20Famicom%20%26%20Super%20Entertainment%20System%20-%20Demos%20%28TOSEC-v2025-01-15%29.zip/";;
