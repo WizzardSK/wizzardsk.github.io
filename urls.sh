@@ -753,6 +753,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/laser310/Demo [VZ]/"*) src="https://archive.org/download/tosec-main/VTech/Laser%20200/Demos/%5BVZ%5D/VTech%20Laser%20200%20-%20Demos%20-%20%5BVZ%5D%20%28TOSEC-v2014-07-30%29.zip/";;
   *"/laser310/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vz_snap.zip/vz_snap/";;
   *"/laser310/Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vz_cass.zip/vz_cass/";;
+  *"/laser310/350/500/700 Cass MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/vtech2_cass.zip/vtech2_cass/";;
   *"/bk/TOSEC/"*) src="https://archive.org/download/tosec-main/Elektronika/BK-0011-411/Games/Elektronika%20BK-0011-411%20-%20Games%20%28TOSEC-v2014-01-23%29.zip/";;
   *"/bk/App/"*) src="https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Applications/Elektronika%20BK-0010-0011M%20-%20Applications%20%28TOSEC-v2014-01-23%29.zip/";;
   *"/bk/Demo [BIN]/"*) src="https://archive.org/download/tosec-main/Elektronika/BK-0010-0011M/Demos/%5BBIN%5D/Elektronika%20BK-0010-0011M%20-%20Demos%20-%20%5BBIN%5D%20%28TOSEC-v2024-07-03%29.zip/";;
