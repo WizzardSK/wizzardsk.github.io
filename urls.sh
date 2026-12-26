@@ -1138,4 +1138,5 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/symbian/Symbian^3/"*) src="https://archive.org/download/symbian-games/";;
   *"/j2me/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
   *"/palm/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
+  *"/webos/Catalog/"*) src="https://archive.org/download/webosappcatalog/";;
   esac; }

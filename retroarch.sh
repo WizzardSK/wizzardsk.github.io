@@ -1166,6 +1166,7 @@ case "$adresar/" in
 *"/symbian/Symbian^3/"*) core="eka2l1_libretro"; src="https://archive.org/download/symbian-games/";;
 *"/j2me/NoIntro/"*) core="squirreljme_libretro"; ext="jar"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
 *"/palm/NoIntro/"*) core="mu_libretro"; ext="prc"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
+*"/webos/Catalog/"*) core="magiceyes_libretro"; src="https://archive.org/download/webosappcatalog/";;
 esac
 
 # RetroArch's system directory, where every core looks for its firmware. The
