@@ -1118,6 +1118,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/dingoo/Freeware/"*) src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
   *"/gcw0/OPK/"*) src="https://archive.org/download/RG350/";;
   *"/retrofw/Repack/"*) src="https://github.com/retrofw/retrofw.github.io/releases/download/repack/";;
+  *"/miyoo/Ports/"*) src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
   *"/pandora/TOSEC/"*) src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
   *"/advision/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Entex%20-%20Adventure%20Vision.zip/";;
   *"/advision/TOSEC/"*) src="https://archive.org/download/tosec-main/Entex/Adventure%20Vision/Games/Entex%20Adventure%20Vision%20-%20Games%20%28TOSEC-v2014-01-23%29.zip/";;
