@@ -1145,6 +1145,8 @@ case "$adresar/" in
 *"/caanoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/dingoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/gcw0/OPK/"*) core="magiceyes_libretro"; src="https://archive.org/download/RG350/";;
+*"/rs90/Homing Fever/"*) core="magiceyes_libretro"; src="https://github.com/zear/HomingFever/releases/download/v0.1.1/";;
+*"/rs90/Snek/"*) core="magiceyes_libretro"; src="https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/";;
 *"/retrofw/Repack/"*) core="magiceyes_libretro"; src="https://github.com/retrofw/retrofw.github.io/releases/download/repack/";;
 *"/funkey/Wiki/"*) core="magiceyes_libretro"; src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
 *"/miyoo/Ports/"*) core="magiceyes_libretro"; src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
