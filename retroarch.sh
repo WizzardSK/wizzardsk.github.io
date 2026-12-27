@@ -135,8 +135,12 @@ case "$adresar/" in
 *"/atariste/Games/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Games/%5BST%5D/Atari%20ST%20-%20Games%20-%20%5BST%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/atariste/Games STX/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Games/%5BSTX%5D/Atari%20ST%20-%20Games%20-%20%5BSTX%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/atariste/Demo [ST]/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Demos/%5BST%5D/Atari%20ST%20-%20Demos%20-%20%5BST%5D%20%28TOSEC-v2025-01-15%29.zip/";;
-*"/atariste/Demo [PRG]/"*) core="hatarib_libretro"; ext="prg"; src="https://archive.org/download/tosec-main/Atari/ST/Demos/%5BPRG%5D/Atari%20ST%20-%20Demos%20-%20%5BPRG%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/atariste/Demo [TOS]/"*) core="hatarib_libretro"; ext="tos"; src="https://archive.org/download/tosec-main/Atari/ST/Demos/%5BTOS%5D/Atari%20ST%20-%20Demos%20-%20%5BTOS%5D%20%28TOSEC-v2025-01-15%29.zip/";;
+*"/atariste/Applications/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Applications/%5BST%5D/Atari%20ST%20-%20Applications%20-%20%5BST%5D%20%28TOSEC-v2024-04-20%29.zip/";;
+*"/atariste/Compilations Apps/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Compilations/Applications/%5BST%5D/Atari%20ST%20-%20Compilations%20-%20Applications%20-%20%5BST%5D%20%28TOSEC-v2023-06-14%29.zip/";;
+*"/atariste/Compilations Demos/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Compilations/Demos/Atari%20ST%20-%20Compilations%20-%20Demos%20%28TOSEC-v2015-05-07%29.zip/";;
+*"/atariste/Compilations/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Compilations/Games/%5BST%5D/Atari%20ST%20-%20Compilations%20-%20Games%20-%20%5BST%5D%20%28TOSEC-v2024-04-20%29.zip/";;
+*"/atariste/Diskmags/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Diskmags/%5BST%5D/Atari%20ST%20-%20Diskmags%20-%20%5BST%5D%20%28TOSEC-v2023-11-07%29.zip/";;
 *"/jaguar/NoIntro/"*) core="virtualjaguar_libretro"; src="https://archive.org/download/ni-roms/roms/Atari%20-%20Jaguar%20%28J64%29.zip/";;
 *"/jaguar/Games J64/"*) core="virtualjaguar_libretro"; src="https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BJ64%5D/Atari%20Jaguar%20-%20Games%20-%20%5BJ64%5D%20%28TOSEC-v2024-01-15%29.zip/";;
 *"/jaguar/Games ROM/"*) core="virtualjaguar_libretro"; src="https://archive.org/download/tosec-main/Atari/Jaguar/Games/%5BROM%5D/Atari%20Jaguar%20-%20Games%20-%20%5BROM%5D%20%28TOSEC-v2024-01-15%29.zip/";;
