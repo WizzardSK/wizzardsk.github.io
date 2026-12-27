@@ -1131,18 +1131,18 @@ Voxatron/	vox
 /symbian/Symbian^3/	eka2l1_libretro		https://archive.org/download/symbian-games/
 /j2me/NoIntro/	squirreljme_libretro	jar	https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/
 /palm/NoIntro/	mu_libretro	prc	https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/
-/webos/Catalog/	magiceyes_libretro		https://archive.org/download/webosappcatalog/
+/webos/Catalog/	portux_libretro		https://archive.org/download/webosappcatalog/
 /gp32/NoIntro/	mame_libretro gp32 -memc		https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/
 /gp32/TOSEC/	mame_libretro gp32 -memc		https://archive.org/download/tosec-main/Game%20Park/GP32/Games/%5BFPK%5D/Game%20Park%20GP32%20-%20Games%20-%20%5BFPK%5D%20%28TOSEC-v2012-08-27%29.zip/
 /gp32/MAME/	mame_libretro gp32 -memc		https://archive.org/download/mame-sl/mame-sl/gp32.zip/gp32/
-/gp2x/Freeware/	magiceyes_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
-/wiz/Freeware/	magiceyes_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
-/caanoo/Freeware/	magiceyes_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
-/dingoo/Freeware/	magiceyes_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
-/gcw0/OPK/	magiceyes_libretro		https://archive.org/download/RG350/
-/rs90/Homing Fever/	magiceyes_libretro		https://github.com/zear/HomingFever/releases/download/v0.1.1/
-/rs90/Snek/	magiceyes_libretro		https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/
-/retrofw/Repack/	magiceyes_libretro		https://github.com/retrofw/retrofw.github.io/releases/download/repack/
-/funkey/Wiki/	magiceyes_libretro		https://wiki.funkey-project.com/wiki/Special:Redirect/file/
-/miyoo/Ports/	magiceyes_libretro		https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/
-/pandora/TOSEC/	magiceyes_libretro		https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/
+/gp2x/Freeware/	portux_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
+/wiz/Freeware/	portux_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
+/caanoo/Freeware/	portux_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
+/dingoo/Freeware/	portux_libretro		https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/
+/gcw0/OPK/	portux_libretro		https://archive.org/download/RG350/
+/rs90/Homing Fever/	portux_libretro		https://github.com/zear/HomingFever/releases/download/v0.1.1/
+/rs90/Snek/	portux_libretro		https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/
+/retrofw/Repack/	portux_libretro		https://github.com/retrofw/retrofw.github.io/releases/download/repack/
+/funkey/Wiki/	portux_libretro		https://wiki.funkey-project.com/wiki/Special:Redirect/file/
+/miyoo/Ports/	portux_libretro		https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/
+/pandora/TOSEC/	portux_libretro		https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/

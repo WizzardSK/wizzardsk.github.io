@@ -1,9 +1,5 @@
 #requires -version 5.1
-# gameflix Windows launcher — counterpart of retroarch.sh / retroarch.end
-# Invoked as:  retroarch.ps1 "play:///<platform>/<folder>/<rom>"
-# Resolves the play:// URL to a local ROM under %USERPROFILE%\share\roms, downloads
-# it on demand from Internet Archive, optionally mounts/extracts CD images, and
-# launches it via the matching RetroArch core or a standalone emulator.
+# gameflix Windows launcher, counterpart of retroarch.sh / retroarch.end.
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$PlayArgs)
 
 $ErrorActionPreference = 'Stop'
@@ -33,10 +29,7 @@ trap {
 
 # ---- Helpers ----------------------------------------------------------------
 
-# PATH as the registry has it. We are started by the play:// handler, i.e. by
-# explorer.exe, whose environment is a snapshot taken at logon: a directory the
-# user adds to PATH afterwards stays invisible to us (though a fresh cmd sees
-# it) until the next logon. Reading the registry closes that gap.
+# PATH as the registry has it. We are started by the play:// handler, i.e. by explorer.exe, whose environment is a snapshot taken at logon
 function Get-RegistryPath {
   $dirs = @()
   foreach ($k in @('HKCU:\Environment',
@@ -47,8 +40,7 @@ function Get-RegistryPath {
   return @($dirs | ForEach-Object { $_.Trim().Trim('"') } | Where-Object { $_ })
 }
 
-# Expand relative install paths against every attached drive, so an emulator on
-# D:\ (or a portable one on a USB stick) is found just like one on C:\.
+# Expand relative install paths against every attached drive, so an emulator on D:\ (or a portable one on a USB stick) is found just like one on C:\.
 function Get-DriveCandidates([string[]]$relative) {
   $out = @()
   foreach ($d in [IO.DriveInfo]::GetDrives()) {
@@ -72,8 +64,7 @@ function Find-Exe([string]$override, [string]$onPath, [string[]]$candidates) {
   return $null
 }
 
-# Split a bash-style command string into argv, honouring single quotes (used for
-# MAME -autoboot_command 'LOAD\n' etc.). Single quotes are stripped like in bash.
+# Split a bash-style command string into argv, honouring single quotes (used for MAME -autoboot_command 'LOAD\n' etc.).
 function Split-Command([string]$cmd) {
   $out = @(); $cur = ''; $inq = $false; $has = $false
   for ($i = 0; $i -lt $cmd.Length; $i++) {
@@ -158,21 +149,17 @@ $entry = $null
 foreach ($row in $table) { if ($matchKey.Contains($row.Key)) { $entry = $row; break } }
 if (-not $entry) { Write-Error "No launch mapping found for $matchKey"; exit 1 }
 $core = $entry.Core
-# Atari VCS (2021) store games are Linux x86-64 programs or packages for
-# emulators, set up by the Linux launcher (retroarch.sh) only.
+# Atari VCS (2021) store games are Linux x86-64 programs or packages for emulators, set up by the Linux launcher (retroarch.sh) only.
 if ($core -eq 'atarivcs') { Write-Error "Atari VCS (2021) games run with the Linux launcher only"; exit 1 }
 $ext  = $entry.Ext
 $src  = $entry.Src
 
-# A Sega Lindbergh game, once unpacked, is the folder beside where its zip was
-# (see below): not fetched again
+# A Sega Lindbergh game, once unpacked, is the folder beside where its zip was (see below): not fetched again
 $lindberghDir = if ($core -eq 'linuxloader_libretro' -and $local -like '*.zip') { $local -replace '\.zip$', '' } else { '' }
 # an eXoWin3x or eXoWin9x game too (see below)
 $exoWin9x = $src -like '*exowin9x*'
 $exoWinDir = if (($src -like '*exowin3x*' -or $exoWin9x) -and $local -like '*.zip') { $local -replace '\.zip$', '' } else { '' }
-# The zip stays and is mounted; its folder holds only the conf and the game's
-# differencing disk (eXoWin9x) or C:'s overlay (eXoWin3x), unless an earlier
-# launcher unpacked it there
+# The zip stays and is mounted; its folder holds only the conf and the game's differencing disk (eXoWin9x) or C:'s overlay (eXoWin3x)
 $exoWin9xOld = $exoWin9x -and $exoWinDir -and [bool](Get-ChildItem -LiteralPath $exoWinDir -Directory -ErrorAction SilentlyContinue |
   Get-ChildItem -Filter '*.vhd' -File -ErrorAction SilentlyContinue | Select-Object -First 1)
 $exoWin3xOld = -not $exoWin9x -and $exoWinDir -and [bool](Get-ChildItem -LiteralPath $exoWinDir -Directory -ErrorAction SilentlyContinue |
@@ -181,7 +168,7 @@ $exoWinOld = $exoWin9xOld -or $exoWin3xOld
 $exoUnpacked = $exoWinOld
 
 # ---- 3. Download the ROM on demand ------------------------------------------
-if ($src -and -not (Test-Path -LiteralPath $local) -and -not ($lindberghDir -and (Test-Path -LiteralPath $lindberghDir)) -and -not $exoUnpacked) {
+if ($src -and -not (Test-Path -LiteralPath $local) -and -not ($lindberghDir -and (Test-Path -LiteralPath $lindberghDir)) -and -not $exoUnpacked -and $src -notlike '*atari-falcon_202301*' -and $src -notlike '*/atari-tt/*') {
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $local) | Out-Null
   # inner = relUrl minus the first two segments (platform/folder)
   $parts = $relUrl.Split('/')
@@ -193,9 +180,7 @@ if ($src -and -not (Test-Path -LiteralPath $local) -and -not ($lindberghDir -and
   $ok = $false
   $leaf = Split-Path -Leaf $local
   if ($leaf -notmatch '\.' -and $src -match 'mame-software-list-chds') {
-    # A CHD software-list entry is a folder holding the disc or disk images
-    # (cd32/abreed3d/alien breed 3d (europe).chd); MAME finds them in
-    # <rompath>\<entry>\, so the folder is mirrored.
+    # A CHD software-list entry is a folder holding the disc or disk images (cd32/abreed3d/alien breed 3d (europe).chd)
     New-Item -ItemType Directory -Force -Path $local | Out-Null
     $headers = @{}; if ($auth) { $headers['Authorization'] = $auth }
     try { $listing = (Invoke-WebRequest -UseBasicParsing -Uri "$url/" -Headers $headers -TimeoutSec 60).Content } catch { $listing = '' }
@@ -230,11 +215,7 @@ if ($src -and -not (Test-Path -LiteralPath $local) -and -not ($lindberghDir -and
   }
 }
 
-# The files a cue sheet or an .m3u playlist names (a game's .bin tracks, the
-# discs of a PSX game) and a PSX disc's subchannel data (Game.sbi): the page
-# lists only the sheet, the playlist or the disc (generate.sh, cue_merge), so
-# they come from the same folder of the item too, the ones a playlist names
-# with what they name in turn.
+# The files a cue sheet or an .m3u playlist names (a game's .bin tracks, the discs of a PSX game) and a PSX disc's subchannel data (Game.sbi)
 if ($src -and (Test-Path -LiteralPath $local -PathType Leaf)) {
   $parts = $relUrl.Split('/')
   $inner = if ($parts.Count -gt 2) { ($parts[2..($parts.Count-1)] -join '/') } else { $parts[-1] }
@@ -284,9 +265,7 @@ if ($src -and (Test-Path -LiteralPath $local -PathType Leaf)) {
   }
 }
 
-# Sega Hikaru (odin_libretro): a clone's set holds only what differs from its
-# parent (airtrixo, sgnascaro), and Odin reads the parent's zip beside it, so
-# that comes from the same folder of the item too.
+# Sega Hikaru (odin_libretro): a clone's set holds only what differs from its parent (airtrixo, sgnascaro)
 if ($core -like 'odin_libretro*' -and $src -and $local -like '*.zip') {
   $parent = @{ 'airtrixo' = 'airtrix'; 'sgnascaro' = 'sgnascar' }[[IO.Path]::GetFileNameWithoutExtension($local)]
   $plocal = if ($parent) { Join-Path (Split-Path -Parent $local) "$parent.zip" } else { $null }
@@ -298,10 +277,7 @@ if ($core -like 'odin_libretro*' -and $src -and $local -like '*.zip') {
   }
 }
 
-# Sega Naomi GD-ROM games: flycast, as MAME, finds the disc in a folder named
-# after the game beside its zip (ikaruga.zip, ikaruga\gdl-0010.chd); the
-# sega-naomi-naomi2 item keeps those folders at its root. A cartridge game has
-# none, and the listing comes back empty.
+# Sega Naomi GD-ROM games: flycast, as MAME, finds the disc in a folder named after the game beside its zip
 if ($src -match '/sega-naomi-naomi2/' -and $local -like '*.zip') {
   $game  = [IO.Path]::GetFileNameWithoutExtension($local)
   $gddir = Join-Path (Split-Path -Parent $local) $game
@@ -320,13 +296,38 @@ if ($src -match '/sega-naomi-naomi2/' -and $local -like '*.zip') {
 }
 
 # ---- 4. Mount / extract CD images -------------------------------------------
-# A .cue/.gdi image references separate track files, so the emulator needs the
-# whole archive visible. Preferred backends on Windows, in order:
-#   1. Pismo File Mount (pfm.exe) - native, lightweight, mounts zip+iso in place
-#   2. 7-Zip (7z.exe)             - extracts the whole archive to %TEMP% (uses disk);
-#                                   downloaded from the repo's bin/windows-x64 when missing
-#   3. ratarmount                 - optional; mainly a Linux tool, needs WinFsp here
+# A .cue/.gdi image references separate track files, so the emulator needs the whole archive visible.
 $rom = $local
+# Atari Falcon Archive: a game is a folder of the zip; its files (falcon_files.tsv on the site) become drive C of hatariB, run by an .m3u's #AUTO (as gameflix_falcon)
+if ($src -like '*atari-falcon_202301*' -or $src -like '*/atari-tt/*') {
+  $lst = Join-Path $CacheDir 'falcon_files.tsv'
+  if (-not (Test-Path -LiteralPath $lst) -or ((Get-Item -LiteralPath $lst).LastWriteTime -lt (Get-Date).AddDays(-7))) {
+    try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile $lst -Uri 'https://wizzardsk.github.io/falcon_files.tsv' } catch { }
+  }
+  $parts = $relUrl.Split('/')
+  $key = $src.TrimEnd('/').Split('/')[-1] + '/' + ($parts[2..($parts.Count-1)] -join '/')
+  $row = if (Test-Path -LiteralPath $lst) { Get-Content -LiteralPath $lst | Where-Object { ($_ -split "`t")[0] -eq $key } | Select-Object -First 1 }
+  if (-not $row) { Write-Error "$key is not in falcon_files.tsv"; exit 1 }
+  $cols = $row -split "`t"
+  $gem = Join-Path $local 'C.gem'
+  if (-not (Test-Path -LiteralPath $gem)) {
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    foreach ($f in ($cols[2] -split '\|')) {
+      $to = Join-Path (Join-Path $local 'C') ($f -replace '/', '\')
+      if ((Test-Path -LiteralPath $to) -and (Get-Item -LiteralPath $to).Length -gt 0) { continue }
+      New-Item -ItemType Directory -Force -Path (Split-Path -Parent $to) | Out-Null
+      Write-Host "Fetching $($parts[-1])/$f ..."
+      $u = $src + (Url-Enc (($parts[2..($parts.Count-1)] -join '/') + '/' + $f))
+      if ($curl) { & $curl.Source -sfL --retry 3 -o $to $u; $okf = ($LASTEXITCODE -eq 0) }
+      else { try { Invoke-WebRequest -UseBasicParsing -Uri $u -OutFile $to; $okf = $true } catch { $okf = $false } }
+      if (-not $okf) { Remove-Item -LiteralPath $to -Force -ErrorAction SilentlyContinue; Write-Error "Download failed: $f"; exit 1 }
+    }
+    New-Item -ItemType File -Force -Path $gem | Out-Null
+  }
+  $name = $parts[-1]
+  $rom = Join-Path $local "$name.m3u"
+  Set-Content -LiteralPath $rom -Value @('#EXTM3U', ('#AUTO:C:\' + ($cols[1] -replace '/', '\')), 'C.gem')
+}
 $script:MountBackend = ''   # 'pfm' | 'ratarmount' | ''
 $script:MountTarget  = ''
 
@@ -335,9 +336,7 @@ function Get-Tool($names) {
   return $null
 }
 
-# 7-Zip: the installed one, else 7z.exe + 7z.dll (they read .7z, .rar and
-# zip) downloaded once from the gameflix repo into the cache. 7za.exe is the
-# last resort: it has no RAR support.
+# 7-Zip: the installed one, else 7z.exe + 7z.dll (they read .7z, .rar and zip) downloaded once from the gameflix repo into the cache. 7za.exe
 function Get-SevenZip {
   $t = Get-Tool @('7z.exe')
   if ($t) { return $t }
@@ -401,10 +400,7 @@ function Expand-Archive7z {
   return $dir
 }
 
-# The disc image to start out of an opened archive: the list's own type first,
-# then the usual ones in order of preference, then the largest file. No-Intro
-# and NonRedump lists mix them (a Mega CD beta is a bare .bin, a PSX one an
-# .iso), so a list's single type does not always match.
+# The disc image to start out of an opened archive: the list's own type first, then the usual ones in order of preference, then the largest file.
 function Find-Image([string]$root, [string]$want) {
   $files = @(Get-ChildItem -Path $root -Recurse -File -ErrorAction SilentlyContinue)
   foreach ($e in @($want, 'cue', 'gdi', 'm3u', 'ccd', 'chd', 'cdi', 'iso', 'bin', 'img')) {
@@ -425,8 +421,7 @@ if ($ext -and $local -notmatch '\.(zip|rar|7z)$') {
   if (-not $root) { Write-Error 'Need Pismo File Mount (pfm), 7-Zip (7z.exe), or ratarmount to open CD images.'; exit 1 }
   $found = Find-Image $root $ext
   if ($found) { $rom = $found }
-  # ScummVM detects the game in the folder of the file it is given: a file
-  # straight inside the game's folder, never one from a subfolder of it
+  # ScummVM detects the game in the folder of the file it is given: a file straight inside the game's folder, never one from a subfolder of it
   if ($core -like 'scummvm_libretro*') {
     $f = Get-ChildItem -Path $root -Recurse -Depth 1 -File -ErrorAction SilentlyContinue |
       Sort-Object @{ e = { ($_.FullName.Substring($root.Length).TrimStart('\', '/') -split '[\\/]').Count } },
@@ -437,19 +432,13 @@ if ($ext -and $local -notmatch '\.(zip|rar|7z)$') {
   $root = Mount-Archive
   if (-not $root) { $root = Expand-Archive7z }
   if (-not $root) { Write-Error 'Need Pismo File Mount (pfm), 7-Zip (7z.exe), or ratarmount to open .rar and .7z archives.'; exit 1 }
-  # A title of many files (Wii U NUS) is started from its folder; a single
-  # image (a No-Intro DS .7z) is handed over itself.
+  # A title of many files (Wii U NUS) is started from its folder; a single image (a No-Intro DS .7z) is handed over itself.
   $rom = $root
   $files = @(Get-ChildItem -Path $root -Recurse -File -ErrorAction SilentlyContinue)
   if ($files.Count -eq 1) { $rom = $files[0].FullName }
 }
 
-# Sega Lindbergh (linuxloader_libretro). A list entry is the game's dump as one
-# zip (disk0\, disk1\ ...); the game runs from its folders as they are, and
-# writes beside its program, so the zip is unpacked once into the folder of
-# its name and deleted. The core is given the game's program: the largest
-# 32-bit x86 executable ELF in the dump, past the libraries, kernel drivers
-# and test programs (vt3_testmode, JenTest), which the core finds by itself.
+# Sega Lindbergh (linuxloader_libretro).
 if ($lindberghDir) {
   if (-not (Test-Path -LiteralPath $lindberghDir)) {
     Write-Host "Unpacking $(Split-Path -Leaf $local) ..."
@@ -478,21 +467,11 @@ if ($lindberghDir) {
   $rom = $best.FullName
 }
 
-# Windows 3.x games from eXoWin3x, in the DOSBox-X core. A game's zip is its
-# C: drive (its folder holds WINDOWS\, the sound card's drivers and the
-# game), mounted (or unpacked into the mount folder), with an overlay in the
-# folder beside the zip (gameflix-overlay) that takes what Windows writes; a
-# C: that is a disk image is copied there once. How it starts is in the
-# game's dosbox.conf, in the collection's metadata zip on the Internet Archive
-# (!win3x\<folder>\dosbox.conf): its mount/imgmount lines name paths relative
-# to the collection (.\eXoWin3x\<folder>\cd\x.cue), written out here as
-# absolute ones. A game unpacked by an earlier launcher runs from there.
+# Windows 3.x games from eXoWin3x, in the DOSBox-X core.
 if ($exoWinDir) {
   $exoRoot = $exoWinDir
   if (-not $exoWinOld) {
-    # mounted (Pismo, ratarmount) or unpacked into the mount folder, not
-    # beside the zip: eXoWin9x's game disk is read there as the parent of a
-    # differencing disk, eXoWin3x's C: under an overlay, both beside the zip
+    # mounted (Pismo, ratarmount) or unpacked into the mount folder, not beside the zip
     $exoRoot = Mount-Archive
     if (-not $exoRoot) { $exoRoot = Expand-Archive7z }
     if (-not $exoRoot) {
@@ -508,12 +487,7 @@ if ($exoWinDir) {
   if (-not $top) { Write-Error "No game folder in $exoRoot"; exit 1 }
   $conf = Join-Path $exoWinDir 'gameflix-dosbox.conf'
   if ($exoWin9x) {
-    # Windows 95/98 games from eXoWin9x in the DOSBox-X core: the game's own
-    # disk and CD images are in its folder, Windows is a base disk shared by
-    # all games (W98-C.vhd and five more) on which the conf's vhdmake makes a
-    # fresh differencing C: at every start. The base disks are deflated
-    # members of EXTWin9x.zip, stored inside the collection's utilWin9x.zip:
-    # fetched by range and inflated (as retroarch.end does).
+    # Windows 95/98 games from eXoWin9x in the DOSBox-X core
     $exoBase = Join-Path $env:LOCALAPPDATA 'gameflix\eXoWin9x'
     $baseDisks = @{
       'w98-c.vhd' = @(1640769394, 1782090774, 396591616); 'w98-c-net.vhd' = @(1353870470, 1497314868, 394493952)
@@ -560,8 +534,7 @@ if ($exoWinDir) {
         else { $p = Join-Path $gameRoot ($rel -replace '^[^\\]*\\', '') }   # past the year
         '"' + $p + '"'
       }, 'IgnoreCase')
-      # the game's disk in the mount: a differencing disk beside the zip on
-      # it, made once (vhdmake without -f keeps one that is there)
+      # the game's disk in the mount: a differencing disk beside the zip on it, made once (vhdmake without -f keeps one that is there)
       if ($exoRoot -ne $exoWinDir) {
         $text = [regex]::Replace($text, '(?m)^(\s*imgmount\s+\S+\s+)"([^"]*\.vhd)"', {
           param($m)
@@ -633,12 +606,7 @@ $RetroArch = Find-Exe $env:GAMEFLIX_RETROARCH 'retroarch.exe' (@(
   'Emulators\RetroArch\retroarch.exe',
   'SteamLibrary\steamapps\common\RetroArch\retroarch.exe'
 )))
-# RetroArch itself, when none is installed: the libretro buildbot's nightly,
-# unpacked into %LOCALAPPDATA%\Programs\RetroArch (where the lookup above finds
-# it from then on) and refreshed from the buildbot at most once a day. Only
-# that copy is updated here, marked by gameflix-nightly.txt; a RetroArch
-# installed some other way has its own updater. The archive holds no
-# retroarch.cfg (only retroarch.default.cfg), so an update keeps the settings.
+# RetroArch itself, when none is installed: the libretro buildbot's nightly
 $RaHome = Join-Path $env:LOCALAPPDATA 'Programs\RetroArch'
 $RaMark = Join-Path $RaHome 'gameflix-nightly.txt'
 function Install-RetroArchNightly([bool]$update) {
@@ -687,12 +655,9 @@ $CoresDir = if ($env:GAMEFLIX_CORES) { $env:GAMEFLIX_CORES }
             elseif ($RetroArch)      { Join-Path (Split-Path -Parent $RetroArch) 'cores' }
             else                     { Join-Path $env:APPDATA 'RetroArch\cores' }
 
-# Resolve the core .dll for a libretro core: fetch it from the libretro
-# buildbot if missing, and as a last resort fall back to an installed core
-# with the same name stem (e.g. stella -> stella2014), mirroring retroarch.end.
+# Resolve the core .dll for a libretro core: fetch it from the libretro buildbot if missing
 function Resolve-LibretroCore([string]$name) {
-  # none installed: the buildbot's nightly (only for a libretro core, so a
-  # standalone emulator's game does not fetch it)
+  # none installed: the buildbot's nightly (only for a libretro core, so a standalone emulator's game does not fetch it)
   if (-not $RetroArch -and -not $env:GAMEFLIX_RETROARCH) {
     Install-RetroArchNightly $false
     if (Test-Path -LiteralPath $raExe) {
@@ -703,21 +668,14 @@ function Resolve-LibretroCore([string]$name) {
   if (-not $RetroArch) { throw "retroarch.exe not found. Install RetroArch, add it to PATH, or set the GAMEFLIX_RETROARCH environment variable." }
   $dll = Join-Path $CoresDir "$name.dll"
   # Cores the buildbot did not build come from the releases of their forks.
-  # Once the buildbot has one, its build is taken instead (fetched or, for a
-  # fork's copy already here, at the daily check below). DOSBox-X
-  # (dosbox_libretro) is on the buildbot since libretro/dosbox-libretro#158.
-  # The buildbot only ships x86 and x86_64 Windows cores; on ARM64 RetroArch
-  # itself runs x86_64 under emulation, so the x86_64 core is the right one.
   $barch = if ($env:PROCESSOR_ARCHITECTURE -eq 'x86') { 'x86' } else { 'x86_64' }
   $bbzip = "https://buildbot.libretro.com/nightly/windows/$barch/latest/$name.dll.zip"
   $onBuildbot = {
     try { Invoke-WebRequest -UseBasicParsing -Method Head -Uri $bbzip -TimeoutSec 30 | Out-Null; $true } catch { $false }
   }
-  $rel = switch ($name) { 'flashem_libretro' { 'https://github.com/WizzardSK/flashem-libretro/releases/latest/download' } 'eka2l1_libretro' { 'https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download' } 'csp_libretro' { 'https://github.com/WizzardSK/csp-libretro/releases/latest/download' } 'gsplus_libretro' { 'https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest' } 'livadix_libretro' { 'https://github.com/WizzardSK/livadix-libretro/releases/download/libretro-latest' } 'magiceyes_libretro' { 'https://github.com/WizzardSK/magiceyes-libretro/releases/download/libretro-latest' } 'dosbox_libretro' { 'https://github.com/WizzardSK/dosboxx-libretro/releases/latest/download' } default { $null } }
+  $rel = switch ($name) { 'flashem_libretro' { 'https://github.com/WizzardSK/flashem-libretro/releases/latest/download' } 'eka2l1_libretro' { 'https://github.com/WizzardSK/eka2l1-libretro/releases/latest/download' } 'csp_libretro' { 'https://github.com/WizzardSK/csp-libretro/releases/latest/download' } 'gsplus_libretro' { 'https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest' } 'livadix_libretro' { 'https://github.com/WizzardSK/livadix-libretro/releases/download/libretro-latest' } 'portux_libretro' { 'https://github.com/WizzardSK/portux-libretro/releases/download/libretro-latest' } 'dosbox_libretro' { 'https://github.com/WizzardSK/dosboxx-libretro/releases/latest/download' } default { $null } }
   if (Test-Path $dll) {
-    # A fork's core is not in RetroArch's Online Updater, so nothing else would
-    # replace it: look for a newer release at most once a day (GitHub answers
-    # 304 Not Modified, an exception here, while the installed file is current).
+    # A fork's core is not in RetroArch's Online Updater, so nothing else would replace it
     if ($rel) {
       $stamp = Join-Path $env:TEMP "gameflix-corecheck-$name"
       if (-not (Test-Path $stamp) -or (Get-Item $stamp).LastWriteTime -lt (Get-Date).AddDays(-1)) {
@@ -726,8 +684,7 @@ function Resolve-LibretroCore([string]$name) {
         try {
           $since = (Get-Item $dll).LastWriteTimeUtc.ToString('r')
           if (& $onBuildbot) {
-            # The buildbot's build, when it is newer than the copy here (a
-            # fork's copy is replaced by it the first time)
+            # The buildbot's build, when it is newer than the copy here (a fork's copy is replaced by it the first time)
             $zip = Join-Path $env:TEMP "$name.dll.zip"
             $unz = Join-Path $env:TEMP "gameflix-core-$name"
             try {
@@ -780,10 +737,7 @@ function Resolve-LibretroCore([string]$name) {
   throw "Core '$name' is not installed and the buildbot download failed; in RetroArch open Online Updater > Core Downloader and install '$name', or set GAMEFLIX_CORES to your cores folder."
 }
 
-# RetroArch's system directory: where the mame_libretro core keeps its support
-# data (mame\hash, mame\bios, mame\roms). Portable installs put it next to
-# retroarch.exe, installed ones under %APPDATA%; retroarch.cfg has the truth,
-# where a leading ":" means "the RetroArch directory".
+# RetroArch's system directory: where the mame_libretro core keeps its support data (mame\hash, mame\bios, mame\roms).
 function Get-RetroArchSystemDir {
   $raDir = if ($RetroArch) { Split-Path -Parent $RetroArch } else { $null }
   foreach ($cfg in @((J $raDir 'retroarch.cfg'), (J $env:APPDATA 'RetroArch\retroarch.cfg'))) {
@@ -801,10 +755,7 @@ function Get-RetroArchSystemDir {
   return (J $raDir 'system')
 }
 
-# VTech V.Flash (flashem_libretro): a boot ROM in system\flashem, 70004.bin
-# (German) or vflash_us.bin (US); the US NOR dump on archive.org is the latter.
-# Nokia N-Gage (eka2l1_libretro): a device under system\eka2l1 - the N-Gage QD
-# firmware on archive.org is laid out as one (N-GageROM\Data + devices.yml).
+# VTech V.Flash (flashem_libretro): a boot ROM in system\flashem, 70004.bin (German) or vflash_us.bin (US)
 function Install-NGageFirmware {
   $dir = Join-Path (Get-RetroArchSystemDir) 'eka2l1'
   if (Test-Path (Join-Path $dir 'devices.yml')) { return }
@@ -822,10 +773,7 @@ function Install-NGageFirmware {
   finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 }
 
-# Nokia Symbian^3 (eka2l1_libretro): the Nokia C7-00's firmware (ROM + RPKG,
-# from the EKA2L1 ROM collection on archive.org) in
-# system\eka2l1\firmware\C7-00, where the core installs it as a device beside
-# the N-Gage and picks it for Symbian^3 packages. As retroarch.end.
+# Nokia Symbian^3 (eka2l1_libretro): the Nokia C7-00's firmware (ROM + RPKG, from the EKA2L1 ROM collection on archive.org) into system\eka2l1\firmware.
 function Install-SymbianFirmware {
   $fw = Join-Path (Join-Path (Get-RetroArchSystemDir) 'eka2l1') 'firmware'
   $dir = Join-Path $fw 'C7-00'
@@ -850,14 +798,9 @@ function Install-SymbianFirmware {
   finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 }
 
-# Common Source Code Project (csp_libretro <machine>): the machine's ROMs in
-# system\csp\<machine> under CSP's names; the machine picked through the game's
-# own core options file (config\<core name>\<content name>.opt); the commands
-# that load and start a tape in <content>.autotype, which the core types (a
-# line @N waits until frame N, !play presses the tape's Play). As retroarch.end.
+# Common Source Code Project (csp_libretro <machine>)
 function Install-CspRoms([string]$machine) {
-  # "member>NAME" pairs split by '|'; "NAME@2048" keeps the second 2 KB
-  # (Pasopia 7's font is the upper half of its 4 KB chip); a member may end in *
+  # "member>NAME" pairs split by '|'; "NAME@2048" keeps the second 2 KB (Pasopia 7's font is the upper half of its 4 KB chip); a member may end in *
   $pairs = switch ($machine) {
     'pasopia'  { 'tbasic.rom>TBASIC.ROM|5t_2716.ic79>FONT.ROM' }
     'pasopia7' { 'basic.rom>BASIC.ROM|bios.rom>BIOS.ROM|2732.ic146>FONT.ROM@2048' }
@@ -916,15 +859,12 @@ function Set-CspGame([string]$machine, [string]$rom) {
   $extra = @(); $type = @()
   switch ($machine) {
     'pasopia'  { $maker = 'TOSHIBA'; $label = 'TOSHIBA PASOPIA'
-                 # T-BASIC asks how many files first; RUN typed while CLOAD
-                 # reads the tape waits in the keyboard buffer
+                 # T-BASIC asks how many files first; RUN typed while CLOAD reads the tape waits in the keyboard buffer
                  $type = @('@700', '0', '@1000', 'CLOAD', '@1300', 'RUN') }
     'pasopia7' { $maker = 'TOSHIBA'; $label = 'TOSHIBA PASOPIA 7'
                  $type = @('@1000', '0', '@1300', '0', '@1600', 'CLOAD', '!wait', 'RUN') }
     'multi8'   { $maker = 'MITSUBISHI'; $label = 'MITSUBISHI Electric MULTI 8'
-                 # CLOAD wants the name a .cas holds after its ten sync bytes;
-                 # typed in lower case, it arrives in upper case (the core
-                 # types for Caps Lock on, which is off)
+                 # CLOAD wants the name a .cas holds after its ten sync bytes
                  $fname = ''
                  $b = if ($rom -match '\.cas$') { [IO.File]::ReadAllBytes($rom) } else { $null }
                  if ($b -and $b[0] -eq 0xd3 -and $b[1] -eq 0xd3) {
@@ -939,9 +879,7 @@ function Set-CspGame([string]$machine, [string]$rom) {
     'familybasic' {
       $maker = 'Nintendo'; $label = 'Nintendo Family BASIC'
       $extra = @('csp_familybasic_boot_mode = "BASIC V3"')
-      # The TOSEC tapes (8-bit WAVs) have the opposite polarity to the one the
-      # Famicom keyboard reads: the core gets a copy with every sample turned
-      # over (255 - b after the 44-byte header)
+      # The TOSEC tapes (8-bit WAVs) have the opposite polarity to the one the Famicom keyboard reads
       $cspRom = [IO.Path]::ChangeExtension($rom, '.csp.wav')
       if (-not (Test-Path -LiteralPath $cspRom)) {
         $bytes = [IO.File]::ReadAllBytes($rom)
@@ -964,12 +902,16 @@ function Set-CspGame([string]$machine, [string]$rom) {
   return $rom
 }
 
-# GP2X, Wiz, Caanoo and OpenPandora (magiceyes_libretro): the firmware zip in
-# system\magiceyes\firmware, and for Wiz and Caanoo the EABI runtime from the
-# core's release in system\magiceyes\rootfs-eabi, as gameflix_gph_firmware in
-# retroarch.end; the core unpacks the firmware at its next start.
+# GP2X, Wiz, Caanoo and OpenPandora (portux_libretro)
 function Install-GphFirmware([string]$local) {
-  $base = Join-Path (Get-RetroArchSystemDir) 'magiceyes'
+  $old = Join-Path (Get-RetroArchSystemDir) 'magiceyes'; $new = Join-Path (Get-RetroArchSystemDir) 'portux'   # the core's former name
+  if ((Test-Path -LiteralPath $old) -and -not (Test-Path -LiteralPath $new)) { Move-Item -LiteralPath $old -Destination $new }
+  $cfg = Join-Path (Split-Path -Parent (Get-RetroArchSystemDir)) 'config'; $oldCfg = Join-Path $cfg 'magiceyes'; $newCfg = Join-Path $cfg 'Portux'
+  if ((Test-Path -LiteralPath $oldCfg) -and -not (Test-Path -LiteralPath $newCfg)) {
+    Move-Item -LiteralPath $oldCfg -Destination $newCfg
+    Get-ChildItem -LiteralPath $newCfg -Filter *.opt | ForEach-Object { (Get-Content -LiteralPath $_.FullName) -replace '^magiceyes_', 'portux_' | Set-Content -LiteralPath $_.FullName }
+  }
+  $base = Join-Path (Get-RetroArchSystemDir) 'portux'
   $dir = Join-Path $base 'firmware'
   $url = $null; $eabiFile = 'rootfs-eabi\lib\ld-linux.so.3'
   if ($local -match '\\pandora\\') { $name = 'OpenPandora SuperZaxxon 1.76'; $f = 'SuperZaxxon176.zip'; $have = Join-Path $dir 'fw\pandora\usr\lib'; $url = "https://archive.org/download/openpandora-superzaxxon-firmware/$f"; $eabi = $true; $eabiFile = 'rootfs-eabi\pandora\libSDL-1.2.so.0' }
@@ -1000,7 +942,7 @@ function Install-GphFirmware([string]$local) {
     Write-Host "Fetching the EABI runtime for $name games ..."
     $tmp = Join-Path $env:TEMP ('gameflix-eabi-' + [guid]::NewGuid() + '.zip')
     try {
-      Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/WizzardSK/magiceyes-libretro/releases/download/libretro-latest/magiceyes_rootfs-eabi.zip' -OutFile $tmp -TimeoutSec 600
+      Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/WizzardSK/portux-libretro/releases/download/libretro-latest/portux_rootfs-eabi.zip' -OutFile $tmp -TimeoutSec 600
       Expand-Archive -LiteralPath $tmp -DestinationPath $base -Force
     } catch { Write-Host "Could not fetch the EABI runtime - $name games need $base\rootfs-eabi" }
     finally { Remove-Item -Force $tmp -ErrorAction SilentlyContinue }
@@ -1011,7 +953,7 @@ function Install-GphFirmware([string]$local) {
     if (-not (Test-Path -LiteralPath $lst) -or ((Get-Item -LiteralPath $lst).LastWriteTime -lt (Get-Date).AddDays(-7))) {
       try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile $lst -Uri 'https://wizzardsk.github.io/webos_opts.tsv' } catch { }
     }
-    $optDir = Join-Path (Split-Path -Parent (Get-RetroArchSystemDir)) 'config\magiceyes'
+    $optDir = Join-Path (Split-Path -Parent (Get-RetroArchSystemDir)) 'config\Portux'
     $opt = Join-Path $optDir ([IO.Path]::GetFileNameWithoutExtension($local) + '.opt')
     $leaf = Split-Path -Leaf $local
     $row = if (Test-Path -LiteralPath $lst) { Get-Content -LiteralPath $lst | Where-Object { ($_ -split "`t")[0] -eq $leaf } | Select-Object -First 1 }
@@ -1022,9 +964,7 @@ function Install-GphFirmware([string]$local) {
   }
 }
 
-# Bandai Pippin (livadix_libretro): the console's ROMs in system\livadix, as
-# gameflix_pippin_rom in retroarch.end: the retail 1.0 as MAME's four chip
-# dumps (the core joins them) and the development ROM.
+# Bandai Pippin (livadix_libretro): the console's ROMs in system\livadix, as gameflix_pippin_rom in retroarch.end
 function Install-PippinRom {
   $dir = Join-Path (Get-RetroArchSystemDir) 'livadix'
   if ((Test-Path (Join-Path $dir 'pippin-dev.rom')) -and ((Test-Path (Join-Path $dir 'pippin.rom')) -or (Test-Path (Join-Path $dir '341s0254.u4')))) { return }
@@ -1042,10 +982,7 @@ function Install-PippinRom {
   finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 }
 
-# Macintosh CDs (livadix_libretro macintosh_auto), as gameflix_livadix_mac in
-# retroarch.end: the ROMs of the Quadra 605, 6100 and G3 and the System 7.5.5
-# disk; the core picks the machine. $false when the 6100's ROM or the disk
-# is missing.
+# Macintosh CDs (livadix_libretro macintosh_auto), as gameflix_livadix_mac in retroarch.end
 function Set-LivadixMac([string]$machine, [string]$rom) {
   $sys = Get-RetroArchSystemDir
   $dir = Join-Path $sys 'livadix'
@@ -1082,8 +1019,7 @@ function Set-LivadixMac([string]$machine, [string]$rom) {
       else { Write-Host "Could not fetch the hard disk - put a raw image with a System as macintosh.img in $dir yourself"; $ok = $false }
     }
   } finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
-  # the disc's own options: made from the core's with the automatic machine;
-  # one that names a machine already (the user's pick) keeps it
+  # the disc's own options: made from the core's with the automatic machine; one that names a machine already (the user's pick) keeps it
   $optDir = Join-Path (Split-Path -Parent $sys) 'config\Livadix'
   New-Item -ItemType Directory -Force -Path $optDir | Out-Null
   $opt = Join-Path $optDir ([IO.Path]::GetFileNameWithoutExtension($rom) + '.opt')
@@ -1097,8 +1033,7 @@ function Set-LivadixMac([string]$machine, [string]$rom) {
   return $ok
 }
 
-# Fukutake StudyBox (mesen2_libretro): the cassette deck's BIOS as
-# system\StudyBox.bin, out of No-Intro's StudyBox set (256 KB, no header).
+# Fukutake StudyBox (mesen2_libretro): the cassette deck's BIOS as system\StudyBox.bin, out of No-Intro's StudyBox set (256 KB, no header).
 function Install-StudyBoxBios {
   $dir = Get-RetroArchSystemDir
   $bin = Join-Path $dir 'StudyBox.bin'
@@ -1153,10 +1088,7 @@ function Get-IaFile([string]$url, [string]$out) {
   return $false
 }
 
-# PlayStation 3 (rpcs3_libretro): a Redump disc image is encrypted, and the
-# core reads it only with its disc key, which it looks for in
-# system\rpcs3\data\redump\ under the image's name (.dkey or .key). The keys
-# come from the Euler collection on the archive, a zip per Redump name.
+# PlayStation 3 (rpcs3_libretro): a Redump disc image is encrypted
 function Install-Ps3Key([string]$image) {
   $sysDir = Get-RetroArchSystemDir
   if (-not $sysDir) { return }
@@ -1182,11 +1114,7 @@ function Install-Ps3Key([string]$image) {
   Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
 }
 
-# mame_deps.tsv (made by scripts/gen_mame_deps.py): per MAME driver, the zips of the
-# merged set it needs - its own (the parent's, for a clone), the BIOS chain and
-# the ROM devices of its default configuration - and its software lists. With
-# the driver's own zip alone most machines stop with "Required files are
-# missing". Column 2 is the zips, column 3 the lists.
+# mame_deps.tsv (made by scripts/gen_mame_deps.py)
 function Get-MameDeps([string]$driver, [int]$col) {
   New-Item -ItemType Directory -Force -Path $CacheDir | Out-Null
   $deps = Join-Path $CacheDir 'mame_deps.tsv'
@@ -1202,15 +1130,7 @@ function Get-MameDeps([string]$driver, [int]$col) {
   if ($col -eq 2) { return @($driver) } else { return @() }
 }
 
-# Fetch the MAME system ROM sets a driver needs into $BiosDir; sets RetroArch's
-# system dirs already hold are left alone. The merged set on the Internet
-# Archive is MAME 0.268 and the core is newer, so machines whose ROMs were
-# added or renamed since (apple2gs, mo5, to7, ...) would stop with "Required
-# files are missing"; a recent non-merged set, whose zips also hold the ROMs
-# of the machine's devices, comes first: the MAME 0.289 set, whose base folder
-# is 0.281, with a set changed since in the newest update folder holding it
-# (mame_latest.tsv, scripts/gen_mame_latest.py). .gameflix-0289 lists the sets
-# fetched from it, so one from an older set is fetched once more.
+# Fetch the MAME system ROM sets a driver needs into $BiosDir; sets RetroArch's system dirs already hold are left alone.
 $MameSysBase = 'https://archive.org/download/mame-roms-non-merged/MAME%20ROMs%20%28non-merged%29'
 function Get-MameSysUrl([string]$set) {
   $set = $set -replace '\.zip$', ''
@@ -1251,13 +1171,7 @@ function Install-MameBios([string]$driver) {
   }
 }
 
-# eXoAppleIIGS (apple2gs, list eXo), as gameflix_exoiigs in retroarch.end:
-# the zip is unpacked beside itself, the disk setup (MAME's
-# exception.bat, else GSplus's config.txt) comes out of the collection's
-# metadata zip, and the game runs in MAME with 8 MB, a CFFA2 card in slot 7
-# for the hard disks and the 3.5" disks in -flop3/-flop4. A .po hard disk is
-# copied to .hdv, the extension MAME takes a raw hard disk by. Returns the
-# MAME arguments as words.
+# eXoAppleIIGS (apple2gs, list eXo), as gameflix_exoiigs in retroarch.end
 function Install-ExoIIgs([string]$zip) {
   $game = $zip -replace '\.zip$', ''
   # unpacked once beside the zip (kept, so it is not fetched again)
@@ -1315,12 +1229,7 @@ function Install-ExoIIgs([string]$zip) {
   return ,$words
 }
 
-# A game eXo starts in GSplus runs in the GSplus core, which reads the GSplus
-# config.txt itself (as gameflix_exoiigs_gsplus in retroarch.end): written
-# beside the disks as <game>.kegs. The ROMs come from MAME's sets, ROM.03 out
-# of apple2gs (341-0728, then the halves of 341-0748 swapped), ROM.01 is
-# apple2gsr1's 342-0077-b. Returns the .kegs file, or nothing for a game eXo
-# starts in MAME.
+# A game eXo starts in GSplus runs in the GSplus core, which reads the GSplus config.txt itself (as gameflix_exoiigs_gsplus in retroarch.end)
 function Install-ExoIIgsGsplus([string]$zip) {
   $null = Install-ExoIIgs $zip
   $game = $zip -replace '\.zip$', ''
@@ -1366,14 +1275,7 @@ function Install-ExoIIgsGsplus([string]$zip) {
 }
 
 
-# Software named in the core arguments rather than picked on the page: Family
-# BASIC for the Famicom tape games ("famicom famibs30 -cass"), a BASIC
-# cartridge ("m5 -cart1 m5_cart:basici", "to7 -cart basic"), a FreeDOS hard
-# disk ("ibm5150 -hard1 ibm5150_hdd:freedos13_8086"). It comes from the MAME
-# software-list sets - a zip, or for a CHD list the entry's folder - into
-# $BiosDir\<list>\<entry>, where MAME finds it through the rompath. A bare
-# name has no list, so the driver's lists are tried in turn. Returns the CHD
-# folders fetched, as "list/entry".
+# Software named in the core arguments rather than picked on the page
 function Install-MameSoftware([string[]]$words) {
   $chdDirs = @()
   $prev = ''
@@ -1408,10 +1310,7 @@ function Install-MameSoftware([string[]]$words) {
   return ,$chdDirs
 }
 
-# The CHD sets on the Internet Archive are older than the core, and some discs
-# have been renamed since ("towns hyakunin isshu.chd" is now "hyakunin isshu
-# (japan).chd"). MAME looks a disk up by the name in the list XML, so when an
-# entry folder holds one CHD under another name, it gets that name too.
+# The CHD sets on the Internet Archive are older than the core
 function Repair-ChdName([string]$dir, [string]$list, [string]$item, [string]$hashDir) {
   if (-not $hashDir -or -not (Test-Path -LiteralPath $dir)) { return }
   $xml = Join-Path $hashDir "$list.xml"
@@ -1430,26 +1329,13 @@ function Repair-ChdName([string]$dir, [string]$list, [string]$item, [string]$has
   catch { Copy-Item -LiteralPath $have[0].FullName -Destination $target }
 }
 
-# MAME-SL sources are named after the MAME software list they hold:
-# .../mame-sl/mame-sl/neogeo.zip/neogeo/ -> the "neogeo" list.
+# MAME-SL sources are named after the MAME software list they hold: .../mame-sl/mame-sl/neogeo.zip/neogeo/ -> the "neogeo" list.
 function Get-SoftlistName([string]$src) {
   if ($src -match '/mame-sl/([^/]+)\.zip/') { return [uri]::UnescapeDataString($Matches[1]) }
   return ''
 }
 
-# A software-list launch ("aes -cart mslug") only resolves if MAME can read the
-# list XML. mame_libretro looks for it in <system>\mame\hash and ships none, so
-# without it the core dies before drawing a frame -- no error, just a black
-# screen (gameflix#12). Fetch the single list this game needs.
-# A MAME start script (lua/<name>.lua on the site, the recipes the snap
-# capture found for the platform): pressing keys, typing a load command,
-# playing the tape and typing RUN once it has run out. -gameflix_lua NAME in
-# the table names one; -gameflix_tape 'PRE|POST|T|WAIT|GAP|BOOT' fills in the
-# general tape script (lua/tape.lua): PRE and POST as in -autoboot_command
-# (\n escapes, a plain "), T and WAIT emulated seconds.
-# Every script also gets @GAME@ (the image file), @HASH@ (the software list
-# XML) and @ITEM@ (the entry's name) from $LuaGame, $LuaHash and $LuaItem;
-# the tape spec's MODE and PREFIX are described in lua/tape.lua.
+# A software-list launch ("aes -cart mslug") only resolves if MAME can read the list XML. mame_libretro looks for it in <system>\mame\hash
 function ConvertTo-LuaString([string]$v) { return $v.Replace('\', '\\').Replace('"', '\"') }
 function Write-MameLua([string]$name, [string]$out, [string]$spec) {
   $dir = Join-Path $CacheDir 'lua'
@@ -1522,10 +1408,7 @@ try {
     if (-not $ext) {
       $rompath = (Split-Path -Parent $local) + ';' + $BiosDir
       if ($src -match 'tosec|ni-roms|redump|memorex') {
-        # A plain image (TOSEC, No-Intro, Redump), not a MAME set: MAME needs
-        # its path, and it cannot open an image inside a zip. The zip is
-        # mounted as the CD systems' are, not unpacked beside it (7-Zip into
-        # the mount folder, or PowerShell's own unzip there, without a tool).
+        # A plain image (TOSEC, No-Intro, Redump), not a MAME set: MAME needs its path, and it cannot open an image inside a zip.
         $rom = $local
         if ($local -match '\.zip$') {
           $root = Mount-Archive
@@ -1552,11 +1435,9 @@ try {
     $mameArgs = ($core -replace '^mame_libretro\s*', '')
     # The start script, out of the arguments MAME gets (Write-MameLua)
     $luaName = ''; $luaSpec = ''; $luaNoMedia = $false
-    # -gameflix_nomedia: the start script puts the program into memory itself,
-    # so the image is not given to a device (MAME would refuse a .bas)
+    # -gameflix_nomedia: the start script puts the program into memory itself, so the image is not given to a device (MAME would refuse a .bas)
     if ($mameArgs -match '(^|\s)-gameflix_nomedia(\s|$)') { $luaNoMedia = $true; $mameArgs = $mameArgs.Replace($Matches[0], ' ') }
-    # -gameflix_slname: the entry goes by its list's name (famibox:1943), as the
-    # machine searches a list of its own first that has the same short name
+    # -gameflix_slname: the entry goes by its list's name (famibox:1943), as the machine searches a list of its own first that has the same short name
     if ($mameArgs -match '(^|\s)-gameflix_slname(\s|$)') {
       $mameArgs = $mameArgs.Replace($Matches[0], ' ')
       $slName = Get-SoftlistName $src
@@ -1565,9 +1446,7 @@ try {
     # -gameflix_exoiigs: an eXoAppleIIGS game, its disks named by eXo's setup
     $exoWords = $null
     if ($mameArgs -match '(^|\s)-gameflix_exoiigs(\s|$)') { $exoWords = Install-ExoIIgs $local; $luaNoMedia = $true; $mameArgs = 'apple2gs' }
-    # -gameflix_pad N: a disk image cut off after its last used sector, filled
-    # up with E5 to N bytes as <name>.img beside the downloaded file (the image
-    # may be in a read-only mount), as in retroarch.end
+    # -gameflix_pad N: a disk image cut off after its last used sector
     if ($mameArgs -match '(^|\s)-gameflix_pad\s+(\d+)') {
       $padTo = [int]$Matches[2]; $mameArgs = $mameArgs.Replace($Matches[0], ' ')
       $have = [IO.File]::ReadAllBytes($rom)
@@ -1579,8 +1458,7 @@ try {
         [IO.File]::WriteAllBytes($rom, $full)
       }
     }
-    # A SmartMedia card (GP32's -memc) is opened for writing: an image in the
-    # mounted archive is copied beside the downloaded zip once, as in retroarch.end
+    # A SmartMedia card (GP32's -memc) is opened for writing: an image in the mounted archive is copied beside the downloaded zip once, as in retroarch.end
     if ($mameArgs -match '(^|\s)-memc(\s|$)' -and $rom -and (Test-Path -LiteralPath $rom -PathType Leaf) -and $rom.StartsWith($MountDir)) {
       $rw = Join-Path (Split-Path -Parent $local) ([IO.Path]::GetFileName($rom))
       if (-not (Test-Path -LiteralPath $rw)) { Copy-Item -LiteralPath $rom -Destination $rw }
@@ -1589,8 +1467,7 @@ try {
     if ($mameArgs -match "(^|\s)-gameflix_tape\s+'([^']*)'") {
       $luaName = 'tape'; $luaSpec = $Matches[2]; $mameArgs = $mameArgs.Replace($Matches[0], ' ')
     } elseif ($mameArgs -match '(^|\s)-gameflix_rk\s+(be|le)(:(\d+))?') {
-      # A Radio-86RK family tape: G and the start address in its first two
-      # bytes (big-endian, little-endian on Specialist / Partner .rks)
+      # A Radio-86RK family tape: G and the start address in its first two bytes (big-endian, little-endian on Specialist / Partner .rks)
       $luaName = 'rk'; $mameArgs = $mameArgs.Replace($Matches[0], ' ')
       $rkLe = $Matches[2] -eq 'le'; $rkT = if ($Matches[4]) { $Matches[4] } else { '4' }
       $go = 'G0'
@@ -1604,9 +1481,7 @@ try {
     } elseif ($mameArgs -match '(^|\s)-gameflix_lua\s+(\S+)') {
       $luaName = $Matches[2]; $mameArgs = $mameArgs.Replace($Matches[0], ' ')
     }
-    # -gameflix_compat 'M=super80m,V=super80v,...': the machine the software
-    # list names for the entry in its compatibility feature (as in
-    # retroarch.end)
+    # -gameflix_compat 'M=super80m,V=super80v,...': the machine the software list names for the entry in its compatibility feature (as in retroarch.end)
     $compatMap = $null
     if ($mameArgs -match "(^|\s)-gameflix_compat\s+'([^']*)'") {
       $compatMap = $Matches[2]; $mameArgs = $mameArgs.Replace($Matches[0], ' ')
@@ -1635,15 +1510,12 @@ try {
     }
     $driver = if ($words.Count -gt 0) { $words[0] } else { '' }
     Install-MameBios $driver
-    # A Model 1 board takes the ROMs of its I/O, link and display devices from
-    # sets of their own.
+    # A Model 1 board takes the ROMs of its I/O, link and display devices from sets of their own.
     if ($local -match '\\model1\\') {
       foreach ($set in 'model1io', 'model1io2', 'm1comm', 'hd44780', 'hd44780u') { Install-MameBios $set }
     }
     $chdDirs = Install-MameSoftware $words
-    # Software-list games need the list XML in the core's hash dir. The lists
-    # come from libretro/mame, matching the core, for every list of the driver
-    # and the one the ROM came from.
+    # Software-list games need the list XML in the core's hash dir.
     $lists = @(Get-MameDeps $driver 3)
     $list = Get-SoftlistName $src
     if ($list) { $lists += $list }
@@ -1653,22 +1525,14 @@ try {
     }
     foreach ($d in $chdDirs) { Repair-ChdName (Join-Path $BiosDir $d) ($d -split '/')[0] ($d -split '/')[1] $MameHash }
     $base = [IO.Path]::GetFileNameWithoutExtension($rom)
-    # The table quotes arguments for a shell ("-autoboot_command 'LOAD ""\n'"),
-    # but the core's cmd parser knows only double quotes and keeps single ones
-    # as text, so every autoboot command was typed with an apostrophe on each
-    # side. The arguments are written back double-quoted where needed; a "
-    # inside becomes \x22, which the Lua string MAME posts the keys from turns
-    # back into a quote.
+    # The table quotes arguments for a shell ("-autoboot_command 'LOAD ""\n'")
     $line = ''
     foreach ($w in $words) {
       if ($w -match '[\s"]') { $w = '"' + ($w -replace '"', '\x22') + '"' }
       $line += "$w "
     }
     if (-not $luaNoMedia) { $line += "`"$rom`"" }
-    # -rompath, not -rp: current cores (0.28x) no longer merge a "-rp" path into
-    # their own rompath, so the system ROMs were never found. A -rompath
-    # replaces the core's own path, so RetroArch's system\mame\bios and
-    # system\mame\roms are added back by hand.
+    # -rompath, not -rp: current cores (0.28x) no longer merge a "-rp" path into their own rompath, so the system ROMs were never found.
     if ($rompath) {
       $sysDir = Get-RetroArchSystemDir
       if ($sysDir) { $rompath += ';' + (Join-Path $sysDir 'mame\bios') + ';' + (Join-Path $sysDir 'mame\roms') }
@@ -1678,13 +1542,11 @@ try {
     $line += " -skip_gameinfo -snapname `"$base`""
     $dll = Resolve-LibretroCore 'mame_libretro'
     $cmdFile = [IO.Path]::GetTempFileName() + '.cmd'
-    # The start script goes beside the .cmd file: the core puts the content
-    # folder in front of an argument with a dot, so it is named without a path.
+    # The start script goes beside the .cmd file: the core puts the content folder in front of an argument with a dot, so it is named without a path.
     $luaFile = ''; $luaImg = ''
     if ($luaName) {
       $luaFile = $cmdFile -replace '\.cmd$', '.lua'
-      # The script's image: the plain image itself, or a software-list
-      # entry's first file (not its notes or pictures) taken out of the zip
+      # The script's image: the plain image itself, or a software-list entry's first file (not its notes or pictures) taken out of the zip
       $LuaGame = $rom; $LuaItem = [IO.Path]::GetFileNameWithoutExtension($rom); $LuaHash = ''
       if ($rom -notmatch '[\\/]' -and $local -match '\.zip$') {
         try {
@@ -1705,12 +1567,7 @@ try {
       } else { $luaFile = '' }
     }
     Set-Content -LiteralPath $cmdFile -Value $line -Encoding ASCII
-    # Launch from RetroArch's own directory so the mame_libretro core finds its
-    # support data (hash/, artwork, plugins) -- relative to cwd, they are missing
-    # when the launcher's working directory is used, so games fail to open. Quote
-    # the DLL and .cmd paths explicitly (spaces in "Program Files"/user names) and
-    # -Wait so the temp .cmd is only removed after RetroArch has read it.
-    # (Fix reported by @kevinmadson026, gameflix#10.)
+    # Launch from RetroArch's own directory so the mame_libretro core finds its support data (hash/, artwork, plugins) -- relative to cwd
     $RetroArchDir = Split-Path -Parent $RetroArch
     Start-Process -FilePath $RetroArch -ArgumentList "-L `"$dll`" `"$cmdFile`"" -WorkingDirectory $RetroArchDir -Wait
     Remove-Item -LiteralPath $cmdFile -Force -ErrorAction SilentlyContinue
@@ -1721,7 +1578,7 @@ try {
     if ($local -match '\\ps3\\') { Install-Ps3Key $rom }
     $dll = Resolve-LibretroCore $coreName
     if ($coreName -eq 'flashem_libretro') { Install-VFlashBios }
-    if ($coreName -eq 'magiceyes_libretro') { Install-GphFirmware $local }
+    if ($coreName -eq 'portux_libretro') { Install-GphFirmware $local }
     if ($coreName -eq 'mesen2_libretro' -and $local -match '\\studybox\\') { Install-StudyBoxBios }
     if ($coreName -eq 'eka2l1_libretro') { if ($local -match '\\symbian\\') { Install-SymbianFirmware } else { Install-NGageFirmware } }
     if ($coreName -eq 'livadix_libretro' -and $coreTokens.Count -gt 1) {
@@ -1738,6 +1595,25 @@ try {
     if ($coreName -eq 'csp_libretro' -and $coreTokens.Count -gt 1) {
       Install-CspRoms $coreTokens[1]
       $rom = Set-CspGame $coreTokens[1] $rom
+    }
+    # hatariB: a program (.prg/.tos) becomes drive C, run by an .m3u's #AUTO; the machine per list (Falcon, TT, STE), as the bash launcher
+    if ($coreName -eq 'hatarib_libretro') {
+      if ($rom -match '\.(prg|tos)$') {
+        $hd = $rom -replace '\.[^.\\]+$', '.hd'; $run = 'RUN.' + ($matches[1].ToUpper())
+        New-Item -ItemType Directory -Force -Path (Join-Path $hd 'C') | Out-Null
+        Copy-Item -LiteralPath $rom -Destination (Join-Path $hd "C\$run") -Force
+        New-Item -ItemType File -Force -Path (Join-Path $hd 'C.gem') | Out-Null
+        $m3u = Join-Path $hd ([IO.Path]::GetFileNameWithoutExtension($rom) + '.m3u')
+        Set-Content -LiteralPath $m3u -Value @('#EXTM3U', "#AUTO:C:\$run", 'C.gem')
+        $rom = $m3u
+      }
+      $hbOpt = if ($local -match '\\falcon\\TT\\') { @('hatarib_machine = "4"', 'hatarib_tos = "<etos1024k>"', 'hatarib_memory = "10240"', 'hatarib_monitor = "2"') }
+        elseif ($local -match '\\falcon\\') { @('hatarib_machine = "5"', 'hatarib_tos = "<etos1024k>"', 'hatarib_memory = "14336"', 'hatarib_monitor = "2"') }
+        elseif ($local -match '\\atarist\\[^\\]*STE\\') { @('hatarib_machine = "2"', 'hatarib_tos = "<etos192uk>"', 'hatarib_memory = "4096"') }
+        else { @('hatarib_tos = "<etos1024k>"') }
+      $optDir = Join-Path (Split-Path -Parent (Get-RetroArchSystemDir)) 'config\hatarib'
+      $opt = Join-Path $optDir ([IO.Path]::GetFileNameWithoutExtension($rom) + '.opt')
+      if (-not (Test-Path -LiteralPath $opt)) { New-Item -ItemType Directory -Force -Path $optDir | Out-Null; Set-Content -LiteralPath $opt -Value $hbOpt }
     }
     & $RetroArch -L $dll $rom
   }
