@@ -1124,6 +1124,7 @@ case "$adresar/" in
 *"/wswanc/TOSEC/"*) core="mednafen_wswan_libretro"; src="https://archive.org/download/tosec-main/Bandai/WonderSwan%20Color/Games/Bandai%20WonderSwan%20Color%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/wswanc/Demo/"*) core="mednafen_wswan_libretro"; src="https://archive.org/download/tosec-main/Bandai/WonderSwan%20Color/Demos/Bandai%20WonderSwan%20Color%20-%20Demos%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/wswanc/MAME/"*) core="mame_libretro wscolor -cart"; src="https://archive.org/download/mame-sl/mame-sl/wscolor.zip/wscolor/";;
+*"/pcv2/NoIntro/"*) core="mednafen_wswan_libretro"; src="https://archive.org/download/ni-roms/roms/Benesse%20-%20Pocket%20Challenge%20V2.zip/";;
 *"/megaduck/NoIntro/"*) core="mame_libretro megaduck -cart"; src="https://archive.org/download/ni-roms/roms/Welback%20-%20Mega%20Duck.zip/";;
 *"/megaduck/MAME/"*) core="mame_libretro megaduck -cart"; src="https://archive.org/download/mame-sl/mame-sl/megaduck.zip/megaduck/";;
 *"/microvision/MAME/"*) core="mame_libretro microvsn -cart"; src="https://archive.org/download/mame-sl/mame-sl/microvision.zip/microvision/";;
