@@ -1137,20 +1137,6 @@ case "$adresar/" in
 *"/gamecom/NoIntro/"*) core="mame_libretro gamecom -cart1"; src="https://archive.org/download/ni-roms/roms/Tiger%20-%20Game.com.zip/";;
 *"/gamecom/TOSEC/"*) core="mame_libretro gamecom -cart1"; src="https://archive.org/download/tosec-main/Tiger%20Electronics/Game.com/Games/Tiger%20Electronics%20Game.com%20-%20Games%20%28TOSEC-v2014-06-06%29.zip/";;
 *"/gamecom/MAME/"*) core="mame_libretro gamecom -cart1"; src="https://archive.org/download/mame-sl/mame-sl/gamecom.zip/gamecom/";;
-*"/gp32/NoIntro/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;
-*"/gp32/TOSEC/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/tosec-main/Game%20Park/GP32/Games/%5BFPK%5D/Game%20Park%20GP32%20-%20Games%20-%20%5BFPK%5D%20%28TOSEC-v2012-08-27%29.zip/";;
-*"/gp32/MAME/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/mame-sl/mame-sl/gp32.zip/gp32/";;
-*"/gp2x/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
-*"/wiz/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
-*"/caanoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
-*"/dingoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
-*"/gcw0/OPK/"*) core="magiceyes_libretro"; src="https://archive.org/download/RG350/";;
-*"/rs90/Homing Fever/"*) core="magiceyes_libretro"; src="https://github.com/zear/HomingFever/releases/download/v0.1.1/";;
-*"/rs90/Snek/"*) core="magiceyes_libretro"; src="https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/";;
-*"/retrofw/Repack/"*) core="magiceyes_libretro"; src="https://github.com/retrofw/retrofw.github.io/releases/download/repack/";;
-*"/funkey/Wiki/"*) core="magiceyes_libretro"; src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
-*"/miyoo/Ports/"*) core="magiceyes_libretro"; src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
-*"/pandora/TOSEC/"*) core="magiceyes_libretro"; src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/advision/NoIntro/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/ni-roms/roms/Entex%20-%20Adventure%20Vision.zip/";;
 *"/advision/TOSEC/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/tosec-main/Entex/Adventure%20Vision/Games/Entex%20Adventure%20Vision%20-%20Games%20%28TOSEC-v2014-01-23%29.zip/";;
 *"/advision/MAME/"*) core="mame_libretro advision -cart"; src="https://archive.org/download/mame-sl/mame-sl/advision.zip/advision/";;
@@ -1167,6 +1153,20 @@ case "$adresar/" in
 *"/j2me/NoIntro/"*) core="squirreljme_libretro"; ext="jar"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20J2ME.zip/";;
 *"/palm/NoIntro/"*) core="mu_libretro"; ext="prc"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
 *"/webos/Catalog/"*) core="magiceyes_libretro"; src="https://archive.org/download/webosappcatalog/";;
+*"/gp32/NoIntro/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;
+*"/gp32/TOSEC/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/tosec-main/Game%20Park/GP32/Games/%5BFPK%5D/Game%20Park%20GP32%20-%20Games%20-%20%5BFPK%5D%20%28TOSEC-v2012-08-27%29.zip/";;
+*"/gp32/MAME/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/mame-sl/mame-sl/gp32.zip/gp32/";;
+*"/gp2x/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+*"/wiz/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+*"/caanoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+*"/dingoo/Freeware/"*) core="magiceyes_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+*"/gcw0/OPK/"*) core="magiceyes_libretro"; src="https://archive.org/download/RG350/";;
+*"/rs90/Homing Fever/"*) core="magiceyes_libretro"; src="https://github.com/zear/HomingFever/releases/download/v0.1.1/";;
+*"/rs90/Snek/"*) core="magiceyes_libretro"; src="https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/";;
+*"/retrofw/Repack/"*) core="magiceyes_libretro"; src="https://github.com/retrofw/retrofw.github.io/releases/download/repack/";;
+*"/funkey/Wiki/"*) core="magiceyes_libretro"; src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
+*"/miyoo/Ports/"*) core="magiceyes_libretro"; src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
+*"/pandora/TOSEC/"*) core="magiceyes_libretro"; src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
 esac
 
 # RetroArch's system directory, where every core looks for its firmware. The
