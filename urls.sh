@@ -1091,7 +1091,6 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/wswan/TOSEC/"*) src="https://archive.org/download/tosec-main/Bandai/WonderSwan/Games/Bandai%20WonderSwan%20-%20Games%20%28TOSEC-v2023-11-07%29.zip/";;
   *"/wswan/Demo/"*) src="https://archive.org/download/tosec-main/Bandai/WonderSwan/Demos/Bandai%20WonderSwan%20-%20Demos%20%28TOSEC-v2023-10-03%29.zip/";;
   *"/wswan/MAME/"*) src="https://archive.org/download/mame-sl/mame-sl/wswan.zip/wswan/";;
-  *"/wswan/Pocket Challenge 2 NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Benesse%20-%20Pocket%20Challenge%20V2.zip/";;
   *"/wswanc/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Bandai%20-%20WonderSwan%20Color.zip/";;
   *"/wswanc/TOSEC/"*) src="https://archive.org/download/tosec-main/Bandai/WonderSwan%20Color/Games/Bandai%20WonderSwan%20Color%20-%20Games%20%28TOSEC-v2024-07-03%29.zip/";;
   *"/wswanc/Demo/"*) src="https://archive.org/download/tosec-main/Bandai/WonderSwan%20Color/Demos/Bandai%20WonderSwan%20Color%20-%20Demos%20%28TOSEC-v2024-07-03%29.zip/";;
