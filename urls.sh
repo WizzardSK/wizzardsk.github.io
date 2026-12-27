@@ -1240,4 +1240,5 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/funkey/Wiki/"*) src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
   *"/miyoo/Ports/"*) src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
   *"/pandora/TOSEC/"*) src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
+  *"/pandora/openhandhelds/"*) src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
   esac; }
