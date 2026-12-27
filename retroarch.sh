@@ -132,6 +132,15 @@ case "$adresar/" in
 *"/atarist/XEST/"*) core="hatari_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Collections/XEST/Atari%20ST%20-%20Collections%20-%20XEST%20%28TOSEC-v2013-12-13%29.zip/";;
 *"/atarist/MAME/"*) core="mame_libretro st -flop"; src="https://archive.org/download/mame-sl/mame-sl/st_flop.zip/st_flop/";;
 *"/atarist/Cart MAME/"*) core="mame_libretro st -rom"; src="https://archive.org/download/mame-sl/mame-sl/st_cart.zip/st_cart/";;
+*"/falcon/Games/"*) core="hatarib_libretro"; src="https://archive.org/download/atari-falcon_202301/Atari%20Falcon.zip/Atari%20Falcon/ARCHIVE/";;
+*"/falcon/Demos/"*) core="hatarib_libretro"; src="https://archive.org/download/atari-falcon_202301/Atari%20Falcon.zip/Atari%20Falcon/ARCHIVE/";;
+*"/falcon/TT/"*) core="hatarib_libretro"; src="https://archive.org/download/atari-tt/Atari%20TT.zip/Atari%20TT/tos306uk/";;
+*"/falcon/PD Collection/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Collections/Falcon/Atari%20ST%20-%20Collections%20-%20Falcon%20%28TOSEC-v2013-12-13%29.zip/";;
+*"/falcon/TOSEC Applications/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Applications/%5BST%5D/Atari%20ST%20-%20Applications%20-%20%5BST%5D%20%28TOSEC-v2024-04-20%29.zip/";;
+*"/falcon/TOSEC Demos/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Demos/%5BST%5D/Atari%20ST%20-%20Demos%20-%20%5BST%5D%20%28TOSEC-v2025-01-15%29.zip/";;
+*"/falcon/TOSEC Diskmags/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Diskmags/%5BST%5D/Atari%20ST%20-%20Diskmags%20-%20%5BST%5D%20%28TOSEC-v2023-11-07%29.zip/";;
+*"/falcon/TOSEC Compilations/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Compilations/Applications/%5BST%5D/Atari%20ST%20-%20Compilations%20-%20Applications%20-%20%5BST%5D%20%28TOSEC-v2023-06-14%29.zip/";;
+*"/falcon/TT Applications/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Applications/%5BST%5D/Atari%20ST%20-%20Applications%20-%20%5BST%5D%20%28TOSEC-v2024-04-20%29.zip/";;
 *"/atariste/Games/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Games/%5BST%5D/Atari%20ST%20-%20Games%20-%20%5BST%5D%20%28TOSEC-v2025-01-15%29.zip/";;
 *"/atariste/Games STX/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Games/%5BSTX%5D/Atari%20ST%20-%20Games%20-%20%5BSTX%5D%20%28TOSEC-v2024-07-03%29.zip/";;
 *"/atariste/Demo [ST]/"*) core="hatarib_libretro"; src="https://archive.org/download/tosec-main/Atari/ST/Demos/%5BST%5D/Atari%20ST%20-%20Demos%20-%20%5BST%5D%20%28TOSEC-v2025-01-15%29.zip/";;
