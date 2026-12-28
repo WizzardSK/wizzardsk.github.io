@@ -1241,4 +1241,5 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/miyoo/Ports/"*) src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
   *"/pandora/TOSEC/"*) src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
   *"/pandora/openhandhelds/"*) src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
+  *"/didj/Romset/"*) src="https://archive.org/download/leapfrog-didj-.lfp-worldwide-romset/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset.zip/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset/";;
   esac; }
