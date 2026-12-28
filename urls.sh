@@ -1243,4 +1243,5 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/pandora/openhandhelds/"*) src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
   *"/didj/Romset/"*) src="https://archive.org/download/leapfrog-didj-.lfp-worldwide-romset/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset.zip/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset/";;
   *"/lexplorer/Games/"*) src="https://archive.org/download/leapster-explorer-roms/";;
+  *"/lpad/Games/"*) src="https://archive.org/download/leapster-explorer-roms/";;
   esac; }
