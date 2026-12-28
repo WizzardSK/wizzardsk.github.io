@@ -1441,7 +1441,7 @@ gameflix_x16_rom() {
   return 1
 }
 
-# GP2X, Wiz, Caanoo and OpenPandora (portux_libretro): dynamically linked games run on the device's firmware libraries.
+# GP2X, Wiz, Caanoo, OpenPandora and the LeapFrog Didj / Leapster Explorer (portux_libretro): dynamically linked games run on the device's firmware libraries.
 gameflix_gph_firmware() {
   [[ -d "$sysdir/magiceyes" && ! -e "$sysdir/portux" ]] && mv "$sysdir/magiceyes" "$sysdir/portux"   # the core's former name
   if [[ -d "$radir/config/magiceyes" && ! -e "$radir/config/Portux" ]]; then
@@ -1475,7 +1475,30 @@ gameflix_gph_firmware() {
        path="gp2x%2Fuploads%2FHome%2Fgp2x%20-%20Firmwares%2F$f" ;;
   esac
   mkdir -p "$dir"
-  if [[ ! -e "$have" && ! -s "$dir/$f" ]]; then
+  # LeapFrog Didj: the system packages of its 1.32 update, which the core installs into fw/didj
+  if [[ "$1" == */didj/* ]]; then
+    local p
+    eabi="$base/rootfs-eabi/didj/libopengles_lite.so"; have="$dir/fw/didj/Didj/Base/bin/RealAppManager"
+    [[ -e "$have" ]] || for p in 0003-000001 0004-000001 0005-000003 0006-000005 0007-000006 0008-000007 0009-000008 000A-000001 000B-000004 000C-000002; do
+      f="DIDJ-0x000E$p.lfp"; [[ -s "$dir/$f" ]] && continue
+      echo "Fetching the Didj firmware ($f) ..." >&2
+      if curl -sfL --retry 3 --max-time 600 -o "$dir/$f.part" "https://archive.org/download/didjfirmware132/$f" && unzip -l "$dir/$f.part" >/dev/null 2>&1; then mv "$dir/$f.part" "$dir/$f"
+      else rm -f "$dir/$f.part"; echo "Could not fetch $f - Didj games need it in $dir" >&2; fi
+    done
+    name="LeapFrog Didj"
+  fi
+  # Leapster Explorer: Firmware Base.lfp and the two language packs, which the core installs into fw/lexplorer
+  if [[ "$1" == */lexplorer/* ]]; then
+    local u; have="$dir/fw/lexplorer/LF/Bulk/LanguagePack_en/meta.inf"; name="Leapster Explorer"; eabi="$base/rootfs-eabi/didj/libopengles_lite.so"
+    [[ -e "$have" ]] || for f in "Firmware Base.lfp" "Language Pack.lf2" "Language Pack EN.lf2"; do
+      [[ -s "$dir/$f" ]] && continue
+      echo "Fetching the Leapster Explorer firmware ($f) ..." >&2; u="${f// /%20}"
+      if curl -sfL --retry 3 --max-time 900 -o "$dir/$f.part" "https://archive.org/download/didj-leapsterexplorer-leappadexplorer/EnglishLeapsterExplorer/$u" &&
+         { unzip -l "$dir/$f.part" >/dev/null 2>&1 || [[ "$(head -c 3 "$dir/$f.part")" == BZh ]]; }; then mv "$dir/$f.part" "$dir/$f"
+      else rm -f "$dir/$f.part"; echo "Could not fetch $f - Leapster Explorer games need it in $dir" >&2; fi
+    done
+  fi
+  if [[ "$1" != */didj/* && "$1" != */lexplorer/* && ! -e "$have" && ! -s "$dir/$f" ]]; then
     echo "Fetching the $name firmware ..." >&2
     if curl -sfL --retry 3 --max-time 1800 -o "$dir/$f.part" \
          "${url:-https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds%2Fdl.openhandhelds.org%2F$path}" &&
@@ -1491,7 +1514,7 @@ gameflix_gph_firmware() {
     fi
   fi
   case "$1" in
-    */wiz/*|*/caanoo/*|*/pandora/*|*/webos/*)
+    */wiz/*|*/caanoo/*|*/pandora/*|*/webos/*|*/didj/*|*/lexplorer/*)
       if [[ ! -e "$eabi" ]]; then
         local tmpz; tmpz=$(mktemp)
         echo "Fetching the EABI runtime for $name games ..." >&2

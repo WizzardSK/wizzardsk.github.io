@@ -928,8 +928,30 @@ function Install-GphFirmware([string]$local) {
   elseif ($local -match '\\caanoo\\') { $name = 'Caanoo 1.6.1'; $f = 'v1.6.1_rev167_caanoo.zip'; $have = Join-Path $dir 'fw\caanoo\lib'; $path = "caanoo%2Fuploads%2FHome%2FCaanoo%20-%20Firmwares%2F$f"; $eabi = $true }
   else { $name = 'GP2X F100 4.0.0'; $f = 'F100_4.0.0_080307.zip'; $have = Join-Path $base 'rootfs\lib\ld-linux.so.2'; $path = "gp2x%2Fuploads%2FHome%2Fgp2x%20-%20Firmwares%2F$f"; $eabi = $false }
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  # LeapFrog Didj: the system packages of its 1.32 update, which the core installs into fw\didj
+  if ($local -match '\\didj\\') {
+    $name = 'LeapFrog Didj'; $eabi = $true; $eabiFile = 'rootfs-eabi\didj\libopengles_lite.so'
+    if (-not (Test-Path (Join-Path $dir 'fw\didj\Didj\Base\bin\RealAppManager'))) { foreach ($p in '0003-000001','0004-000001','0005-000003','0006-000005','0007-000006','0008-000007','0009-000008','000A-000001','000B-000004','000C-000002') {
+      $f = "DIDJ-0x000E$p.lfp"; $zip = Join-Path $dir $f
+      if (Test-Path $zip) { continue }
+      Write-Host "Fetching the Didj firmware ($f) ..."
+      try { Invoke-WebRequest -UseBasicParsing -Uri "https://archive.org/download/didjfirmware132/$f" -OutFile "$zip.part" -TimeoutSec 600; Move-Item -Force "$zip.part" $zip }
+      catch { Remove-Item -Force "$zip.part" -ErrorAction SilentlyContinue; Write-Host "Could not fetch $f - Didj games need it in $dir" }
+    } }
+  }
+  # Leapster Explorer: Firmware Base.lfp and the two language packs, which the core installs into fw\lexplorer
+  if ($local -match '\\lexplorer\\') {
+    $name = 'Leapster Explorer'; $eabi = $true; $eabiFile = 'rootfs-eabi\didj\libopengles_lite.so'
+    if (-not (Test-Path (Join-Path $dir 'fw\lexplorer\LF\Bulk\LanguagePack_en\meta.inf'))) { foreach ($f in 'Firmware Base.lfp','Language Pack.lf2','Language Pack EN.lf2') {
+      $zip = Join-Path $dir $f
+      if (Test-Path $zip) { continue }
+      Write-Host "Fetching the Leapster Explorer firmware ($f) ..."
+      try { Invoke-WebRequest -UseBasicParsing -Uri ("https://archive.org/download/didj-leapsterexplorer-leappadexplorer/EnglishLeapsterExplorer/" + $f.Replace(' ', '%20')) -OutFile "$zip.part" -TimeoutSec 900; Move-Item -Force "$zip.part" $zip }
+      catch { Remove-Item -Force "$zip.part" -ErrorAction SilentlyContinue; Write-Host "Could not fetch $f - Leapster Explorer games need it in $dir" }
+    } }
+  }
   $zip = Join-Path $dir $f
-  if (-not (Test-Path $have) -and -not (Test-Path $zip)) {
+  if ($local -notmatch '\\didj\\' -and $local -notmatch '\\lexplorer\\' -and -not (Test-Path $have) -and -not (Test-Path $zip)) {
     Write-Host "Fetching the $name firmware ..."
     try {
       if (-not $url) { $url = "https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds%2Fdl.openhandhelds.org%2F$path" }
