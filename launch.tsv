@@ -840,6 +840,8 @@ Voxatron/	vox
 /dragon64/OS-9 MAME/	mame_libretro dragon64 -flop1		https://archive.org/download/mame-sl/mame-sl/dragon_os9.zip/dragon_os9/
 /dragon64/Flex MAME/	mame_libretro dragon64 -flop1		https://archive.org/download/mame-sl/mame-sl/dragon_flex.zip/dragon_flex/
 /dragon64/Alpha Flop MAME/	mame_libretro dragon64 -flop1		https://archive.org/download/mame-sl/mame-sl/dgnalpha_flop.zip/dgnalpha_flop/
+/oric1/Games [TAP]/	oricutron_libretro oric1		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Games/%5BTAP%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Games%20-%20%5BTAP%5D%20%28TOSEC-v2025-01-15%29.zip/
+/oric1/Edu [TAP]/	oricutron_libretro oric1		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Educational/%5BTAP%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Educational%20-%20%5BTAP%5D%20%28TOSEC-v2024-07-03%29.zip/
 /oricatmos/TAP/	mame_libretro orica -gameflix_lua oric -cass		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Compilations/Games/%5BDSK%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Compilations%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
 /oricatmos/Demo [DSK]/	mame_libretro orica -autoboot_command 'CLOAD""\n' -autoboot_delay 4 -cass		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Demos/%5BDSK%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Demos%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
 /oricatmos/Demo [TAP]/	mame_libretro orica -gameflix_lua oric -cass		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Demos/%5BTAP%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Demos%20-%20%5BTAP%5D%20%28TOSEC-v2025-01-15%29.zip/
