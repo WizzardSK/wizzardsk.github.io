@@ -846,6 +846,10 @@ Voxatron/	vox
 /oricatmos/Edu [DSK]/	mame_libretro orica -autoboot_command 'CLOAD""\n' -autoboot_delay 4 -cass		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Educational/%5BDSK%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Educational%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
 /oricatmos/Edu [TAP]/	mame_libretro orica -gameflix_lua oric -cass		https://archive.org/download/tosec-main/Tangerine/Oric-1%20%26%20Oric%20Atmos/Educational/%5BTAP%5D/Tangerine%20Oric-1%20%26%20Oric%20Atmos%20-%20Educational%20-%20%5BTAP%5D%20%28TOSEC-v2024-07-03%29.zip/
 /oricatmos/MAME/	mame_libretro orica -gameflix_lua oric -cass		https://archive.org/download/mame-sl/mame-sl/oric1_cass.zip/oric1_cass/
+/telestrat/Games/	oricutron_libretro telestrat		https://archive.org/download/tosec-main/Tangerine/Oric%20Telestrat/Games/%5BDSK%5D/Tangerine%20Oric%20Telestrat%20-%20Games%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
+/telestrat/Demos/	oricutron_libretro telestrat		https://archive.org/download/tosec-main/Tangerine/Oric%20Telestrat/Demos/%5BDSK%5D/Tangerine%20Oric%20Telestrat%20-%20Demos%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
+/telestrat/Applications/	oricutron_libretro telestrat		https://archive.org/download/tosec-main/Tangerine/Oric%20Telestrat/Applications/%5BDSK%5D/Tangerine%20Oric%20Telestrat%20-%20Applications%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
+/telestrat/OS/	oricutron_libretro telestrat		https://archive.org/download/tosec-main/Tangerine/Oric%20Telestrat/Operating%20Systems/%5BDSK%5D/Tangerine%20Oric%20Telestrat%20-%20Operating%20Systems%20-%20%5BDSK%5D%20%28TOSEC-v2021-12-11%29.zip/
 /camplynx/MAME/	mame_libretro lynx48k -gameflix_tape 'LOAD ""\n||5||||usage' -cass		https://archive.org/download/mame-sl/mame-sl/camplynx_cass.zip/camplynx_cass/
 /camplynx/Flop MAME/	mame_libretro lynx128k -flop1		https://archive.org/download/mame-sl/mame-sl/camplynx_flop.zip/camplynx_flop/
 /orao/MAME/	mame_libretro orao103 -gameflix_lua oraot -cass		https://archive.org/download/mame-sl/mame-sl/orao.zip/orao/
