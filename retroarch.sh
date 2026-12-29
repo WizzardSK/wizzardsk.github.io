@@ -1544,11 +1544,13 @@ gameflix_gph_firmware() {
       else rm -f "$dir/$f.part"; echo "Could not fetch $f - Leapster Explorer games need it in $dir" >&2; fi
     done
   fi
-  # LeapPad Explorer: FW Base.lfp, the two language packs and the keyboard widget into firmware/lpad, which the core installs into fw/lpad
+  # LeapPad Explorer: FW Base.lfp, the two language packs, the keyboard widget and the video titles' movie player into firmware/lpad, which the core installs into fw/lpad
   if [[ "$1" == */lpad/* ]]; then
-    local u; have="$dir/fw/lpad/LF/Bulk/LanguagePack_en/meta.inf"; name="LeapPad Explorer"; eabi="$base/rootfs-eabi/didj/libopengles_lite.so"
+    local u xmv=(); have="$dir/fw/lpad/LF/Bulk/LanguagePack_en/meta.inf"; name="LeapPad Explorer"; eabi="$base/rootfs-eabi/didj/libopengles_lite.so"
     mkdir -p "$dir/lpad"
-    [[ -e "$have" ]] || for f in "FW Base.lfp" "Language Pack.lf2" "Language Pack EN.lf2" "Keyboard Widget.lf2"; do
+    [[ -e "$dir/fw/lpad/LF/Bulk/ProgramFiles/XMV/meta.inf" ]] || xmv=("Video Player (XMV).lf2")
+    { [[ -e "$have" ]] && printf '%s\n' "${xmv[@]}" || printf '%s\n' "FW Base.lfp" "Language Pack.lf2" "Language Pack EN.lf2" "Keyboard Widget.lf2" "${xmv[@]}"; } | while IFS= read -r f; do
+      [[ -n "$f" ]] || continue
       [[ -s "$dir/lpad/$f" ]] && continue
       echo "Fetching the LeapPad Explorer firmware ($f) ..." >&2; u="${f// /%20}"
       if curl -sfL --retry 3 --max-time 900 -o "$dir/lpad/$f.part" "https://archive.org/download/didj-leapsterexplorer-leappadexplorer/EnglishLeapPad1Explorer/$u" &&
@@ -1982,6 +1984,8 @@ gameflix_mame_firmware() {
     b11m_bos.rom)                         echo "bk0011m b11m_bos.rom" ;;
     "7800 bios (u).rom")                  echo "a7800 7800.u7" ;;
     dc_boot.bin)                          echo "dcjp mpr-21931.ic501" ;;
+    basic10.rom|basic11b.rom|telmon24.rom|teleass.rom|hyperbas.rom|pravetzt.rom)   # Oricutron's ROMs, the MAME machines' own
+      [[ "$core" == oricutron* ]] && case "$want" in basic10.rom) echo "oric1 $want" ;; basic11b.rom) echo "orica $want" ;; pravetzt.rom) echo "prav8d $want" ;; *) echo "telstrat $want" ;; esac ;;
     bios7.bin)    [[ "$core" == melonds* ]] && echo "nds biosnds7.rom" ;;
     bios9.bin)    [[ "$core" == melonds* ]] && echo "nds biosnds9.rom" ;;
     firmware.bin) [[ "$core" == melonds* ]] && echo "nds firmware.bin" ;;
@@ -2930,6 +2934,7 @@ if [[ "$core" == *libretro* ]]; then
     gsplus_libretro) corerel="https://github.com/WizzardSK/gsplus-libretro/releases/download/libretro-latest" ;;
     livadix_libretro) corerel="https://github.com/WizzardSK/livadix-libretro/releases/download/libretro-latest" ;;
     portux_libretro) corerel="https://github.com/WizzardSK/portux-libretro/releases/download/libretro-latest" ;;
+    oricutron_libretro) corerel="https://github.com/WizzardSK/oricutron-libretro/releases/download/libretro-latest" ;;
     # DOSBox-X: on the buildbot since libretro/dosbox-libretro#158, the fork's release only where the buildbot has no build of it (armhf)
     dosbox_libretro) corerel="https://github.com/WizzardSK/dosboxx-libretro/releases/download/libretro-latest" ;;
   esac
@@ -3193,6 +3198,12 @@ if [[ "$core" == "csp_libretro "* ]]; then
   csp_rom="$rom"
   gameflix_csp_setup "${core#csp_libretro }" "$rom"
   rom="$csp_rom"
+fi
+
+# Oricutron (oricutron_libretro <machine>): the machine through the content's own core options file
+if [[ "$core" == "oricutron_libretro "* ]]; then
+  oric_opt="$radir/config/Oricutron/${rom##*/}"; oric_opt="${oric_opt%.*}.opt"
+  if [[ ! -s "$oric_opt" ]]; then mkdir -p "${oric_opt%/*}"; printf 'oricutron_machine = "%s"\n' "${core#oricutron_libretro }" > "$oric_opt"; fi
 fi
 
 if [[ "$core" == "livadix_libretro macintosh"* ]]; then
