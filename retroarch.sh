@@ -1277,6 +1277,7 @@ case "$adresar/" in
 *"/pandora/openhandhelds/"*) core="portux_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/didj/Romset/"*) core="portux_libretro"; src="https://archive.org/download/leapfrog-didj-.lfp-worldwide-romset/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset.zip/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset/";;
 *"/lexplorer/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
+*"/lexplorer/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 *"/lpad/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lpad2/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 esac
