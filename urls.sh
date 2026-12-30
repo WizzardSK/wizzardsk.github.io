@@ -1251,5 +1251,6 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/lexplorer/Games/"*) src="https://archive.org/download/leapster-explorer-roms/";;
   *"/lexplorer/Cartridges/"*) src="https://archive.org/download/leapster-explorer-cartridges/";;
   *"/lpad/Games/"*) src="https://archive.org/download/leapster-explorer-roms/";;
+  *"/lpad/Cartridges/"*) src="https://archive.org/download/leapster-explorer-cartridges/";;
   *"/lpad2/Cartridges/"*) src="https://archive.org/download/leapster-explorer-cartridges/";;
   esac; }

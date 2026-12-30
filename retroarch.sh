@@ -1279,6 +1279,7 @@ case "$adresar/" in
 *"/lexplorer/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lexplorer/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 *"/lpad/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
+*"/lpad/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 *"/lpad2/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 esac
 
