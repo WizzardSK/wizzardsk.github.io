@@ -1286,9 +1286,6 @@ case "$adresar/" in
 *"/lexplorer/Leapster Explorer/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lexplorer/LeapPad Explorer/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lexplorer/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
-*"/lpad/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
-*"/lpad/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
-*"/lpad2/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 esac
 
 # RetroArch's system directory, where every core looks for its firmware.
@@ -1598,7 +1595,7 @@ gameflix_gph_firmware() {
   case "$1" in
     */pandora/*) p=pandora ;; */webos/*) p=webos ;; */wiz/*) p=wiz ;; */caanoo/*) p=caanoo ;; */gcw0/*) p=gcw0 ;;
     */retrofw/*) p=retrofw ;; */rs90/*) p=rs90 ;; */funkey/*) p=funkey ;; */miyoo/*) p=miyoo ;; */dingoo/*) p=dingoo ;;
-    */didj/*) p=didj ;; */lexplorer/*) p=lexplorer ;; */lpad2/*) p=lpad2 ;; */lpad/*) p=lpad ;; */maemo/*) p=maemo ;; */n800/*) p=n800 ;; */meego/*) p=meego ;; */zaurus/*) p=zaurus ;; *) p=gp2x ;;
+    */didj/*) p=didj ;; */lexplorer/*) p=lexplorer ;; */maemo/*) p=maemo ;; */n800/*) p=n800 ;; */meego/*) p=meego ;; */zaurus/*) p=zaurus ;; *) p=gp2x ;;
   esac
   gameflix_firmware "portux-$p"
   # GP2X games started by a script on a runtime from the SD card (Python, JamVM, Fenix): the core unpacks its zip into fw/gp2x-sd
