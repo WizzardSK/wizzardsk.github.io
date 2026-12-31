@@ -24,6 +24,7 @@ aquarius	aquarius	aquarius_cart aquarius_cass
 arcadia	arcadia	arcadia
 astrocde	astrocde	astrocde
 atom	atom atom_discpack	atom_rom atom_cass atom_flop
+b128	b128 b500 c8050fdc c8050	cbm2_cart cbm2_flop
 bbcb	bbcb bbc_acorn8271 saa5050	bbc_cass bbc_rom bbcb_flop bbcb_flop_orig bbc_hdd bbc_vsm
 bbcm	bbcm saa5050	bbc_cass bbcm_flop bbcm_cart bbcb_flop bbcb_flop_orig bbc_rom bbc_hdd
 bbcmc	bbcmc saa5050	bbcmc_flop pro128s_flop bbcm_flop bbcb_flop bbcb_flop_orig bbcm_cart bbc_rom
@@ -33,7 +34,6 @@ c128	c128 c1571	c128_cart c128_flop c128_rom c64_cart c64_cass vic10 c64_flop_or
 c16	c16 c264 c1541	plus4_cart plus4_cass plus4_flop plus4_quik
 c64	c64 c1541	vic10 c64_cart c64_cass c64_flop_orig c64_flop_misc c64_quik
 casloopy	casloopy	casloopy
-b128	b128 b500 c8050fdc c8050	cbm2_cart cbm2_flop
 cd32	cd32	amiga_workbench amiga_hardware amiga_apps amiga_flop amigaocs_flop amiga_demos amiga_cd photo_cd cd32 cdtv
 cdimono1	cdimono1	cdi photo_cd
 cdtv	cdtv a2000kbd_us	amiga_workbench amiga_hardware amiga_apps amiga_flop amigaocs_flop amiga_demos amiga_cd photo_cd cdtv
@@ -46,12 +46,17 @@ cpc464	cpc464	cpc_cass
 cpc6128	cpc6128 cpc464	cpc_cass cpc_flop
 crvision	crvision	crvision
 ctvboy	ctvboy	ctvboy
+cx3000tc	cx3000tc vc4000	cx3000tc
 d6800	d6800	chip8_quik
+dai	dai	dai_cass
+database	database	database
 dragon64	dragon64 dragon32 dragon_fdc	dragon_cart dragon_cass dragon_flop coco_cart dragon_flex dragon_os9
 einstein	einstein	einstein einstein_rom
 ekara	ekara	ekara_cart
+electron	electron electron_plus3 electron_plus1	electron_cass bbc_cass electron_cart electron_flop electron_rom
 electron64	electron64 electron electron_plus1 electron_plus3	electron_cass bbc_cass electron_cart electron_flop electron_rom
-ep128	ep128 ep64 ep64_exdos	ep64_cart ep64_cass ep64_flop
+ep128	ep128 ep64	ep64_cart ep64_cass ep64_flop
+ep64	ep64 ep64_exdos	ep64_cart ep64_cass ep64_flop
 exl100	exl100	exl100
 expert11	expert11 expert13	msx1_cass msx1_cart
 famicom	famicom	nes nes_ade nes_ntbrom nes_kstudio nes_datach famibox famicom_flop famicom_cass
@@ -77,10 +82,12 @@ gmaster	gmaster	gmaster
 gp32	gp32	gp32
 gx4000	gx4000	gx4000
 hbf1xd	hbf1xd	msx2_cass msx1_cass msx2_cart msx1_cart msx2_flop msx1_flop
+hikara	hikara	hikara
 hyprscan	hyprscan	hyperscan hyperscan_card
 ibm5150	ibm5150 keytronic_pc3270 isa_hdc cga	ibm5150 ibm5150_cass ibm5150_hdd
 ibm5170	ibm5170 kb_pcat84 ega at_keybc	ibm5150 ibm5170 ibm5170_cdrom generic_cdrom ibm5170_hdd midi_flop
 ibmpcjr	ibmpcjr ibm5150	ibmpcjr_cart ibmpcjr_flop ibm5150
+icanpian	icanpian	icanpian
 interact	interact	interact
 intv	intv stic	intv intvecs
 intvecs	intvecs intv intv_ecs stic	intvecs intv
@@ -91,15 +98,18 @@ jupace	jupace	jupace_cass jupace_snap
 kaypro2x	kaypro2x kaypro484 kaypro10kbd	kaypro
 kc85_4	kc85_4 kc85_2	kc_cart kc_flop kc_cass
 korvet	korvet	korvet_flop
+lantrans	lantrans	lantrans
 laser310	laser310	vz_cass vz_snap
+laser500	laser500 laser350	vtech2_cass
 lisa	lisa lisavideo lisafdc	lisa
 lviv	lviv	lviv
 lynx	lynx	lynx
 lynx128k	lynx128k lynx48k	camplynx_cass camplynx_flop
 lynx48k	lynx48k	camplynx_cass
 m5	m5	m5_cart m5_cass m5_flop
-macqd605	macqd605 cuda	mac_hdd mac_cdrom mac_flop_orig mac_flop_clcracked mac_flop mac_hdflop
+macclasc	macclasc adbmodem	mac_flop_orig mac_flop_clcracked mac_flop mac_hdd mac_cdrom mac_hdflop
 macse	macse adbmodem	mac_flop_orig mac_flop_clcracked mac_flop mac_hdd mac_cdrom
+mbc55x	mbc55x	mbc55x
 mbee	mbee	mbee_cass mbee_quik mbee_cart
 mbeepp	mbeepp mbee	mbee_flop
 mc10	mc10	mc10
@@ -112,6 +122,7 @@ mikrosha	mikrosha radio86	mikrosha_cass mikrosha_cart
 mo5	mo5 cd90_640	mo5_cart mo5_cass mo5_flop mo5_qd
 mo6	mo6 cd90_640	mo6_cass mo6_flop mo5_cart mo5_cass mo5_flop mo5_qd
 mononcol	mononcol ax208	monon_color
+mt65	mt65 tanbus_tanex microtan_kbd_mt009	mt65_rom mt65_cass mt65_snap
 mtx512	mtx512 mtx_sdxbas	mtx_cass mtx_flop mtx_cart mtx_hdd mtx_rom
 myvision	myvision	myvision
 mz2000	mz2000	mz2000_flop mz2000_cass mz2000_snap generic_flop_525
@@ -124,7 +135,6 @@ nascom2	nascom2	nascom_snap nascom_socket nascom_flop
 nes	nes	nes nes_ade nes_ntbrom nes_kstudio nes_datach famibox
 ngp	ngp	ngp ngpc
 ngpc	ngpc ngp	ngpc ngp
-orao	orao	orao
 orao103	orao103 orao	orao
 orica	orica oric1	oric1_cass
 orion128	orion128	orion_cass orion_flop orion_cart
@@ -145,7 +155,7 @@ pentagon	pentagon spec128 betadisk	spectrum_cass pentagon_cass spectrum_betadisc
 pet2001n	pet2001n c2040_fdc c4040	pet_cass pet_flop pet_hdd pet_quik pet_rom
 phc25	phc25	phc25_cass
 pico	pico	pico
-pmd851	pmd851	pmd85_cass
+pmd852a	pmd852a pmd851	pmd85_cass
 pockstat	pockstat	
 pokemini	pokemini	pokemini
 pro128	pro128 mo6 cd90_640	pro128_cart pro128_cass pro128_flop
@@ -167,6 +177,8 @@ sgx	sgx pce	sgx pce pcecd
 smc777	smc777	smc777
 sms	sms	sms
 snes	snes s_smp	snes snes_bspack snes_strom
+snread	snread	snread
+snspell	snspell	snspell
 socrates	socrates	socrates
 sol20	sol20	sol20_cass
 sorcerer	sorcerer	sorcerer_cart sorcerer_cass sorcerer_quik
@@ -181,7 +193,7 @@ spectrum	spectrum	spectrum_cass
 st	st st_kbd	st_flop st_flop_demos st_cart
 studio2	studio2	studio2
 stvbios	stvbios segabill	stv
-super80	super80	super80_cass super80_quik
+super80m	super80m super80	super80_cass super80_quik
 super80r	super80r super80	super80_cass super80_quik super80_flop
 supergb	supergb gameboy	gameboy gbcolor
 supracan	supracan umc6650	supracan
@@ -190,6 +202,7 @@ svi318	svi318	svi318_cass svi318_cart
 svi738	svi738	msx1_cass msx1_cart msx1_flop
 svision	svision	svision
 svmu	svmu	svmu
+t1000	t1000 ibm5150 tandy_1000_graphics	t1000 ibm5150
 tg16	tg16 pce	pcecd tg16
 ti99_4a	ti99_4a	ti99_cart
 tiki100	tiki100 kontiki tiki100_8088	tiki100
@@ -200,13 +213,12 @@ trs80m2	trs80m2 trs80m2kb	trs80m2
 trs80m3	trs80m3	trs80_cass trs80_quik trs80_flop
 ts2068	ts2068 spectrum	spectrum_cass timex_dock timex_cass
 tutor	tutor	tutor
-tvc64p	tvc64p tvc64 tvc_hbf	tvc_cart tvc_cass tvc_flop
+tvc64	tvc64 tvc_hbf	tvc_cart tvc_cass tvc_flop
+tvc64p	tvc64p tvc64	tvc_cart tvc_cass tvc_flop
 unichamp	unichamp gic	unichamp
 uzebox	uzebox	uzebox
 vboy	vboy	vboy
 vc4000	vc4000	vc4000
-database	database	database
-cx3000tc	cx3000tc vc4000	cx3000tc
 vector06	vector06	vector06_flop vector06_cart
 vectrex	vectrex	vectrex
 vg5k	vg5k	vg5k
@@ -232,14 +244,3 @@ z80netf	z80netf z80ne	z80ne_cass z80ne_flop
 z88	z88	z88_cart
 zx80	zx80	zx80_cass
 zx81	zx81	zx81_cass
-hikara	hikara	hikara
-pippin	pippin cuda	pippin
-snspell	snspell	snspell
-snread	snread	snread
-lantrans	lantrans	lantrans
-icanpian	icanpian	icanpian
-dai	dai	dai_cass
-mt65	mt65 tanbus_tanex microtan_kbd_mt009	mt65_rom mt65_cass mt65_snap
-t1000	t1000 ibm5150 tandy_1000_graphics	t1000 ibm5150
-mbc55x	mbc55x	mbc55x
-laser500	laser500 laser350	vtech2_cass
