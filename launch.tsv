@@ -1255,7 +1255,7 @@ Voxatron/	vox
 /rs90/Homing Fever/	portux_libretro		https://github.com/zear/HomingFever/releases/download/v0.1.1/
 /rs90/Snek/	portux_libretro		https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/
 /retrofw/Repack/	portux_libretro		https://github.com/retrofw/retrofw.github.io/releases/download/repack/
-/funkey/Wiki/	portux_libretro		https://wiki.funkey-project.com/wiki/Special:Redirect/file/
+/funkey/Games/	portux_libretro		https://archive.org/download/funkey-s-opk-games/
 /miyoo/Ports/	portux_libretro		https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/
 /miyoomini/joyrider3774/	portux_libretro		https://github.com/joyrider3774/miyoo_mini_games/releases/download/v1.1/
 /miyoomini/Onion Ports/	portux_libretro		https://github.com/OnionUI/Ports-Collection/releases/download/v1.1.0/

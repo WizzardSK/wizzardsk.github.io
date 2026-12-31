@@ -1276,7 +1276,7 @@ case "$adresar/" in
 *"/rs90/Homing Fever/"*) core="portux_libretro"; src="https://github.com/zear/HomingFever/releases/download/v0.1.1/";;
 *"/rs90/Snek/"*) core="portux_libretro"; src="https://github.com/whatwareweb/rs90-snek/releases/download/v0.1/";;
 *"/retrofw/Repack/"*) core="portux_libretro"; src="https://github.com/retrofw/retrofw.github.io/releases/download/repack/";;
-*"/funkey/Wiki/"*) core="portux_libretro"; src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
+*"/funkey/Games/"*) core="portux_libretro"; src="https://archive.org/download/funkey-s-opk-games/";;
 *"/miyoo/Ports/"*) core="portux_libretro"; src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
 *"/miyoomini/joyrider3774/"*) core="portux_libretro"; src="https://github.com/joyrider3774/miyoo_mini_games/releases/download/v1.1/";;
 *"/miyoomini/Onion Ports/"*) core="portux_libretro"; src="https://github.com/OnionUI/Ports-Collection/releases/download/v1.1.0/";;
