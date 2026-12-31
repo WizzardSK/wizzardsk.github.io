@@ -1261,6 +1261,7 @@ case "$adresar/" in
 *"/palm/NoIntro/"*) core="mu_libretro"; ext="prc"; src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
 *"/webos/Catalog/"*) core="portux_libretro"; src="https://archive.org/download/webosappcatalog/";;
 *"/maemo/Ovi Store/"*) core="portux_libretro"; src="https://archive.org/download/maemo-fremantle-ovi/maemo-fremantle-ovi.tar/";;
+*"/n800/Diablo Extras/"*) core="portux_libretro"; src="https://archive.org/download/maemo-diablo-n800-games/";;
 *"/meego/Harmattan Games/"*) core="portux_libretro"; src="https://archive.org/download/nokia-n-9-apps-package-meego/Nokia_N9_apps_package_meego.zip/";;
 *"/meego/MeeGo Repo/"*) core="portux_libretro"; src="https://archive.org/download/maemomeegorepo/MeeGo%201.2%20Harmattan/Games/";;
 *"/gp32/NoIntro/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;

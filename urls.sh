@@ -1233,6 +1233,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/palm/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/Mobile%20-%20Palm%20OS%20%28Digital%29.zip/";;
   *"/webos/Catalog/"*) src="https://archive.org/download/webosappcatalog/";;
   *"/maemo/Ovi Store/"*) src="https://archive.org/download/maemo-fremantle-ovi/maemo-fremantle-ovi.tar/";;
+  *"/n800/Diablo Extras/"*) src="https://archive.org/download/maemo-diablo-n800-games/";;
   *"/meego/Harmattan Games/"*) src="https://archive.org/download/nokia-n-9-apps-package-meego/Nokia_N9_apps_package_meego.zip/";;
   *"/meego/MeeGo Repo/"*) src="https://archive.org/download/maemomeegorepo/MeeGo%201.2%20Harmattan/Games/";;
   *"/gp32/NoIntro/"*) src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;
