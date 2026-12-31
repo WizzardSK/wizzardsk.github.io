@@ -1283,7 +1283,8 @@ case "$adresar/" in
 *"/pandora/TOSEC/"*) core="portux_libretro"; src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
 *"/pandora/openhandhelds/"*) core="portux_libretro"; src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
 *"/didj/Romset/"*) core="portux_libretro"; src="https://archive.org/download/leapfrog-didj-.lfp-worldwide-romset/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset.zip/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset/";;
-*"/lexplorer/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
+*"/lexplorer/Leapster Explorer/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
+*"/lexplorer/LeapPad Explorer/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lexplorer/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
 *"/lpad/Games/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-roms/";;
 *"/lpad/Cartridges/"*) core="portux_libretro"; src="https://archive.org/download/leapster-explorer-cartridges/";;
