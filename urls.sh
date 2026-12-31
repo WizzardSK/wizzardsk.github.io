@@ -1249,6 +1249,7 @@ gameflix_lookup_src() { src=""; case "$1" in
   *"/funkey/Wiki/"*) src="https://wiki.funkey-project.com/wiki/Special:Redirect/file/";;
   *"/miyoo/Ports/"*) src="https://archive.org/download/miyoo-cfw-collection/Miyoo.CFW.Archive.Collection.zip/";;
   *"/miyoomini/joyrider3774/"*) src="https://github.com/joyrider3774/miyoo_mini_games/releases/download/v1.1/";;
+  *"/miyoomini/Onion Ports/"*) src="https://github.com/OnionUI/Ports-Collection/releases/download/v1.1.0/";;
   *"/pandora/TOSEC/"*) src="https://archive.org/download/tosec-main/OpenPandora/Pandora/Games/OpenPandora%20Pandora%20-%20Games%20%28TOSEC-v2022-06-08%29.zip/";;
   *"/pandora/openhandhelds/"*) src="https://archive.org/download/openhandhelds032019/openhandhelds.zip/openhandhelds/";;
   *"/didj/Romset/"*) src="https://archive.org/download/leapfrog-didj-.lfp-worldwide-romset/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset.zip/Leapfrog%20Didj%20.lfp%20Worldwide%20Romset/";;
