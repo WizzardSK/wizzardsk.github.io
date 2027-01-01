@@ -37,6 +37,9 @@ else
   zip -q -r "$site/gamelist.zip" *
 fi
 
+# the site-wide search's index (search.html), from every deployed page
+python3 ~/gameflix-src/scripts/search_index.py "$site" || exit 1
+
 cd "$site"
 git config --global user.name "GitHub Actions"
 git config --global user.email "actions@github.com"
