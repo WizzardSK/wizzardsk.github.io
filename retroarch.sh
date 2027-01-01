@@ -1218,7 +1218,6 @@ case "$adresar/" in
 *"/meego/MeeGo Repo/"*) core="portux_libretro"; src="https://archive.org/download/maemomeegorepo/MeeGo%201.2%20Harmattan/Games/";;
 *"/zaurus/Qtopia/"*) core="portux_libretro"; src="https://archive.org/download/sharp-zaurus-collection/SharpZaurus.zip/";;
 *"/orsay/Games/"*) core="portux_libretro"; src="https://archive.org/download/orsay-app-archive/Games.zip/Games/";;
-*"/orsay/Sports/"*) core="portux_libretro"; src="https://archive.org/download/orsay-app-archive/Sports.zip/Sports/";;
 *"/gp32/NoIntro/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/ni-roms/roms/GamePark%20-%20GP32.zip/";;
 *"/gp32/TOSEC/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/tosec-main/Game%20Park/GP32/Games/%5BFPK%5D/Game%20Park%20GP32%20-%20Games%20-%20%5BFPK%5D%20%28TOSEC-v2012-08-27%29.zip/";;
 *"/gp32/MAME/"*) core="mame_libretro gp32 -memc"; src="https://archive.org/download/mame-sl/mame-sl/gp32.zip/gp32/";;
