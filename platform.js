@@ -153,7 +153,7 @@ function generateFileLinks(romPath, imagePath) {
         // a third field names the thumbnail where it is not the file's own
         // name (Lindbergh, Chihiro: the snap of the MAME set, generate.sh);
         // "repo/name" takes it from another snap repo (VGMPlay: a console
-        // soundtrack's game, vgmplay_snaps.tsv)
+        // soundtrack's game, scripts/vgmplay_snaps.py)
         var obrazok = fileName.split("\t")[2] || "";
         return { subor: subor, nazov: nazov, obrazok: obrazok };
     }, function (g, i) {
@@ -170,7 +170,8 @@ function generateFileLinks(romPath, imagePath) {
             nameWithoutBrackets = nameWithoutBrackets.slice(slash + 1);
         }
         var fileUrl = `${encodedPath}/${encodeURIComponent(g.subor)}`;
-        var href = wrapInJavatari ? `https://javatari.org/?rom=${encodeURIComponent(fileUrl)}` : fileUrl;
+        // the launchers show the size from the fragment while the game downloads (archive.org sends none for a file inside a zip)
+        var href = wrapInJavatari ? `https://javatari.org/?rom=${encodeURIComponent(fileUrl)}` : fileUrl + (sizes && sizes[i] ? '#' + encodeURIComponent(sizes[i]) : '');
         return figureHtml(href, `https://raw.githubusercontent.com/WizzardSK/${snapRepo.replace(/[^\w.-]/g, "-")}/master/Named${gfThumbType}/${encodeURIComponent(nameWithoutBrackets)}.png`, nameWithoutExt, g.nazov, ' rel="noreferrer"', sizes && sizes[i]);
     });
 }
